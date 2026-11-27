@@ -31,7 +31,14 @@ export default function GatewayScreen({ onNavigate }) {
   }, [onNavigate])
 
   return (
-    <main className="theme-light relative min-h-dvh w-full bg-[#EBE7DF] text-[#14130F] overflow-x-hidden flex flex-col justify-between pb-[env(safe-area-inset-bottom)]">
+    <div className="theme-light relative min-h-dvh w-full bg-[#EBE7DF] text-[#14130F] overflow-x-hidden flex flex-col justify-between pb-[env(safe-area-inset-bottom)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-[4px] focus:bg-[#14130F] focus:text-[#EBE7DF] label-mono"
+      >
+        Skip to content
+      </a>
+
       {/* MOBILE SVG CONSTELLATION (< 768px, never WebGL) */}
       {!isDesktop && (
         <div
@@ -61,7 +68,7 @@ export default function GatewayScreen({ onNavigate }) {
       )}
 
       {/* TOP BAR */}
-      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 pt-8 flex items-center justify-between">
+      <header className="relative z-10 w-full max-w-[1200px] mx-auto px-6 pt-8 flex items-center justify-between">
         <SectionLabel number="00">{PROFILE.location}</SectionLabel>
         <button
           type="button"
@@ -70,10 +77,10 @@ export default function GatewayScreen({ onNavigate }) {
         >
           Skip animation →
         </button>
-      </div>
+      </header>
 
       {/* MAIN CONTENT (Left column, usable immediately, never collides with right graph) */}
-      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 py-12 md:py-0 flex-1 flex items-center">
+      <main id="main-content" className="relative z-10 w-full max-w-[1200px] mx-auto px-6 py-12 md:py-0 flex-1 flex items-center">
         <div className="w-full md:w-[46%] md:max-w-[540px] space-y-8 gateway-enter">
           <div className="space-y-4">
             <p className="label-mono text-[var(--surface-accent-text)] m-0">
@@ -139,7 +146,7 @@ export default function GatewayScreen({ onNavigate }) {
             </button>
           </div>
         </div>
-      </div>
+      </main>
 
       {/* BOTTOM BAR */}
       <footer className="relative z-10 w-full max-w-[1200px] mx-auto px-6 pb-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--surface-hairline)] pt-5">
@@ -173,6 +180,6 @@ export default function GatewayScreen({ onNavigate }) {
           </a>
         </div>
       </footer>
-    </main>
+    </div>
   )
 }

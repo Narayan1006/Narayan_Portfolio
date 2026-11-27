@@ -98,7 +98,14 @@ export default function ExplorePage({ onNavigateBack, onNavigate }) {
       }`}
       style={{ backgroundColor: bgColor }}
     >
-      {/* Desktop WebGL Constellation (right 55%) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-[4px] focus:bg-[#14130F] focus:text-[#EBE7DF] label-mono"
+      >
+        Skip to content
+      </a>
+
+      {/* Desktop WebGL Constellation (right 52%) */}
       <StoryCanvas
         scrollProgress={scrollProgress}
         activeChapterIndex={activeChapterIndex}
@@ -130,11 +137,13 @@ export default function ExplorePage({ onNavigateBack, onNavigate }) {
       />
 
       {/* Left-column / responsive chapters */}
-      <StoryChapters
-        activeProjectIndex={activeProjectIndex}
-        onNavigate={onNavigate}
-        onNavigateBack={onNavigateBack}
-      />
+      <main id="main-content">
+        <StoryChapters
+          activeProjectIndex={activeProjectIndex}
+          onNavigate={onNavigate}
+          onNavigateBack={onNavigateBack}
+        />
+      </main>
     </div>
   )
 }

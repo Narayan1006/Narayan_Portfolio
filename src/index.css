@@ -10,7 +10,7 @@
   --hairline-light: rgba(20, 19, 15, 0.14);
   --hairline-dark: rgba(242, 239, 232, 0.14);
   --accent: #E8A33D;
-  --accent-text-on-light: #A86A0A;
+  --accent-text-on-light: #8E5908;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 300ms;
@@ -55,7 +55,7 @@
   --color-muted-light: #6B665C;
   --color-muted-dark: #9A968C;
   --color-accent: #E8A33D;
-  --color-accent-readable: #A86A0A;
+  --color-accent-readable: #8E5908;
 }
 
 @layer base {

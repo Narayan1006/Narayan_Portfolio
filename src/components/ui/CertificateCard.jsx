@@ -13,7 +13,10 @@ export default function CertificateCard({
         <img
           src={certificate.image}
           alt={certificate.alt || `${certificate.title} — ${certificate.issuer}`}
+          width={certificate.width || 1024}
+          height={certificate.height || 768}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
         />
       </div>
@@ -22,11 +25,9 @@ export default function CertificateCard({
         <span className="label-mono text-[var(--surface-accent-text)] truncate">
           {certificate.issuer}
         </span>
-        {certificate.date && (
-          <span className="label-mono text-[var(--surface-muted)] shrink-0">
-            {certificate.date}
-          </span>
-        )}
+        <span className="label-mono text-[var(--surface-muted)] shrink-0">
+          {certificate.type}
+        </span>
       </div>
 
       <h3 className="font-['Space_Grotesk'] font-medium text-[18px] leading-snug tracking-[-0.01em] text-[var(--surface-text)] line-clamp-2 m-0">

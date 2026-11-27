@@ -1,6 +1,14 @@
 import { useRef, useEffect, useMemo, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import * as THREE from 'three'
+import {
+  Object3D,
+  Color,
+  IcosahedronGeometry,
+  MeshBasicMaterial,
+  BufferGeometry,
+  BufferAttribute,
+  LineBasicMaterial,
+} from 'three'
 import {
   CONSTELLATION_GRAPH,
   MAX_EDGE_LENGTH,
@@ -55,13 +63,13 @@ function ConstellationScene({
   stateRef.current = { chapter, progress, theme, activeProjectIndex, reducedMotion, autoRotate }
 
   // Reusable math objects (zero allocations in useFrame)
-  const dummy = useMemo(() => new THREE.Object3D(), [])
-  const tmpColor = useMemo(() => new THREE.Color(), [])
-  const accentColor = useMemo(() => new THREE.Color(ACCENT_HEX), [])
-  const bgColor = useMemo(() => new THREE.Color(), [])
-  const baseColor = useMemo(() => new THREE.Color(), [])
-  const mutedColor = useMemo(() => new THREE.Color(), [])
-  const edgeTmpColor = useMemo(() => new THREE.Color(), [])
+  const dummy = useMemo(() => new Object3D(), [])
+  const tmpColor = useMemo(() => new Color(), [])
+  const accentColor = useMemo(() => new Color(ACCENT_HEX), [])
+  const bgColor = useMemo(() => new Color(), [])
+  const baseColor = useMemo(() => new Color(), [])
+  const mutedColor = useMemo(() => new Color(), [])
+  const edgeTmpColor = useMemo(() => new Color(), [])
 
   // Pre-allocated typed arrays for current interpolated node positions & scales
   const curPos = useMemo(() => new Float32Array(nodeCount * 3), [nodeCount])
@@ -69,25 +77,25 @@ function ConstellationScene({
   const linePositions = useMemo(() => new Float32Array(edgeCount * 6), [edgeCount])
   const lineColors = useMemo(() => new Float32Array(edgeCount * 6), [edgeCount])
 
-  const sphereGeo = useMemo(() => new THREE.IcosahedronGeometry(1, 1), [])
+  const sphereGeo = useMemo(() => new IcosahedronGeometry(1, 1), [])
   const sphereMat = useMemo(
     () =>
-      new THREE.MeshBasicMaterial({
+      new MeshBasicMaterial({
         toneMapped: false,
       }),
     []
   )
 
   const lineGeo = useMemo(() => {
-    const geo = new THREE.BufferGeometry()
-    geo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3))
-    geo.setAttribute('color', new THREE.BufferAttribute(lineColors, 3))
+    const geo = new BufferGeometry()
+    geo.setAttribute('position', new BufferAttribute(linePositions, 3))
+    geo.setAttribute('color', new BufferAttribute(lineColors, 3))
     return geo
   }, [linePositions, lineColors])
 
   const lineMat = useMemo(
     () =>
-      new THREE.LineBasicMaterial({
+      new LineBasicMaterial({
         vertexColors: true,
         transparent: true,
         opacity: 0.24,

@@ -1,31 +1,59 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import GatewayScreen from './components/GatewayScreen'
+import useDocumentMeta from './hooks/useDocumentMeta'
+import { Button, SectionLabel } from './components/ui'
 
 const RecruiterPage = lazy(() => import('./pages/RecruiterPage'))
 const ExplorePage = lazy(() => import('./pages/ExplorePage'))
 const DevConstellationPage = lazy(() => import('./pages/DevConstellationPage'))
 
+function resolveRoute(pathname) {
+  if (pathname === '/' || pathname === '') return 'gateway'
+  if (pathname === '/explore') return 'explore'
+  if (pathname === '/recruiter') return 'recruiter'
+  if (pathname === '/dev/constellation') return 'dev-constellation'
+  return 'notFound'
+}
+
 const PageFallback = () => (
   <div className="fixed inset-0 z-50 bg-[#EBE7DF] flex flex-col justify-center items-center">
-    <div className="w-8 h-8 border-2 border-[#4A7A3A] border-t-transparent rounded-full animate-spin" />
+    <span className="label-mono text-[#6B665C]">Loading…</span>
   </div>
 )
 
+function NotFoundView({ onNavigateHome }) {
+  return (
+    <div className="theme-light min-h-dvh bg-[#EBE7DF] text-[#14130F] flex items-center justify-center px-6">
+      <main id="main-content" className="max-w-md w-full space-y-6">
+        <SectionLabel number="404">Not Found</SectionLabel>
+        <h1 className="type-h2 text-[#14130F] m-0">Page not found.</h1>
+        <p className="type-body text-[#6B665C] m-0">
+          The route you requested does not exist. Return to the Gateway or open
+          the Recruiter view.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="primary" onClick={onNavigateHome}>
+            ← Back to Gateway
+          </Button>
+          <Button variant="ghost" href="/recruiter">
+            Recruiter view →
+          </Button>
+        </div>
+      </main>
+    </div>
+  )
+}
+
 export default function App() {
-  const [currentView, setCurrentView] = useState('gateway') // 'gateway' | 'explore' | 'recruiter' | 'dev-constellation'
+  const [currentView, setCurrentView] = useState(() =>
+    typeof window !== 'undefined' ? resolveRoute(window.location.pathname) : 'gateway'
+  )
+
+  useDocumentMeta(currentView)
 
   useEffect(() => {
-    const path = window.location.pathname
-    if (path === '/explore') setCurrentView('explore')
-    else if (path === '/recruiter') setCurrentView('recruiter')
-    else if (path === '/dev/constellation') setCurrentView('dev-constellation')
-
     const handlePopState = () => {
-      const p = window.location.pathname
-      if (p === '/explore') setCurrentView('explore')
-      else if (p === '/recruiter') setCurrentView('recruiter')
-      else if (p === '/dev/constellation') setCurrentView('dev-constellation')
-      else setCurrentView('gateway')
+      setCurrentView(resolveRoute(window.location.pathname))
     }
 
     window.addEventListener('popstate', handlePopState)
@@ -36,6 +64,7 @@ export default function App() {
     setCurrentView(view)
     const newPath = view === 'gateway' ? '/' : `/${view}`
     window.history.pushState({}, '', newPath)
+    window.scrollTo(0, 0)
   }
 
   if (currentView === 'dev-constellation') {
@@ -68,9 +97,9 @@ export default function App() {
     )
   }
 
+  if (currentView === 'notFound') {
+    return <NotFoundView onNavigateHome={() => handleNavigate('gateway')} />
+  }
+
   return <GatewayScreen onNavigate={handleNavigate} />
 }
-
-
-
-

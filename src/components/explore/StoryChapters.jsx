@@ -89,6 +89,8 @@ function CertificateLightbox({ certificate, onClose }) {
           <img
             src={certificate.image}
             alt={certificate.alt || `${certificate.title} — ${certificate.issuer}`}
+            width={certificate.width || 1024}
+            height={certificate.height || 768}
             className="w-full max-h-[60vh] object-contain"
           />
         </div>
@@ -120,6 +122,11 @@ export default function StoryChapters({
   onNavigateBack,
 }) {
   const [selectedCert, setSelectedCert] = useState(null)
+  const [marqueePaused, setMarqueePaused] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  )
   const lastFocusedRef = useRef(null)
 
   const openLightbox = (cert) => {
@@ -287,14 +294,30 @@ export default function StoryChapters({
           <h2 className="type-h2 text-[var(--surface-text)] m-0">
             {STORY_COPY.certificates.title}
           </h2>
-          <p className="type-body text-[var(--surface-muted)] m-0">
-            {STORY_COPY.certificates.body}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="type-body text-[var(--surface-muted)] m-0">
+              {STORY_COPY.certificates.body}
+            </p>
+            <Button
+              variant="ghost"
+              onClick={() => setMarqueePaused((p) => !p)}
+              aria-pressed={marqueePaused}
+            >
+              {marqueePaused ? 'Play marquee ▶' : 'Pause marquee ⏸'}
+            </Button>
+          </div>
         </div>
 
-        {/* Infinite marquee (pauses on hover/focus; becomes scrollable row under reduced motion) */}
-        <div className="marquee-wrap overflow-x-auto motion-safe:overflow-hidden py-2">
-          <div className="marquee-track gap-4">
+        {/* Infinite marquee (pauses on hover/focus/toggle; scrollable row when paused or reduced motion) */}
+        <div
+          className={`marquee-wrap py-2 ${
+            marqueePaused ? 'overflow-x-auto' : 'overflow-x-auto motion-safe:overflow-hidden'
+          }`}
+        >
+          <div
+            className="marquee-track gap-4"
+            style={marqueePaused ? { animationPlayState: 'paused', animation: 'none' } : undefined}
+          >
             {STORY_CERTIFICATES.map((cert) => (
               <CertificateCard
                 key={cert.id}
@@ -302,14 +325,15 @@ export default function StoryChapters({
                 onClick={openLightbox}
               />
             ))}
-            {STORY_CERTIFICATES.map((cert) => (
-              <CertificateCard
-                key={`${cert.id}-dup`}
-                certificate={cert}
-                onClick={openLightbox}
-                className="motion-reduce:hidden"
-              />
-            ))}
+            {!marqueePaused &&
+              STORY_CERTIFICATES.map((cert) => (
+                <CertificateCard
+                  key={`${cert.id}-dup`}
+                  certificate={cert}
+                  onClick={openLightbox}
+                  className="motion-reduce:hidden"
+                />
+              ))}
           </div>
         </div>
       </section>

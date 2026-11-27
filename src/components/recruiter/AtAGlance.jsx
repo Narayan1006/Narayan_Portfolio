@@ -8,8 +8,8 @@ export default function AtAGlance() {
   const stats = [
     { value: cgpaValue, caption: 'B.Tech CGPA (/10.0)', accent: true },
     { value: String(dsa.totals.solved), caption: 'DSA & CP Solved', accent: false },
-    { value: String(PROJECTS.length), caption: 'Shipped & Built Projects', accent: false },
-    { value: String(CERTIFICATIONS.length), caption: 'Verified Credentials', accent: false },
+    { value: String(PROJECTS.length), caption: 'Projects Built', accent: false },
+    { value: String(CERTIFICATIONS.length), caption: 'Certifications', accent: false },
   ]
 
   return (
