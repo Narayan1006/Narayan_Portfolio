@@ -34,19 +34,19 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
 
   return (
     <Nav>
-      <div className="w-full max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onNavigateBack}
-            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0 shrink-0"
           >
             ← Gateway
           </button>
           <span className="hidden sm:inline text-[var(--surface-hairline)]">|</span>
           <a
             href="#profile"
-            className="label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors truncate"
+            className="hidden sm:inline label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors truncate"
           >
             {PROFILE.name}
           </a>
@@ -88,10 +88,34 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Download resume ↓
+            Resume ↓
           </Button>
         </div>
       </div>
+
+      {/* Mobile / Tablet horizontally scrollable section anchors */}
+      <nav
+        aria-label="Recruiter sections mobile"
+        className="lg:hidden border-t border-[var(--surface-hairline)] px-6 flex items-center gap-5 overflow-x-auto"
+      >
+        {NAV_LINKS.map((link) => {
+          const id = link.href.slice(1)
+          const isActive = activeSection === id
+          return (
+            <a
+              key={id}
+              href={link.href}
+              className={`label-mono text-[11px] min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 transition-colors ${
+                isActive
+                  ? 'text-[var(--surface-accent-text)]'
+                  : 'text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
+              }`}
+            >
+              {link.name}
+            </a>
+          )
+        })}
+      </nav>
     </Nav>
   )
 }

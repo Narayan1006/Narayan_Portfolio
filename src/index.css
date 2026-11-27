@@ -100,7 +100,7 @@
 .type-hero {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: clamp(56px, 8vw, 96px);
+  font-size: clamp(46px, 8vw, 96px);
   line-height: 0.98;
   letter-spacing: -0.02em;
 }
@@ -108,8 +108,8 @@
 .type-h2 {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: clamp(40px, 5vw, 56px);
-  line-height: 1.06;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
 

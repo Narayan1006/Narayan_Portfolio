@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { STORY_PROJECTS } from '../../data/storyData'
+import useIsDesktop from '../../hooks/useIsDesktop'
 
 const Constellation = lazy(() => import('../constellation/Constellation'))
 
@@ -15,12 +16,15 @@ export default function StoryCanvas({
   activeProjectIndex,
   theme,
 }) {
+  const isDesktop = useIsDesktop()
+  if (!isDesktop) return null
+
   const chapterNumber = activeChapterIndex + 1
   const activeProject = STORY_PROJECTS[activeProjectIndex]
 
   return (
     <div
-      className="hidden md:block fixed top-16 right-0 bottom-0 w-[52%] z-10 pointer-events-none"
+      className="fixed top-16 right-0 bottom-0 w-[52%] z-10 pointer-events-none"
       style={{
         maskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 100%)',
         WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 100%)',

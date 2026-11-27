@@ -116,6 +116,16 @@ function ConstellationScene({
     invalidate()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Dispose geometries and materials on unmount (e.g., resizing below 768px)
+  useEffect(() => {
+    return () => {
+      sphereGeo.dispose()
+      sphereMat.dispose()
+      lineGeo.dispose()
+      lineMat.dispose()
+    }
+  }, [sphereGeo, sphereMat, lineGeo, lineMat])
+
   // Trigger demand-render when props change in reduced-motion mode
   useEffect(() => {
     if (reducedMotion) {

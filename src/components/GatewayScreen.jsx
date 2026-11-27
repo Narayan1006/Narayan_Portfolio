@@ -2,25 +2,9 @@ import { useState, useEffect, lazy, Suspense } from 'react'
 import { PROFILE, GATEWAY_PROOF } from '../data/recruiterData'
 import { SectionLabel } from './ui'
 import ConstellationSvg from './constellation/ConstellationSvg'
+import useIsDesktop from '../hooks/useIsDesktop'
 
 const Constellation = lazy(() => import('./constellation/Constellation'))
-
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(min-width: 768px)').matches
-      : true
-  )
-
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)')
-    const onChange = (e) => setIsDesktop(e.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-
-  return isDesktop
-}
 
 export default function GatewayScreen({ onNavigate }) {
   const isDesktop = useIsDesktop()
@@ -47,14 +31,16 @@ export default function GatewayScreen({ onNavigate }) {
   }, [onNavigate])
 
   return (
-    <main className="theme-light relative min-h-screen w-full bg-[#EBE7DF] text-[#14130F] overflow-x-hidden flex flex-col justify-between">
+    <main className="theme-light relative min-h-dvh w-full bg-[#EBE7DF] text-[#14130F] overflow-x-hidden flex flex-col justify-between pb-[env(safe-area-inset-bottom)]">
       {/* MOBILE SVG CONSTELLATION (< 768px, never WebGL) */}
-      <div
-        className="md:hidden absolute inset-0 pointer-events-none opacity-45"
-        aria-hidden="true"
-      >
-        <ConstellationSvg chapter={8} theme="light" />
-      </div>
+      {!isDesktop && (
+        <div
+          className="md:hidden absolute inset-0 z-0 pointer-events-none opacity-25"
+          aria-hidden="true"
+        >
+          <ConstellationSvg chapter={8} theme="light" />
+        </div>
+      )}
 
       {/* DESKTOP CONSTELLATION (constrained to right 48%, soft left mask so no hard edge) */}
       {isDesktop && (

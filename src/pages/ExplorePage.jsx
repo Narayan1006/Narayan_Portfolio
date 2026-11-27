@@ -6,10 +6,12 @@ import StoryStrip from '../components/explore/StoryStrip'
 import StoryChapters from '../components/explore/StoryChapters'
 import ConstellationSvg from '../components/constellation/ConstellationSvg'
 import { CHAPTERS } from '../data/storyData'
+import useIsDesktop from '../hooks/useIsDesktop'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function ExplorePage({ onNavigateBack, onNavigate }) {
+  const isDesktop = useIsDesktop()
   const scrollContainerRef = useRef(null)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [activeChapterIndex, setActiveChapterIndex] = useState(0)
@@ -105,17 +107,19 @@ export default function ExplorePage({ onNavigateBack, onNavigate }) {
       />
 
       {/* Mobile SVG Constellation backdrop (< 768px, never WebGL) */}
-      <div
-        className="md:hidden fixed inset-0 z-0 pointer-events-none opacity-35"
-        aria-hidden="true"
-      >
-        <ConstellationSvg
-          progress={scrollProgress}
-          chapter={activeChapterIndex + 1}
-          theme={theme}
-          activeProjectIndex={activeProjectIndex}
-        />
-      </div>
+      {!isDesktop && (
+        <div
+          className="fixed inset-0 z-0 pointer-events-none opacity-20"
+          aria-hidden="true"
+        >
+          <ConstellationSvg
+            progress={scrollProgress}
+            chapter={activeChapterIndex + 1}
+            theme={theme}
+            activeProjectIndex={activeProjectIndex}
+          />
+        </div>
+      )}
 
       {/* Slim hairline chapter strip */}
       <StoryStrip

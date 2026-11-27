@@ -140,7 +140,7 @@ export default function StoryChapters({
       <section
         id="hello"
         data-section="hello"
-        className="min-h-screen flex items-center py-20"
+        className="min-h-dvh flex items-center py-20"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="01">Hello</SectionLabel>
@@ -163,7 +163,7 @@ export default function StoryChapters({
       <section
         id="identity"
         data-section="identity"
-        className="min-h-screen flex items-center py-20"
+        className="min-h-dvh flex items-center py-20"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="02">Identity</SectionLabel>
@@ -180,7 +180,7 @@ export default function StoryChapters({
       <section
         id="journey"
         data-section="journey"
-        className="min-h-screen flex items-center py-20"
+        className="min-h-dvh flex items-center py-20"
       >
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
@@ -211,7 +211,7 @@ export default function StoryChapters({
       <section
         id="domains"
         data-section="domains"
-        className="min-h-screen flex items-center py-20"
+        className="min-h-dvh flex items-center py-20"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="04">Domains</SectionLabel>
@@ -250,7 +250,7 @@ export default function StoryChapters({
       <section
         id="projects"
         data-section="projects"
-        className="min-h-screen py-24"
+        className="min-h-dvh py-24"
       >
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
@@ -280,7 +280,7 @@ export default function StoryChapters({
       <section
         id="certificates"
         data-section="certificates"
-        className="min-h-screen flex flex-col justify-center py-24 space-y-8"
+        className="min-h-dvh flex flex-col justify-center py-24 space-y-8"
       >
         <div className="w-full md:w-[55%] space-y-4">
           <SectionLabel number="06">Certificates</SectionLabel>
@@ -318,7 +318,7 @@ export default function StoryChapters({
       <section
         id="exploring"
         data-section="exploring"
-        className="min-h-screen flex items-center py-20"
+        className="min-h-dvh flex items-center py-20"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="07">Exploring</SectionLabel>
@@ -350,7 +350,7 @@ export default function StoryChapters({
       <section
         id="end"
         data-section="end"
-        className="min-h-screen flex items-center py-20"
+        className="min-h-dvh flex items-center py-20"
       >
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
