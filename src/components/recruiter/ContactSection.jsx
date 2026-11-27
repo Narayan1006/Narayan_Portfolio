@@ -14,7 +14,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-16 border-t border-[var(--surface-hairline)]"
+      className="py-12 border-t border-[var(--surface-hairline)]"
     >
       <div className="p-8 sm:p-10 rounded-[4px] border border-[var(--surface-hairline)] space-y-6">
         <SectionLabel number="07">Contact</SectionLabel>

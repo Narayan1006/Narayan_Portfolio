@@ -5,7 +5,7 @@ export default function DsaSection() {
   return (
     <section
       id="dsa"
-      className="py-16 border-t border-[var(--surface-hairline)] space-y-8"
+      className="py-12 border-t border-[var(--surface-hairline)] space-y-6"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">

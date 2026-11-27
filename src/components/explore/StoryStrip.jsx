@@ -18,7 +18,7 @@ export default function StoryStrip({
   const pct = Math.min(100, Math.max(0, scrollProgress * 100))
 
   return (
-    <Nav className="fixed top-0 left-0 right-0 z-50">
+    <Nav fixed className="z-50">
       {/* Top hairline progress indicator */}
       <div className="w-full max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4 relative">
         <div className="flex items-center gap-3 min-w-0">

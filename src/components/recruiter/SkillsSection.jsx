@@ -5,7 +5,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-16 border-t border-[var(--surface-hairline)] space-y-8"
+      className="py-12 border-t border-[var(--surface-hairline)] space-y-6"
     >
       <div className="space-y-2">
         <SectionLabel number="05">Skills</SectionLabel>

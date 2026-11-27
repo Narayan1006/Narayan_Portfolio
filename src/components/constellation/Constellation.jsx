@@ -236,7 +236,7 @@ function ConstellationScene({
     // Update hairline edges
     const posAttr = lineGeo.attributes.position
     const colAttr = lineGeo.attributes.color
-    lineMat.opacity = activeCh === 6 ? 0.1 : isDark ? 0.24 : 0.2
+    lineMat.opacity = activeCh === 6 ? 0.16 : isDark ? 0.28 : 0.34
 
     for (let e = 0; e < edgeCount; e++) {
       const { a, b, kind } = edges[e]

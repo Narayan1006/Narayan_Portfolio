@@ -6,7 +6,7 @@ export default function RecruiterHero() {
   return (
     <section
       id="profile"
-      className="relative py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+      className="relative py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
     >
       <div className="lg:col-span-7 space-y-6">
         <div className="flex flex-wrap items-center gap-4">

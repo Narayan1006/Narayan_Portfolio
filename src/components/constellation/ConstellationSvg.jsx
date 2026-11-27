@@ -80,7 +80,7 @@ export default function ConstellationSvg({
     return { projectedNodes: pNodes, projectedEdges: pEdges, activeCh: active }
   }, [chapter, progress, nodes, edges, layouts])
 
-  const edgeOpacity = activeCh === 6 ? 0.09 : isDark ? 0.2 : 0.16
+  const edgeOpacity = activeCh === 6 ? 0.12 : isDark ? 0.26 : 0.3
 
   return (
     <svg
