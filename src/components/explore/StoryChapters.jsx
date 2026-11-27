@@ -161,7 +161,7 @@ export default function StoryChapters({
       <section
         id="hello"
         data-section="hello"
-        className="min-h-[62dvh] flex items-center py-14"
+        className="min-h-[82dvh] flex items-center py-16 sm:py-20"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="01">Hello</SectionLabel>
@@ -184,16 +184,31 @@ export default function StoryChapters({
       <section
         id="identity"
         data-section="identity"
-        className="py-14 sm:py-16 flex items-center"
+        className="min-h-[82dvh] flex items-center py-16 sm:py-20"
       >
-        <div className="w-full md:w-[45%] space-y-6">
+        <div className="w-full md:w-[46%] space-y-7">
           <SectionLabel number="02">Identity</SectionLabel>
           <h2 className="type-h2 text-[var(--surface-text)] m-0">
             {STORY_COPY.identity.title}
           </h2>
-          <p className="type-body text-[var(--surface-muted)] m-0">
+          <p className="text-[19px] leading-[1.6] text-[var(--surface-text)] max-w-[48ch] m-0">
             {STORY_COPY.identity.body}
           </p>
+          <div className="space-y-4 pt-2 border-t border-[var(--surface-hairline)]">
+            {STORY_COPY.identity.pillars.map((pillar) => (
+              <div
+                key={pillar.label}
+                className="border-l-2 border-[var(--accent)] pl-4 py-0.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4"
+              >
+                <span className="label-mono text-[var(--surface-accent-text)] w-24 shrink-0">
+                  {pillar.label}
+                </span>
+                <span className="text-[15px] text-[var(--surface-muted)]">
+                  {pillar.detail}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -201,7 +216,7 @@ export default function StoryChapters({
       <section
         id="journey"
         data-section="journey"
-        className="py-14 sm:py-16 flex items-center"
+        className="py-20 sm:py-24 flex items-center"
       >
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
@@ -232,7 +247,7 @@ export default function StoryChapters({
       <section
         id="domains"
         data-section="domains"
-        className="py-14 sm:py-16 flex items-center"
+        className="min-h-[82dvh] py-20 sm:py-24 flex items-center"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="04">Domains</SectionLabel>
@@ -271,7 +286,7 @@ export default function StoryChapters({
       <section
         id="projects"
         data-section="projects"
-        className="py-14 sm:py-16"
+        className="py-20 sm:py-24"
       >
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
@@ -302,7 +317,7 @@ export default function StoryChapters({
       <section
         id="certificates"
         data-section="certificates"
-        className="py-14 sm:py-16 flex flex-col justify-center space-y-8"
+        className="min-h-[82dvh] py-20 sm:py-24 flex flex-col justify-center space-y-8"
       >
         <div className="w-full md:w-[55%] space-y-4">
           <SectionLabel number="06">Certificates</SectionLabel>
@@ -357,7 +372,7 @@ export default function StoryChapters({
       <section
         id="exploring"
         data-section="exploring"
-        className="py-14 sm:py-16 flex items-center"
+        className="min-h-[82dvh] py-20 sm:py-24 flex items-center"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="07">Exploring</SectionLabel>
@@ -389,7 +404,7 @@ export default function StoryChapters({
       <section
         id="end"
         data-section="end"
-        className="py-14 sm:py-16 flex items-center"
+        className="min-h-[82dvh] py-20 sm:py-24 flex items-center"
       >
         <div className="w-full md:w-[48%] space-y-8 p-6 sm:p-8 rounded-[4px] border border-[var(--surface-hairline)] bg-[#040404]/90">
           <div className="space-y-4">

@@ -26,8 +26,13 @@ export const STORY_COPY = {
   },
   identity: {
     eyebrow: '02 / IDENTITY',
-    title: 'Systems built from first principles.',
-    body: SUMMARY,
+    title: 'Engineering at the intersection of AI and systems.',
+    body: 'Computer Science undergraduate building end-to-end software—from ML pipelines and LLM reasoning to production REST APIs.',
+    pillars: [
+      { label: 'AI / ML', detail: 'ML pipelines, RAG retrieval, and on-device inference.' },
+      { label: 'Backend', detail: 'Spring Boot, FastAPI, PostgreSQL, and REST architectures.' },
+      { label: 'Full Stack', detail: 'React interfaces wired end-to-end to real data.' },
+    ],
   },
   journey: {
     eyebrow: '03 / JOURNEY',

@@ -6,7 +6,7 @@ const NAV_LINKS = [
   { name: 'Profile', href: '#profile' },
   { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Problem Solving', href: '#dsa' },
+  { name: 'DSA', href: '#dsa' },
   { name: 'Skills', href: '#skills' },
   { name: 'Education', href: '#education' },
   { name: 'Contact', href: '#contact' },
@@ -34,7 +34,7 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
 
   return (
     <Nav>
-      <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
+      <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -43,16 +43,19 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
           >
             ← Gateway
           </button>
-          <span className="hidden xl:inline text-[var(--surface-hairline)]">|</span>
+          <span className="hidden sm:inline text-[var(--surface-hairline)]">|</span>
           <a
             href="#profile"
-            className="hidden xl:inline label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-2.5 label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors whitespace-nowrap"
           >
-            {PROFILE.name}
+            <span className="w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] font-['Space_Grotesk'] font-semibold text-[13px] inline-flex items-center justify-center">
+              N
+            </span>
+            <span className="hidden xl:inline">{PROFILE.name}</span>
           </a>
         </div>
 
-        <nav aria-label="Recruiter sections" className="hidden lg:flex items-center gap-4 xl:gap-5">
+        <nav aria-label="Recruiter sections" className="hidden lg:flex items-center gap-2 xl:gap-4">
           {NAV_LINKS.map((link) => {
             const id = link.href.slice(1)
             const isActive = activeSection === id
@@ -60,10 +63,11 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
               <a
                 key={id}
                 href={link.href}
-                className={`label-mono text-[11px] min-h-[44px] inline-flex items-center whitespace-nowrap transition-colors ${
+                aria-current={isActive ? 'location' : undefined}
+                className={`label-mono text-[11px] min-h-[44px] px-2 inline-flex items-center whitespace-nowrap border-b-2 transition-colors ${
                   isActive
-                    ? 'text-[var(--surface-accent-text)]'
-                    : 'text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
+                    ? 'border-[#E8A33D] text-[var(--surface-text)]'
+                    : 'border-transparent text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
                 }`}
               >
                 {link.name}
@@ -72,12 +76,12 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           {onNavigate && (
             <button
               type="button"
               onClick={() => onNavigate('explore')}
-              className="hidden sm:inline-flex label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] bg-transparent items-center cursor-pointer"
+              className="hidden sm:inline-flex label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] hover:border-[var(--accent)] bg-transparent items-center cursor-pointer whitespace-nowrap"
             >
               Story →
             </button>
@@ -105,10 +109,11 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
             <a
               key={id}
               href={link.href}
-              className={`label-mono text-[11px] min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 transition-colors ${
+              aria-current={isActive ? 'location' : undefined}
+              className={`label-mono text-[11px] min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                 isActive
-                  ? 'text-[var(--surface-accent-text)]'
-                  : 'text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
+                  ? 'border-[#E8A33D] text-[var(--surface-text)]'
+                  : 'border-transparent text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
               }`}
             >
               {link.name}

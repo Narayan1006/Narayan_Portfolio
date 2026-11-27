@@ -19,22 +19,25 @@ export default function StoryStrip({
 
   return (
     <Nav fixed className="z-50">
-      {/* Top hairline progress indicator */}
       <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4 relative">
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-3 min-w-0 shrink-0">
           <button
             type="button"
             onClick={onNavigateBack}
-            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
           >
             ← Gateway
           </button>
-          <span className="md:hidden label-mono text-[var(--surface-text)] truncate">
+          <span className="text-[var(--surface-hairline)]">|</span>
+          <span className="xl:hidden label-mono text-[var(--surface-text)] truncate">
             {currentChapter.number} · {currentChapter.label}
+          </span>
+          <span className="hidden xl:inline label-mono text-[var(--surface-muted)]">
+            Story
           </span>
         </div>
 
-        <nav aria-label="Story chapters" className="hidden md:flex items-center gap-3 lg:gap-4">
+        <nav aria-label="Story chapters" className="hidden md:flex items-center gap-1 lg:gap-2">
           {CHAPTERS.map((ch, idx) => {
             const isActive = idx === activeChapterIndex
             const isPassed = idx < activeChapterIndex
@@ -43,25 +46,27 @@ export default function StoryStrip({
                 key={ch.id}
                 type="button"
                 onClick={() => handleJump(ch.id)}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-1 bg-transparent border-0 cursor-pointer group"
+                title={`${ch.number} — ${ch.label}`}
                 aria-current={isActive ? 'step' : undefined}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-2 lg:px-2.5 bg-transparent border-0 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  isActive
+                    ? 'border-[#E8A33D] text-[var(--surface-text)]'
+                    : 'border-transparent text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
+                }`}
               >
                 <span
-                  className={`w-1.5 h-1.5 rounded-[4px] transition-colors ${
+                  className={`w-1.5 h-1.5 rounded-[2px] transition-colors ${
                     isActive
                       ? 'bg-[#E8A33D]'
                       : isPassed
                       ? 'bg-[var(--surface-text)]'
-                      : 'bg-[var(--surface-hairline)] group-hover:bg-[var(--surface-muted)]'
+                      : 'bg-[var(--surface-hairline)]'
                   }`}
                 />
-                <span
-                  className={`label-mono text-[11px] transition-colors ${
-                    isActive
-                      ? 'text-[var(--surface-text)]'
-                      : 'text-[var(--surface-muted)] group-hover:text-[var(--surface-text)]'
-                  }`}
-                >
+                <span className="label-mono text-[11px] xl:hidden">
+                  {ch.number}
+                </span>
+                <span className="hidden xl:inline label-mono text-[11px]">
                   {ch.label}
                 </span>
               </button>
@@ -73,7 +78,7 @@ export default function StoryStrip({
           <button
             type="button"
             onClick={() => onNavigate?.('recruiter')}
-            className="label-mono text-[var(--surface-accent-text)] hover:opacity-80 transition-opacity min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] bg-transparent inline-flex items-center cursor-pointer"
+            className="label-mono text-[var(--surface-accent-text)] hover:opacity-80 transition-opacity min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] hover:border-[var(--accent)] bg-transparent inline-flex items-center cursor-pointer whitespace-nowrap"
           >
             Recruiter →
           </button>
