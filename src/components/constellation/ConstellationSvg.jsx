@@ -62,8 +62,6 @@ export default function ConstellationSvg({
     const pEdges = []
     for (let e = 0; e < edges.length; e++) {
       const { a, b, kind } = edges[e]
-      const isSilhouetteEdge = kind === 'silhouette'
-      if (active === 8 ? !isSilhouetteEdge : isSilhouetteEdge) continue
       const na = pNodes[a]
       const nb = pNodes[b]
       if (na.scale < 0.03 || nb.scale < 0.03) continue
@@ -82,7 +80,8 @@ export default function ConstellationSvg({
     return { projectedNodes: pNodes, projectedEdges: pEdges, activeCh: active }
   }, [chapter, progress, nodes, edges, layouts])
 
-  const edgeOpacity = activeCh === 6 ? 0.12 : isDark ? 0.26 : 0.3
+  const edgeOpacity = activeCh === 8 ? 0.14 : activeCh === 6 ? 0.12 : isDark ? 0.26 : 0.3
+  const showPicture = activeCh === 8
 
   return (
     <svg
@@ -90,6 +89,16 @@ export default function ConstellationSvg({
       className={`w-full h-full select-none pointer-events-none ${className}`}
       aria-hidden="true"
     >
+      {showPicture && (
+        <image
+          href="/hero-developer.webp"
+          x="-2.1"
+          y="-2.1"
+          width="4.2"
+          height="4.2"
+          preserveAspectRatio="xMidYMid meet"
+        />
+      )}
       <g>
         {projectedEdges.map((edge) => {
           const isFocused =

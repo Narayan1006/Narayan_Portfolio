@@ -8,6 +8,9 @@ import {
   BufferGeometry,
   BufferAttribute,
   LineBasicMaterial,
+  TextureLoader,
+  SRGBColorSpace,
+  DoubleSide,
 } from 'three'
 import {
   CONSTELLATION_GRAPH,
@@ -22,6 +25,96 @@ const LIGHT_MUTED_HEX = '#6B665C'
 const DARK_BG_HEX = '#040404'
 const DARK_NODE_HEX = '#F2EFE8'
 const DARK_MUTED_HEX = '#9A968C'
+
+const GRID_N = 22
+const PLANE_SIZE = 4.2
+
+function seededRand(seed) {
+  let a = seed >>> 0
+  return () => {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function buildImageShardData() {
+  const rng = seededRand(20261127)
+  const triCount = GRID_N * GRID_N * 2
+  const uvs = new Float32Array(triCount * 6)
+  const targetCentroids = new Float32Array(triCount * 3)
+  const scatterCentroids = new Float32Array(triCount * 3)
+  const localVerts = new Float32Array(triCount * 9)
+  const scatterRot = new Float32Array(triCount * 3)
+
+  const cell = PLANE_SIZE / GRID_N
+  const half = PLANE_SIZE / 2
+  let tIdx = 0
+
+  for (let iy = 0; iy < GRID_N; iy++) {
+    for (let ix = 0; ix < GRID_N; ix++) {
+      const x0 = -half + ix * cell
+      const x1 = x0 + cell
+      const y0 = -half + iy * cell
+      const y1 = y0 + cell
+
+      const u0 = ix / GRID_N
+      const u1 = (ix + 1) / GRID_N
+      const v0 = iy / GRID_N
+      const v1 = (iy + 1) / GRID_N
+
+      const tris = [
+        [
+          [x0, y0, u0, v0],
+          [x1, y0, u1, v0],
+          [x1, y1, u1, v1],
+        ],
+        [
+          [x0, y0, u0, v0],
+          [x1, y1, u1, v1],
+          [x0, y1, u0, v1],
+        ],
+      ]
+
+      for (const tri of tris) {
+        const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3
+        const cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3
+
+        const c3 = tIdx * 3
+        targetCentroids[c3] = cx
+        targetCentroids[c3 + 1] = cy
+        targetCentroids[c3 + 2] = 0
+
+        // Scattered 3D position for the torn-down state
+        const angle = rng() * Math.PI * 2
+        const rad = 0.8 + rng() * 2.2
+        scatterCentroids[c3] = cx * 1.45 + Math.cos(angle) * rad * 0.65
+        scatterCentroids[c3 + 1] = cy * 1.25 + Math.sin(angle) * rad * 0.55
+        scatterCentroids[c3 + 2] = (rng() - 0.5) * 2.4
+
+        scatterRot[c3] = (rng() - 0.5) * Math.PI * 2.2
+        scatterRot[c3 + 1] = (rng() - 0.5) * Math.PI * 2.2
+        scatterRot[c3 + 2] = (rng() - 0.5) * Math.PI * 2.2
+
+        const v9 = tIdx * 9
+        const u6 = tIdx * 6
+        for (let k = 0; k < 3; k++) {
+          localVerts[v9 + k * 3] = tri[k][0] - cx
+          localVerts[v9 + k * 3 + 1] = tri[k][1] - cy
+          localVerts[v9 + k * 3 + 2] = 0
+          uvs[u6 + k * 2] = tri[k][2]
+          uvs[u6 + k * 2 + 1] = tri[k][3]
+        }
+
+        tIdx += 1
+      }
+    }
+  }
+
+  return { triCount, uvs, targetCentroids, scatterCentroids, localVerts, scatterRot }
+}
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(() =>
@@ -56,14 +149,16 @@ function ConstellationScene({
 
   const meshRef = useRef()
   const linesRef = useRef()
+  const shardMeshRef = useRef()
   const groupRef = useRef()
   const { gl, invalidate } = useThree()
 
-  // Keep latest props in refs so useFrame never triggers React re-renders
   const stateRef = useRef({ chapter, progress, theme, activeProjectIndex, reducedMotion, autoRotate, offsetX })
   stateRef.current = { chapter, progress, theme, activeProjectIndex, reducedMotion, autoRotate, offsetX }
 
-  // Reusable math objects (zero allocations in useFrame)
+  // Entrance assembly animation for Gateway (chapter=8, progress=null)
+  const gatewayAssembleRef = useRef(reducedMotion ? 1 : 0)
+
   const dummy = useMemo(() => new Object3D(), [])
   const tmpColor = useMemo(() => new Color(), [])
   const accentColor = useMemo(() => new Color(ACCENT_HEX), [])
@@ -72,7 +167,6 @@ function ConstellationScene({
   const mutedColor = useMemo(() => new Color(), [])
   const edgeTmpColor = useMemo(() => new Color(), [])
 
-  // Pre-allocated typed arrays for current interpolated node positions & scales
   const curPos = useMemo(() => new Float32Array(nodeCount * 3), [nodeCount])
   const curScale = useMemo(() => new Float32Array(nodeCount), [nodeCount])
   const linePositions = useMemo(() => new Float32Array(edgeCount * 6), [edgeCount])
@@ -80,10 +174,7 @@ function ConstellationScene({
 
   const sphereGeo = useMemo(() => new IcosahedronGeometry(1, 1), [])
   const sphereMat = useMemo(
-    () =>
-      new MeshBasicMaterial({
-        toneMapped: false,
-      }),
+    () => new MeshBasicMaterial({ toneMapped: false }),
     []
   )
 
@@ -106,10 +197,39 @@ function ConstellationScene({
     []
   )
 
-  // FPS sampling ref
+  // UV-mapped image shard mesh (1 draw call)
+  const shardData = useMemo(() => buildImageShardData(), [])
+  const shardPositions = useMemo(
+    () => new Float32Array(shardData.triCount * 9),
+    [shardData.triCount]
+  )
+  const shardGeo = useMemo(() => {
+    const geo = new BufferGeometry()
+    geo.setAttribute('position', new BufferAttribute(shardPositions, 3))
+    geo.setAttribute('uv', new BufferAttribute(shardData.uvs, 2))
+    return geo
+  }, [shardPositions, shardData.uvs])
+
+  const shardTexture = useMemo(() => {
+    const tex = new TextureLoader().load('/hero-developer.webp')
+    tex.colorSpace = SRGBColorSpace
+    return tex
+  }, [])
+
+  const shardMat = useMemo(
+    () =>
+      new MeshBasicMaterial({
+        map: shardTexture,
+        transparent: true,
+        alphaTest: 0.02,
+        side: DoubleSide,
+        toneMapped: false,
+      }),
+    [shardTexture]
+  )
+
   const fpsRef = useRef({ frames: 0, lastTime: performance.now() })
 
-  // Initialize positions on mount
   useEffect(() => {
     const { fromChapter, toChapter, alpha } = resolveChapterBlend(chapter, progress)
     const fromL = layouts[fromChapter]
@@ -125,19 +245,21 @@ function ConstellationScene({
     invalidate()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Dispose geometries and materials on unmount (e.g., resizing below 768px)
   useEffect(() => {
     return () => {
       sphereGeo.dispose()
       sphereMat.dispose()
       lineGeo.dispose()
       lineMat.dispose()
+      shardGeo.dispose()
+      shardMat.dispose()
+      shardTexture.dispose()
     }
-  }, [sphereGeo, sphereMat, lineGeo, lineMat])
+  }, [sphereGeo, sphereMat, lineGeo, lineMat, shardGeo, shardMat, shardTexture])
 
-  // Trigger demand-render when props change in reduced-motion mode
   useEffect(() => {
     if (reducedMotion) {
+      gatewayAssembleRef.current = 1
       invalidate()
     }
   }, [chapter, progress, theme, activeProjectIndex, offsetX, reducedMotion, invalidate])
@@ -168,18 +290,92 @@ function ConstellationScene({
     const elapsed = state.clock.getElapsedTime()
     const lerpFactor = isReduced ? 1 : Math.min(1, delta * 6.5)
 
-    // Horizontal group offset (allows full-width canvas to shift smoothly from right half to full screen)
     groupRef.current.position.x += (targetOffsetX - groupRef.current.position.x) * lerpFactor
 
-    // Slow, calm rotation (disabled under reduced motion)
+    // Gentle sway (calmer when assembled into picture)
+    const isGatewayMode = prog == null && ch === 8
+    if (isGatewayMode && !isReduced) {
+      gatewayAssembleRef.current = Math.min(1, gatewayAssembleRef.current + delta * 0.95)
+    }
+
+    // Compute image assembly factor [0..1]
+    let assembleT = 0
+    let shardVisibility = 0
+    if (isGatewayMode) {
+      const gt = gatewayAssembleRef.current
+      assembleT = gt * gt * (3 - 2 * gt)
+      shardVisibility = 1
+    } else {
+      const p = prog ?? 0
+      // Chapter 1 (p < 0.06): hidden at single point
+      // Chapters 2..7 (0.06 -> 0.86): torn apart & drifting in 3D, gradually gathering
+      // Chapter 8 (0.86 -> 1.0): snaps cleanly together into assembled picture
+      shardVisibility = Math.max(0, Math.min(1, (p - 0.05) / 0.14))
+      if (p >= 0.72) {
+        const rawA = Math.max(0, Math.min(1, (p - 0.72) / 0.24))
+        assembleT = rawA * rawA * (3 - 2 * rawA)
+      } else {
+        assembleT = Math.max(0, Math.min(0.18, p * 0.22))
+      }
+    }
+
     if (!isReduced && rotate) {
-      groupRef.current.rotation.y = Math.sin(elapsed * 0.08) * 0.16 + elapsed * 0.025
-      groupRef.current.rotation.x = Math.cos(elapsed * 0.06) * 0.05
+      const swayAmt = 0.12 * (1 - assembleT * 0.65)
+      groupRef.current.rotation.y = Math.sin(elapsed * 0.25) * swayAmt
+      groupRef.current.rotation.x = Math.cos(elapsed * 0.2) * (swayAmt * 0.3)
     } else if (isReduced) {
       groupRef.current.rotation.set(0, 0, 0)
     }
 
-    // Update node transforms & instance colors
+    // Update UV-mapped image shards
+    if (shardMeshRef.current) {
+      const { triCount, targetCentroids, scatterCentroids, localVerts, scatterRot } = shardData
+      shardMat.opacity = shardVisibility
+      shardMeshRef.current.visible = shardVisibility > 0.01
+
+      const explode = 1 - assembleT
+      const shardScale = 0.35 + 0.65 * assembleT
+
+      for (let t = 0; t < triCount; t++) {
+        const c3 = t * 3
+        const cx =
+          targetCentroids[c3] * assembleT + scatterCentroids[c3] * explode
+        const cy =
+          targetCentroids[c3 + 1] * assembleT + scatterCentroids[c3 + 1] * explode
+        const cz =
+          targetCentroids[c3 + 2] * assembleT + scatterCentroids[c3 + 2] * explode
+
+        const rx = scatterRot[c3] * explode
+        const ry = scatterRot[c3 + 1] * explode
+        const rz = scatterRot[c3 + 2] * explode
+
+        const cosZ = Math.cos(rz)
+        const sinZ = Math.sin(rz)
+        const cosY = Math.cos(ry)
+        const sinY = Math.sin(ry)
+        const cosX = Math.cos(rx)
+
+        const v9 = t * 9
+        for (let k = 0; k < 3; k++) {
+          const lx = localVerts[v9 + k * 3] * shardScale
+          const ly = localVerts[v9 + k * 3 + 1] * shardScale
+
+          // Fast inline 3D rotation
+          const x1 = lx * cosZ - ly * sinZ
+          const y1 = lx * sinZ + ly * cosZ
+          const x2 = x1 * cosY
+          const z2 = -x1 * sinY
+          const y2 = y1 * cosX
+
+          shardPositions[v9 + k * 3] = cx + x2
+          shardPositions[v9 + k * 3 + 1] = cy + y2
+          shardPositions[v9 + k * 3 + 2] = cz + z2
+        }
+      }
+      shardGeo.attributes.position.needsUpdate = true
+    }
+
+    // Update Constellation nodes
     for (let i = 0; i < nodeCount; i++) {
       const a = fromL[i]
       const b = toL[i]
@@ -203,7 +399,6 @@ function ConstellationScene({
       dummy.updateMatrix()
       meshRef.current.setMatrixAt(i, dummy.matrix)
 
-      // Determine node color: highlight active project in Ch 5, or accent core/hub nodes
       const isFocusedProject =
         activeCh === 5 &&
         nodes[i].type === 'project' &&
@@ -236,7 +431,7 @@ function ConstellationScene({
     // Update hairline edges
     const posAttr = lineGeo.attributes.position
     const colAttr = lineGeo.attributes.color
-    lineMat.opacity = activeCh === 6 ? 0.16 : isDark ? 0.28 : 0.34
+    lineMat.opacity = activeCh === 8 ? 0.14 : activeCh === 6 ? 0.16 : isDark ? 0.28 : 0.34
 
     for (let e = 0; e < edgeCount; e++) {
       const { a, b, kind } = edges[e]
@@ -244,11 +439,7 @@ function ConstellationScene({
       const sb = curScale[b]
       const e6 = e * 6
 
-      const isSilhouetteEdge = kind === 'silhouette'
-      const hideForChapter = activeCh === 8 ? !isSilhouetteEdge : isSilhouetteEdge
-
-      if (hideForChapter || sa < 0.03 || sb < 0.03) {
-        // Collapse hidden edge to origin so it renders nothing
+      if (sa < 0.03 || sb < 0.03) {
         linePositions[e6] = 0
         linePositions[e6 + 1] = 0
         linePositions[e6 + 2] = 0
@@ -270,7 +461,6 @@ function ConstellationScene({
       linePositions[e6 + 4] = curPos[b3 + 1] + driftB
       linePositions[e6 + 5] = curPos[b3 + 2]
 
-      // Color edges subtly; opacity/contrast decreases with edge length
       const isProjEdge =
         activeCh === 5 &&
         kind === 'project' &&
@@ -297,7 +487,6 @@ function ConstellationScene({
     posAttr.needsUpdate = true
     colAttr.needsUpdate = true
 
-    // Report FPS & draw calls for dev harness
     if (onStats) {
       fpsRef.current.frames += 1
       const now = performance.now()
@@ -330,6 +519,12 @@ function ConstellationScene({
         material={lineMat}
         frustumCulled={false}
       />
+      <mesh
+        ref={shardMeshRef}
+        geometry={shardGeo}
+        material={shardMat}
+        frustumCulled={false}
+      />
     </group>
   )
 }
@@ -351,14 +546,12 @@ export default function Constellation({
     typeof document !== 'undefined' ? document.visibilityState === 'visible' : true
   )
 
-  // Pause rendering when tab is hidden
   useEffect(() => {
     const onVis = () => setIsTabActive(document.visibilityState === 'visible')
     document.addEventListener('visibilitychange', onVis)
     return () => document.removeEventListener('visibilitychange', onVis)
   }, [])
 
-  // Pause rendering when canvas is scrolled off-screen
   useEffect(() => {
     if (!containerRef.current || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(
