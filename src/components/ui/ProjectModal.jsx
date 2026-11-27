@@ -107,17 +107,17 @@ export default function ProjectModal({ project, onClose, dark = false }) {
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-[100] bg-[#040404]/75 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[100] bg-[#040404]/75 flex items-start sm:items-center justify-center p-4 sm:p-8 overflow-y-auto"
     >
       <div
         ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
         className={`${
           dark ? 'theme-dark bg-[#040404] text-[#F2EFE8]' : 'theme-light bg-[#EBE7DF] text-[#14130F]'
-        } w-full max-w-2xl max-h-[88dvh] overflow-y-auto rounded-[4px] border border-[var(--surface-hairline)] p-6 sm:p-8 space-y-6`}
+        } w-full max-w-5xl my-auto rounded-[4px] border border-[var(--surface-hairline)] p-6 sm:p-10 space-y-6`}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[var(--surface-hairline)]">
           <div className="space-y-1.5">
             <div className="flex items-center gap-3">
               {project.number && (
@@ -145,137 +145,147 @@ export default function ProjectModal({ project, onClose, dark = false }) {
           </Button>
         </div>
 
-        {/* Description */}
-        <p className="type-body text-[var(--surface-muted)] m-0">
-          {project.description}
-        </p>
+        {/* 2-Column Body (fits cleanly without internal scroll on desktop) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left: Overview, Pipeline, Highlights */}
+          <div className="lg:col-span-7 space-y-6">
+            <p className="type-body text-[var(--surface-muted)] m-0">
+              {project.description}
+            </p>
 
-        {/* Architecture / Pipeline */}
-        {project.pipeline?.length > 0 && (
-          <div className="p-4 rounded-[4px] border border-[var(--surface-hairline)] space-y-2">
-            <span className="label-mono text-[var(--surface-muted)] block">
-              Architecture Pipeline
-            </span>
-            <div className="flex flex-wrap items-center gap-2 text-[14px] text-[var(--surface-text)] font-['Space_Grotesk'] font-medium">
-              {project.pipeline.map((step, i) => (
-                <span key={step} className="inline-flex items-center gap-2">
-                  <span>{step}</span>
-                  {i < project.pipeline.length - 1 && (
-                    <span className="text-[var(--surface-accent-text)]" aria-hidden="true">→</span>
-                  )}
+            {project.pipeline?.length > 0 && (
+              <div className="p-4 rounded-[4px] border border-[var(--surface-hairline)] space-y-2">
+                <span className="label-mono text-[var(--surface-muted)] block">
+                  Architecture Pipeline
                 </span>
-              ))}
-            </div>
-          </div>
-        )}
+                <div className="flex flex-wrap items-center gap-2 text-[14px] text-[var(--surface-text)] font-['Space_Grotesk'] font-medium">
+                  {project.pipeline.map((step, i) => (
+                    <span key={step} className="inline-flex items-center gap-2">
+                      <span>{step}</span>
+                      {i < project.pipeline.length - 1 && (
+                        <span className="text-[var(--surface-accent-text)]" aria-hidden="true">→</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
-        {/* Highlights */}
-        {project.highlights?.length > 0 && (
-          <div className="space-y-2.5">
-            <span className="label-mono text-[var(--surface-muted)] block">
-              Engineering Highlights
-            </span>
-            <ul className="space-y-2 pl-5 m-0 list-disc text-[15px] leading-relaxed text-[var(--surface-text)]">
-              {project.highlights.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* GitHub Repository Live Metadata */}
-        <div className="p-4 rounded-[4px] border border-[var(--surface-hairline)] space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="label-mono text-[var(--surface-accent-text)]">
-              GitHub Repository
-            </span>
-            {cacheKey && (
-              <span className="label-mono text-[var(--surface-muted)]">
-                {cacheKey}
-              </span>
+            {project.highlights?.length > 0 && (
+              <div className="space-y-2.5">
+                <span className="label-mono text-[var(--surface-muted)] block">
+                  Engineering Highlights
+                </span>
+                <ul className="space-y-2 pl-5 m-0 list-disc text-[15px] leading-relaxed text-[var(--surface-text)]">
+                  {project.highlights.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
 
-          {repoStatus === 'none' && (
-            <p className="text-[14px] text-[var(--surface-muted)] m-0">
-              Repository link not listed for this project.
-            </p>
-          )}
+          {/* Right: GitHub Repo, Tech Stack, Actions */}
+          <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
+            <div className="space-y-6">
+              <div className="p-5 rounded-[4px] border border-[var(--surface-hairline)] space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="label-mono text-[var(--surface-accent-text)]">
+                    GitHub Repository
+                  </span>
+                  {cacheKey && (
+                    <span className="label-mono text-[var(--surface-muted)] truncate">
+                      {cacheKey}
+                    </span>
+                  )}
+                </div>
 
-          {repoStatus === 'loading' && (
-            <p className="label-mono text-[var(--surface-muted)] m-0">
-              Fetching repository metadata…
-            </p>
-          )}
-
-          {repoStatus === 'error' && (
-            <p className="text-[14px] text-[var(--surface-muted)] m-0">
-              Live GitHub stats unavailable right now. Open the repository directly below.
-            </p>
-          )}
-
-          {repoStatus === 'loaded' && repoInfo && (
-            <div className="space-y-3">
-              {repoInfo.description && (
-                <p className="text-[14px] text-[var(--surface-text)] m-0">
-                  {repoInfo.description}
-                </p>
-              )}
-              <div className="flex flex-wrap gap-x-6 gap-y-2 label-mono text-[var(--surface-muted)]">
-                <span>Stars: <strong className="text-[var(--surface-text)]">{repoInfo.stars}</strong></span>
-                <span>Forks: <strong className="text-[var(--surface-text)]">{repoInfo.forks}</strong></span>
-                {repoInfo.language && (
-                  <span>Language: <strong className="text-[var(--surface-text)]">{repoInfo.language}</strong></span>
+                {repoStatus === 'none' && (
+                  <p className="text-[14px] text-[var(--surface-muted)] m-0">
+                    Repository link not listed for this project.
+                  </p>
                 )}
-                {repoInfo.pushedAt && (
-                  <span>Updated: <strong className="text-[var(--surface-text)]">{repoInfo.pushedAt}</strong></span>
+
+                {repoStatus === 'loading' && (
+                  <p className="label-mono text-[var(--surface-muted)] m-0">
+                    Fetching repository metadata…
+                  </p>
                 )}
-                {repoInfo.license && (
-                  <span>License: <strong className="text-[var(--surface-text)]">{repoInfo.license}</strong></span>
+
+                {repoStatus === 'error' && (
+                  <p className="text-[14px] text-[var(--surface-muted)] m-0">
+                    Live GitHub stats unavailable right now. Open the repository directly below.
+                  </p>
+                )}
+
+                {repoStatus === 'loaded' && repoInfo && (
+                  <div className="space-y-3">
+                    {repoInfo.description && (
+                      <p className="text-[14px] leading-relaxed text-[var(--surface-text)] m-0">
+                        {repoInfo.description}
+                      </p>
+                    )}
+                    <div className="grid grid-cols-2 gap-2 pt-1 label-mono text-[var(--surface-muted)]">
+                      <span>Stars: <strong className="text-[var(--surface-text)]">{repoInfo.stars}</strong></span>
+                      <span>Forks: <strong className="text-[var(--surface-text)]">{repoInfo.forks}</strong></span>
+                      {repoInfo.language && (
+                        <span>Lang: <strong className="text-[var(--surface-text)]">{repoInfo.language}</strong></span>
+                      )}
+                      {repoInfo.pushedAt && (
+                        <span>Updated: <strong className="text-[var(--surface-text)]">{repoInfo.pushedAt}</strong></span>
+                      )}
+                      {repoInfo.license && (
+                        <span>License: <strong className="text-[var(--surface-text)]">{repoInfo.license}</strong></span>
+                      )}
+                    </div>
+                    {repoInfo.topics.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {repoInfo.topics.map((topic) => (
+                          <TagChip key={topic}>{topic}</TagChip>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
-              {repoInfo.topics.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {repoInfo.topics.map((topic) => (
-                    <TagChip key={topic}>{topic}</TagChip>
-                  ))}
+
+              {project.tech?.length > 0 && (
+                <div className="space-y-2.5">
+                  <span className="label-mono text-[var(--surface-muted)] block">
+                    Tech Stack
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <TagChip key={t}>{t}</TagChip>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
-          )}
-        </div>
 
-        {/* Tech Stack */}
-        {project.tech?.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <TagChip key={t}>{t}</TagChip>
-            ))}
+            <div className="pt-4 border-t border-[var(--surface-hairline)] flex flex-wrap gap-3">
+              {project.github && (
+                <Button
+                  variant="primary"
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on GitHub ↗
+                </Button>
+              )}
+              {project.live && (
+                <Button
+                  variant="ghost"
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Live ↗
+                </Button>
+              )}
+            </div>
           </div>
-        )}
-
-        {/* Footer Actions */}
-        <div className="pt-2 border-t border-[var(--surface-hairline)] flex flex-wrap gap-3">
-          {project.github && (
-            <Button
-              variant="primary"
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on GitHub ↗
-            </Button>
-          )}
-          {project.live && (
-            <Button
-              variant="ghost"
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Live ↗
-            </Button>
-          )}
         </div>
       </div>
     </div>

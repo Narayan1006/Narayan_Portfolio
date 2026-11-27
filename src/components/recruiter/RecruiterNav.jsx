@@ -35,24 +35,24 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
   return (
     <Nav>
       <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={onNavigateBack}
-            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0 shrink-0"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
           >
             ← Gateway
           </button>
-          <span className="hidden sm:inline text-[var(--surface-hairline)]">|</span>
+          <span className="hidden xl:inline text-[var(--surface-hairline)]">|</span>
           <a
             href="#profile"
-            className="hidden sm:inline label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors truncate"
+            className="hidden xl:inline label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors whitespace-nowrap"
           >
             {PROFILE.name}
           </a>
         </div>
 
-        <nav aria-label="Recruiter sections" className="hidden lg:flex items-center gap-5">
+        <nav aria-label="Recruiter sections" className="hidden lg:flex items-center gap-4 xl:gap-5">
           {NAV_LINKS.map((link) => {
             const id = link.href.slice(1)
             const isActive = activeSection === id
@@ -60,7 +60,7 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
               <a
                 key={id}
                 href={link.href}
-                className={`label-mono text-[11px] min-h-[44px] inline-flex items-center transition-colors ${
+                className={`label-mono text-[11px] min-h-[44px] inline-flex items-center whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-[var(--surface-accent-text)]'
                     : 'text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
