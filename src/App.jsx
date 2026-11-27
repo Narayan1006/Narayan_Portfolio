@@ -3,6 +3,7 @@ import GatewayScreen from './components/GatewayScreen'
 
 const RecruiterPage = lazy(() => import('./pages/RecruiterPage'))
 const ExplorePage = lazy(() => import('./pages/ExplorePage'))
+const DevConstellationPage = lazy(() => import('./pages/DevConstellationPage'))
 
 const PageFallback = () => (
   <div className="fixed inset-0 z-50 bg-[#EBE7DF] flex flex-col justify-center items-center">
@@ -11,17 +12,19 @@ const PageFallback = () => (
 )
 
 export default function App() {
-  const [currentView, setCurrentView] = useState('gateway') // 'gateway' | 'explore' | 'recruiter'
+  const [currentView, setCurrentView] = useState('gateway') // 'gateway' | 'explore' | 'recruiter' | 'dev-constellation'
 
   useEffect(() => {
     const path = window.location.pathname
     if (path === '/explore') setCurrentView('explore')
     else if (path === '/recruiter') setCurrentView('recruiter')
+    else if (path === '/dev/constellation') setCurrentView('dev-constellation')
 
     const handlePopState = () => {
       const p = window.location.pathname
       if (p === '/explore') setCurrentView('explore')
       else if (p === '/recruiter') setCurrentView('recruiter')
+      else if (p === '/dev/constellation') setCurrentView('dev-constellation')
       else setCurrentView('gateway')
     }
 
@@ -33,6 +36,14 @@ export default function App() {
     setCurrentView(view)
     const newPath = view === 'gateway' ? '/' : `/${view}`
     window.history.pushState({}, '', newPath)
+  }
+
+  if (currentView === 'dev-constellation') {
+    return (
+      <Suspense fallback={<PageFallback />}>
+        <DevConstellationPage />
+      </Suspense>
+    )
   }
 
   if (currentView === 'explore') {
