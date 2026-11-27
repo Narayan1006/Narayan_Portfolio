@@ -70,9 +70,13 @@ export default function GatewayScreen({ onNavigate }) {
       <header className="relative z-10 w-full border-b border-[var(--surface-hairline)]">
         <div className="max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] font-['Space_Grotesk'] font-semibold text-[13px] inline-flex items-center justify-center">
-              N
-            </span>
+            <img
+              src="/monogram.webp"
+              alt=""
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-[4px] border border-[var(--surface-hairline)] object-contain bg-[#EBE7DF]"
+            />
             <span className="label-mono text-[#14130F]">
               {PROFILE.name}
             </span>

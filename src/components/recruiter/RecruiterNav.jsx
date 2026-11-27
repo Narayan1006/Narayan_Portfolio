@@ -34,7 +34,7 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
 
   return (
     <Nav>
-      <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
@@ -48,14 +48,18 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
             href="#profile"
             className="hidden sm:inline-flex items-center gap-2.5 label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors whitespace-nowrap"
           >
-            <span className="w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] font-['Space_Grotesk'] font-semibold text-[13px] inline-flex items-center justify-center">
-              N
-            </span>
+            <img
+              src="/monogram.webp"
+              alt=""
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-[4px] border border-[var(--surface-hairline)] object-contain bg-[#EBE7DF]"
+            />
             <span className="hidden xl:inline">{PROFILE.name}</span>
           </a>
         </div>
 
-        <nav aria-label="Recruiter sections" className="hidden lg:flex items-center gap-2 xl:gap-4">
+        <nav aria-label="Recruiter sections" className="hidden lg:flex flex-1 justify-center items-center gap-2 xl:gap-4 min-w-0">
           {NAV_LINKS.map((link) => {
             const id = link.href.slice(1)
             const isActive = activeSection === id

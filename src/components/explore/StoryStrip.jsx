@@ -24,7 +24,7 @@ export default function StoryStrip({
 
   return (
     <Nav fixed className="z-50">
-      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3 relative">
+      <div className="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 relative">
         {/* Left: Back to Gateway */}
         <div className="flex items-center shrink-0">
           <button
