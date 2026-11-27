@@ -36,8 +36,10 @@ The site is organized into three focused routes:
 ```text
 public/
 ├── certificates/               # 7 WebP certificate & badge assets
-├── apple-touch-icon.png        # 180x180 monogram "N" touch icon
-├── favicon.svg                 # Monogram "N" vector favicon
+├── apple-touch-icon.png        # 180x180 developer-at-laptop touch icon
+├── favicon.png                 # 64x64 developer-at-laptop favicon
+├── hero-developer.webp         # 600x600 transparent illustration for shard assembly
+├── monogram.webp               # 64x64 navbar monogram
 ├── Narayan_resume.pdf          # Downloadable resume
 ├── og-image.png                # 1200x630 Open Graph preview image
 ├── robots.txt
@@ -62,7 +64,7 @@ src/
 │   │   ├── RecruiterHero.jsx   # Profile + desktop-only static ConstellationSvg accent
 │   │   ├── RecruiterNav.jsx    # Sticky solid nav + mobile anchor bar
 │   │   └── SkillsSection.jsx
-│   ├── ui/                     # Reusable primitives (Button, Card, Nav, StatBlock, etc.)
+│   ├── ui/                     # Reusable primitives (Button, Card, Nav, ProjectModal, etc.)
 │   └── GatewayScreen.jsx
 ├── config/
 │   └── siteConfig.js           # Canonical SITE_URL and per-route metadata
