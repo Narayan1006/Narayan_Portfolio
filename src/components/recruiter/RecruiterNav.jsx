@@ -1,144 +1,97 @@
 import { useState, useEffect } from 'react'
 import { PROFILE } from '../../data/recruiterData'
+import { Button, Nav } from '../ui'
 
-export default function RecruiterNav({ onNavigateBack }) {
-  const [scrolled, setScrolled] = useState(false)
-  const [scrollProgress, setScrollProgress] = useState(0)
+const NAV_LINKS = [
+  { name: 'Profile', href: '#profile' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Problem Solving', href: '#dsa' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Education', href: '#education' },
+  { name: 'Contact', href: '#contact' },
+]
+
+export default function RecruiterNav({ onNavigateBack, onNavigate }) {
   const [activeSection, setActiveSection] = useState('profile')
-
-  const navLinks = [
-    { name: 'PROFILE', href: '#profile' },
-    { name: 'EXPERIENCE', href: '#experience' },
-    { name: 'PROJECTS', href: '#projects' },
-    { name: 'DSA', href: '#dsa' },
-    { name: 'SKILLS', href: '#skills' },
-    { name: 'EDUCATION', href: '#education' },
-    { name: 'CONTACT', href: '#contact' },
-  ]
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollY = window.scrollY
-      setScrolled(scrollY > 30)
-
-      // Calculate scroll progress (0 - 100)
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      if (docHeight > 0) {
-        setScrollProgress(Math.min(100, Math.max(0, (scrollY / docHeight) * 100)))
-      }
-
-      // Scroll-spy: find section currently in top third of viewport
-      const sectionIds = navLinks.map((l) => l.href.slice(1))
-      const triggerY = scrollY + 180
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i])
+      const triggerY = window.scrollY + 140
+      for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
+        const id = NAV_LINKS[i].href.slice(1)
+        const el = document.getElementById(id)
         if (el && el.offsetTop <= triggerY) {
-          setActiveSection(sectionIds[i])
+          setActiveSection(id)
           break
         }
       }
     }
-
     window.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#EBE7DF]/90 backdrop-blur-md border-b border-[#D0C9BA] ${
-        scrolled ? 'py-2.5 shadow-sm' : 'py-3.5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 flex items-center justify-between">
-        
-        {/* LEFT: RETURN & NAME */}
-        <div className="flex items-center gap-4 sm:gap-6">
+    <Nav>
+      <div className="w-full max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
           <button
+            type="button"
             onClick={onNavigateBack}
-            className="label-mono text-xs text-[#4A7A3A] hover:text-[#2B2418] transition-colors flex items-center gap-1.5 cursor-pointer font-bold px-2 py-1 rounded hover:bg-[#E5E0D5]"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0"
           >
-            ← ENTRY
+            ← Gateway
           </button>
-          <span className="hidden sm:inline text-[#B5AEA0]">|</span>
+          <span className="hidden sm:inline text-[var(--surface-hairline)]">|</span>
           <a
             href="#profile"
-            className="label-mono text-xs font-bold tracking-[0.25em] text-[#1A1612] hover:text-[#4A7A3A] transition-colors flex items-center gap-2"
+            className="label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors truncate"
           >
-            <span>{PROFILE.name}</span>
-            <span className="hidden lg:inline text-[9px] px-2 py-0.5 rounded bg-[#E5E0D5] text-[#5A5448] font-normal">
-              RESUME VIEW
-            </span>
+            {PROFILE.name}
           </a>
         </div>
 
-        {/* RIGHT: NAVIGATION LINKS & RESUME BUTTON */}
-        <div className="flex items-center gap-4 sm:gap-6">
-          <nav className="hidden md:flex items-center gap-5 lg:gap-6">
-            {navLinks.map((link) => {
-              const id = link.href.slice(1)
-              const isActive = activeSection === id
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`relative label-mono text-[10px] tracking-widest transition-all duration-200 py-1 ${
-                    isActive
-                      ? 'text-[#4A7A3A] font-bold'
-                      : 'text-[#5A5448] hover:text-[#1A1612]'
-                  }`}
-                >
-                  {link.name}
-                  {isActive && (
-                    <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#4A7A3A] rounded-full" />
-                  )}
-                </a>
-              )
-            })}
-          </nav>
+        <nav aria-label="Recruiter sections" className="hidden lg:flex items-center gap-5">
+          {NAV_LINKS.map((link) => {
+            const id = link.href.slice(1)
+            const isActive = activeSection === id
+            return (
+              <a
+                key={id}
+                href={link.href}
+                className={`label-mono text-[11px] min-h-[44px] inline-flex items-center transition-colors ${
+                  isActive
+                    ? 'text-[var(--surface-accent-text)]'
+                    : 'text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
+                }`}
+              >
+                {link.name}
+              </a>
+            )
+          })}
+        </nav>
 
-          <a
+        <div className="flex items-center gap-2 shrink-0">
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate('explore')}
+              className="hidden sm:inline-flex label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] bg-transparent items-center cursor-pointer"
+            >
+              Story →
+            </button>
+          )}
+          <Button
+            variant="primary"
             href={PROFILE.resumePdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="label-mono text-[10px] px-3.5 py-1.5 bg-[#4A7A3A] text-white hover:bg-[#3B632E] transition-all duration-200 rounded-lg font-bold shadow-xs flex items-center gap-1"
           >
-            <span>RESUME</span>
-            <span>↓</span>
-          </a>
+            Download resume ↓
+          </Button>
         </div>
-
       </div>
-
-      {/* MOBILE HORIZONTAL PILL STRIP */}
-      <div className="md:hidden flex items-center gap-2 px-6 pt-2 pb-1 overflow-x-auto no-scrollbar border-t border-[#D0C9BA]/40">
-        {navLinks.map((link) => {
-          const id = link.href.slice(1)
-          const isActive = activeSection === id
-          return (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`shrink-0 label-mono text-[9px] px-2.5 py-1 rounded-full transition-colors ${
-                isActive
-                  ? 'bg-[#4A7A3A] text-white font-bold'
-                  : 'bg-[#E5E0D5]/70 text-[#5A5448] hover:text-[#1A1612]'
-              }`}
-            >
-              {link.name}
-            </a>
-          )
-        })}
-      </div>
-
-      {/* READING PROGRESS BAR */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none">
-        <div
-          className="h-full bg-[#4A7A3A] transition-all duration-150 ease-out"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-    </header>
+    </Nav>
   )
 }
