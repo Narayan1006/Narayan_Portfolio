@@ -24,9 +24,9 @@ export default function StoryStrip({
 
   return (
     <Nav fixed className="z-50">
-      <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4 relative">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3 relative">
         {/* Left: Back to Gateway + Monogram */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onNavigateBack}
@@ -34,19 +34,18 @@ export default function StoryStrip({
           >
             ← Gateway
           </button>
-          <span className="hidden sm:inline text-[var(--surface-hairline)]">|</span>
-          <span className="hidden sm:inline-flex items-center gap-2.5 label-mono text-[var(--surface-text)] whitespace-nowrap">
-            <span className="w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] border border-[var(--surface-hairline)] font-['Space_Grotesk'] font-semibold text-[13px] inline-flex items-center justify-center">
-              N
-            </span>
-            <span className="hidden xl:inline">{PROFILE.name}</span>
+          <span
+            className="hidden sm:inline-flex w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] border border-[var(--surface-hairline)] font-['Space_Grotesk'] font-semibold text-[13px] items-center justify-center"
+            aria-hidden="true"
+          >
+            N
           </span>
         </div>
 
         {/* Center: Clean 8-chapter jump bar (Desktop) */}
         <nav
           aria-label="Story chapters"
-          className="hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3"
+          className="hidden md:flex items-center gap-0.5 lg:gap-1.5 xl:gap-2.5 min-w-0"
         >
           {CHAPTERS.map((ch, idx) => {
             const isActive = idx === activeChapterIndex
@@ -59,7 +58,7 @@ export default function StoryStrip({
                 onClick={() => handleJump(ch.id)}
                 title={`${ch.number} — ${ch.label}`}
                 aria-current={isActive ? 'step' : undefined}
-                className={`inline-flex items-center gap-1.5 min-h-[44px] px-2 bg-transparent border-0 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-1.5 lg:px-2 bg-transparent border-0 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'border-[#E8A33D] text-[var(--surface-text)]'
                     : 'border-transparent text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
@@ -80,11 +79,8 @@ export default function StoryStrip({
           })}
         </nav>
 
-        {/* Right: Chapter counter + Recruiter + Resume */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <span className="hidden lg:inline label-mono text-[var(--surface-muted)] mr-1">
-            {currentChapter.number}/{String(CHAPTERS.length).padStart(2, '0')}
-          </span>
+        {/* Right: Recruiter + Resume */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => onNavigate?.('recruiter')}
