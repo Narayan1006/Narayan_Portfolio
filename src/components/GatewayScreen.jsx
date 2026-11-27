@@ -56,12 +56,16 @@ export default function GatewayScreen({ onNavigate }) {
         <ConstellationSvg chapter={8} theme="light" />
       </div>
 
-      {/* DESKTOP CONSTELLATION (right half, fades in behind content) */}
+      {/* DESKTOP CONSTELLATION (constrained to right 48%, soft left mask so no hard edge) */}
       {isDesktop && (
         <div
-          className={`hidden md:block absolute top-0 right-0 bottom-0 w-[56%] pointer-events-none transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`hidden md:block absolute top-0 right-0 bottom-0 w-[48%] z-0 pointer-events-none transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             canvasReady ? 'opacity-100' : 'opacity-0'
           }`}
+          style={{
+            maskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 100%)',
+          }}
           aria-hidden="true"
         >
           <Suspense fallback={null}>
@@ -82,9 +86,9 @@ export default function GatewayScreen({ onNavigate }) {
         </button>
       </div>
 
-      {/* MAIN CONTENT (Left column, usable immediately) */}
+      {/* MAIN CONTENT (Left column, usable immediately, never collides with right graph) */}
       <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 py-12 md:py-0 flex-1 flex items-center">
-        <div className="w-full md:w-[52%] space-y-8 gateway-enter">
+        <div className="w-full md:w-[46%] md:max-w-[540px] space-y-8 gateway-enter">
           <div className="space-y-4">
             <p className="label-mono text-[var(--surface-accent-text)] m-0">
               {PROFILE.availability}
@@ -92,10 +96,10 @@ export default function GatewayScreen({ onNavigate }) {
             <h1 className="type-hero text-[#14130F] m-0">
               {PROFILE.name}
             </h1>
-            <p className="font-['Space_Grotesk'] font-medium text-[20px] sm:text-[24px] leading-snug tracking-[-0.02em] text-[#14130F] m-0">
+            <p className="font-['Space_Grotesk'] font-medium text-[20px] sm:text-[24px] leading-snug tracking-[-0.02em] text-[#14130F] mt-5 mb-0">
               Software Engineer, AI/ML and Backend
             </p>
-            <p className="type-body text-[#6B665C] m-0">
+            <p className="type-body text-[#6B665C] max-w-[44ch] m-0">
               {GATEWAY_PROOF}
             </p>
           </div>

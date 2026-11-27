@@ -6,7 +6,7 @@ import { dsa } from './dsa'
 // Last updated: 2026-08-11
 // ============================================================
 
-export const GATEWAY_PROOF = `${dsa.totals.solved} algorithmic problems solved · ${PROJECTS_DATA.length} shipped AI/ML & full-stack systems`
+export const GATEWAY_PROOF = `${dsa.totals.solved} algorithmic problems solved · ${PROJECTS_DATA.length} AI/ML & full-stack projects`
 
 export const PROFILE = {
   name: 'Narayan Singh',

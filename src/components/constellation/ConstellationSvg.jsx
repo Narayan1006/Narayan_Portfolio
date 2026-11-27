@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import {
   CONSTELLATION_GRAPH,
+  MAX_EDGE_LENGTH,
   resolveChapterBlend,
 } from './constellationData'
 
@@ -95,6 +96,11 @@ export default function ConstellationSvg({
             (edge.aNode.projectIndex === activeProjectIndex ||
               edge.bNode.projectIndex === activeProjectIndex)
 
+          const dx = edge.x1 - edge.x2
+          const dy = edge.y1 - edge.y2
+          const len = Math.sqrt(dx * dx + dy * dy)
+          const lengthScale = Math.max(0.25, 1 - len / (MAX_EDGE_LENGTH * 1.4))
+
           return (
             <line
               key={edge.key}
@@ -103,7 +109,7 @@ export default function ConstellationSvg({
               x2={edge.x2}
               y2={edge.y2}
               stroke={isFocused ? ACCENT : baseStroke}
-              strokeOpacity={isFocused ? 0.55 : edgeOpacity}
+              strokeOpacity={(isFocused ? 0.55 : edgeOpacity) * lengthScale}
               strokeWidth={isFocused ? 0.018 : 0.011}
               strokeDasharray={edge.kind === 'exploring' ? '0.06 0.06' : undefined}
             />

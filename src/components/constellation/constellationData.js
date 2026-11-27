@@ -16,11 +16,13 @@ function createRng(seed = 20260811) {
   }
 }
 
+export const MAX_EDGE_LENGTH = 2.05
+
 export const CLUSTER_CENTERS = {
-  ai: [-2.15, 0.95, 0.15],
-  backend: [2.15, 0.85, -0.1],
-  fullstack: [0.0, -1.45, 0.2],
-  core: [0.0, 0.15, 0.0],
+  ai: [-1.85, 0.85, 0.15],
+  backend: [1.85, 0.78, -0.1],
+  fullstack: [0.0, -1.25, 0.2],
+  core: [0.0, 0.12, 0.0],
 }
 
 export const DOMAIN_META = [
@@ -31,12 +33,12 @@ export const DOMAIN_META = [
 
 // Explicit project -> domain affinities for meaningful edges
 const PROJECT_DOMAIN_MAP = {
-  'proj-verihire': ['ai', 'backend', 'fullstack'],
-  'proj-ranksense': ['ai', 'core'],
+  'proj-verihire': ['ai', 'backend'],
+  'proj-ranksense': ['ai'],
   'proj-factory-automation': ['ai', 'backend'],
   'proj-aerotwin': ['ai', 'backend'],
   'proj-fieldagent': ['fullstack', 'ai'],
-  'proj-dealflow': ['fullstack', 'ai', 'backend'],
+  'proj-dealflow': ['fullstack', 'ai'],
 }
 
 const EXPLORING_LABELS = [
@@ -47,53 +49,77 @@ const EXPLORING_LABELS = [
   'Competitive Prog.',
 ]
 
+function dist3(a, b) {
+  const dx = a[0] - b[0]
+  const dy = a[1] - b[1]
+  const dz = a[2] - b[2]
+  return Math.sqrt(dx * dx + dy * dy + dz * dz)
+}
+
 /**
  * Build the deterministic graph once at module load.
- * Total: ~128 nodes, ~195 logical/local edges.
+ * Enforces max degree (4 edges per node) and max edge length so the
+ * constellation stays calm and architectural rather than tangled.
  */
 function buildConstellationGraph() {
   const rng = createRng(10062026)
   const nodes = []
   const edges = []
+  const degree = []
+  const edgeSet = new Set()
 
   const addNode = (spec) => {
     const idx = nodes.length
     nodes.push({
       index: idx,
-      baseSize: 0.036 + rng() * 0.022,
+      baseSize: 0.032 + rng() * 0.018,
       phase: rng() * Math.PI * 2,
       ...spec,
     })
+    degree.push(0)
     return idx
   }
 
-  // 1. Core / Problem-Solving foundation nodes (10 nodes)
-  // Node 0 is the primary origin point for Chapter 1 (Hello).
+  const tryAddEdge = (a, b, kind, { ignoreMaxLen = false, maxDeg = 4 } = {}) => {
+    if (a === b) return false
+    const key = a < b ? `${a}-${b}` : `${b}-${a}`
+    if (edgeSet.has(key)) return false
+    if (degree[a] >= maxDeg || degree[b] >= maxDeg) return false
+    const len = dist3(nodes[a].home, nodes[b].home)
+    if (!ignoreMaxLen && len > MAX_EDGE_LENGTH) return false
+    edgeSet.add(key)
+    degree[a] += 1
+    degree[b] += 1
+    edges.push({ a, b, kind, homeLength: len })
+    return true
+  }
+
+  // 1. Core / Problem-Solving foundation nodes (8 nodes)
   const coreIndices = []
-  for (let i = 0; i < 10; i++) {
-    const angle = (i / 10) * Math.PI * 2
-    const r = i === 0 ? 0 : 0.38 + rng() * 0.35
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2
+    const r = i === 0 ? 0 : 0.34 + rng() * 0.28
     const idx = addNode({
       id: `core-${i}`,
       type: 'core',
       label: i === 0 ? 'Narayan Singh' : i <= 3 ? 'Problem Solving' : null,
       accent: i === 0,
-      baseSize: i === 0 ? 0.072 : 0.038 + rng() * 0.015,
+      baseSize: i === 0 ? 0.064 : 0.034 + rng() * 0.014,
       home: [
         Math.cos(angle) * r,
         Math.sin(angle) * r * 0.85,
-        (rng() - 0.5) * 0.35,
+        (rng() - 0.5) * 0.3,
       ],
     })
     coreIndices.push(idx)
   }
 
-  // Connect core hub cleanly
+  // Subtle core ring (keep degree <= 4)
   for (let i = 1; i < coreIndices.length; i++) {
-    edges.push({ a: coreIndices[0], b: coreIndices[i], kind: 'core' })
     const next = i === coreIndices.length - 1 ? 1 : i + 1
-    if (i % 2 === 1) {
-      edges.push({ a: coreIndices[i], b: coreIndices[next], kind: 'core' })
+    tryAddEdge(coreIndices[i], coreIndices[next], 'core')
+    if (i <= 3) {
+      tryAddEdge(coreIndices[0], coreIndices[i], 'core')
     }
   }
 
@@ -107,22 +133,21 @@ function buildConstellationGraph() {
       type: 'journey',
       label: JOURNEY_MILESTONES[i].label,
       accent: Boolean(JOURNEY_MILESTONES[i].active),
-      baseSize: JOURNEY_MILESTONES[i].active ? 0.062 : 0.044,
+      baseSize: JOURNEY_MILESTONES[i].active ? 0.056 : 0.04,
       home: [
-        -1.9 + t * 3.8,
-        -0.95 + t * 1.9 + Math.sin(t * Math.PI) * 0.18,
-        (rng() - 0.5) * 0.2,
+        -1.65 + t * 3.3,
+        -0.8 + t * 1.6 + Math.sin(t * Math.PI) * 0.16,
+        (rng() - 0.5) * 0.18,
       ],
     })
     journeyIndices.push(idx)
   }
   for (let i = 0; i < journeyIndices.length - 1; i++) {
-    edges.push({ a: journeyIndices[i], b: journeyIndices[i + 1], kind: 'journey' })
+    tryAddEdge(journeyIndices[i], journeyIndices[i + 1], 'journey', { ignoreMaxLen: true })
   }
-  edges.push({ a: coreIndices[0], b: journeyIndices[2], kind: 'journey' })
-  edges.push({ a: coreIndices[0], b: journeyIndices[jCount - 1], kind: 'journey' })
+  tryAddEdge(coreIndices[0], journeyIndices[2], 'journey', { ignoreMaxLen: true })
 
-  // 3. Domain clusters: AI/ML (32), Backend (32), Full Stack (32) = 96 nodes
+  // 3. Domain clusters: AI/ML (28), Backend (28), Full Stack (28) = 84 nodes
   const domainGroups = {
     ai: [],
     backend: [],
@@ -130,40 +155,34 @@ function buildConstellationGraph() {
   }
 
   const domainSpecs = [
-    { key: 'ai', type: 'domain-ai', count: 32, center: CLUSTER_CENTERS.ai },
-    { key: 'backend', type: 'domain-backend', count: 32, center: CLUSTER_CENTERS.backend },
-    { key: 'fullstack', type: 'domain-fullstack', count: 32, center: CLUSTER_CENTERS.fullstack },
+    { key: 'ai', type: 'domain-ai', count: 28, center: CLUSTER_CENTERS.ai },
+    { key: 'backend', type: 'domain-backend', count: 28, center: CLUSTER_CENTERS.backend },
+    { key: 'fullstack', type: 'domain-fullstack', count: 28, center: CLUSTER_CENTERS.fullstack },
   ]
 
   for (const spec of domainSpecs) {
     const [cx, cy, cz] = spec.center
     for (let i = 0; i < spec.count; i++) {
-      // Structured golden-angle spiral within cluster radius so nodes never clump or explode
       const frac = (i + 0.5) / spec.count
-      const radius = 0.22 + Math.sqrt(frac) * 1.15
-      const theta = i * 2.399963 + rng() * 0.22
-      const zOff = (rng() - 0.5) * 0.65
+      const radius = 0.2 + Math.sqrt(frac) * 0.98
+      const theta = i * 2.399963 + rng() * 0.2
+      const zOff = (rng() - 0.5) * 0.55
 
       const idx = addNode({
         id: `${spec.key}-${i}`,
         type: spec.type,
         accent: i === 0,
-        baseSize: i === 0 ? 0.056 : 0.026 + rng() * 0.018,
+        baseSize: i === 0 ? 0.05 : 0.024 + rng() * 0.016,
         home: [
           cx + Math.cos(theta) * radius,
           cy + Math.sin(theta) * radius * 0.82,
           cz + zOff,
         ],
-        localOffset: [
-          Math.cos(theta) * radius,
-          Math.sin(theta) * radius * 0.82,
-          zOff,
-        ],
       })
       domainGroups[spec.key].push(idx)
     }
 
-    // Connect each domain node to its 2 nearest neighbors inside the cluster
+    // Connect each domain node to at most 2 nearest neighbors inside the cluster
     const group = domainGroups[spec.key]
     for (let i = 0; i < group.length; i++) {
       const aIdx = group[i]
@@ -172,35 +191,31 @@ function buildConstellationGraph() {
       for (let j = 0; j < group.length; j++) {
         if (i === j) continue
         const bIdx = group[j]
-        const bPos = nodes[bIdx].home
-        const dx = aPos[0] - bPos[0]
-        const dy = aPos[1] - bPos[1]
-        const dz = aPos[2] - bPos[2]
-        dists.push({ bIdx, d: dx * dx + dy * dy + dz * dz })
+        dists.push({ bIdx, d: dist3(aPos, nodes[bIdx].home) })
       }
       dists.sort((u, v) => u.d - v.d)
-      for (let k = 0; k < 2; k++) {
-        const bIdx = dists[k].bIdx
-        if (aIdx < bIdx) {
-          edges.push({ a: aIdx, b: bIdx, kind: spec.key })
+      let added = 0
+      for (let k = 0; k < dists.length && added < 2; k++) {
+        if (tryAddEdge(aIdx, dists[k].bIdx, spec.key)) {
+          added += 1
         }
       }
     }
 
-    // Link problem-solving core nodes to each domain hub (shared foundation)
-    edges.push({ a: coreIndices[1], b: group[0], kind: 'bridge' })
-    edges.push({ a: coreIndices[2], b: group[1], kind: 'bridge' })
-    edges.push({ a: coreIndices[3], b: group[2], kind: 'bridge' })
+    // Link one problem-solving core node to each domain hub (shared foundation)
+    const bridgeCoreIdx =
+      spec.key === 'ai' ? coreIndices[1] : spec.key === 'backend' ? coreIndices[2] : coreIndices[3]
+    tryAddEdge(bridgeCoreIdx, group[0], 'bridge', { ignoreMaxLen: true })
   }
 
-  // 4. Project nodes (1:1 mapped to PROJECTS_DATA)
+  // 4. Project nodes (1:1 mapped to PROJECTS_DATA) — kept in accent color
   const projectIndices = []
   const pCount = PROJECTS_DATA.length
   for (let i = 0; i < pCount; i++) {
     const proj = PROJECTS_DATA[i]
-    const angle = -Math.PI * 0.68 + (i / Math.max(1, pCount - 1)) * Math.PI * 1.36
-    const rx = 2.05
-    const ry = 1.25
+    const angle = -Math.PI * 0.65 + (i / Math.max(1, pCount - 1)) * Math.PI * 1.3
+    const rx = 1.75
+    const ry = 1.05
     const idx = addNode({
       id: proj.id,
       projectId: proj.id,
@@ -208,68 +223,83 @@ function buildConstellationGraph() {
       type: 'project',
       label: proj.name,
       accent: true,
-      baseSize: 0.068,
+      baseSize: 0.062,
       home: [
         Math.cos(angle) * rx,
         Math.sin(angle) * ry,
-        (i % 2 === 0 ? 0.35 : -0.2),
+        i % 2 === 0 ? 0.3 : -0.18,
       ],
     })
     projectIndices.push(idx)
 
-    // Link each project to its logical domain hubs
+    // Connect project to nearest node in each of its mapped domains (respecting max degree 4)
     const domains = PROJECT_DOMAIN_MAP[proj.id] || ['ai']
     for (const dKey of domains) {
       const targetGroup = domainGroups[dKey] || coreIndices
-      const targetNode = targetGroup[i % Math.min(4, targetGroup.length)]
-      edges.push({ a: idx, b: targetNode, kind: 'project' })
+      let bestIdx = targetGroup[0]
+      let bestDist = Infinity
+      for (const candidate of targetGroup) {
+        if (degree[candidate] >= 4) continue
+        const d = dist3(nodes[idx].home, nodes[candidate].home)
+        if (d < bestDist) {
+          bestDist = d
+          bestIdx = candidate
+        }
+      }
+      tryAddEdge(idx, bestIdx, 'project', { ignoreMaxLen: true })
     }
-    edges.push({ a: idx, b: coreIndices[0], kind: 'project' })
   }
 
   // 5. Exploring horizon nodes (5 nodes at outer perimeter)
   const exploringIndices = []
   for (let i = 0; i < EXPLORING_LABELS.length; i++) {
     const angle = (i / EXPLORING_LABELS.length) * Math.PI * 2 + 0.35
-    const rx = 3.15
-    const ry = 1.95
+    const rx = 2.55
+    const ry = 1.55
     const idx = addNode({
       id: `exploring-${i}`,
       type: 'exploring',
       label: EXPLORING_LABELS[i],
       accent: false,
-      baseSize: 0.044,
+      baseSize: 0.04,
       home: [
         Math.cos(angle) * rx,
         Math.sin(angle) * ry,
-        -0.45,
+        -0.4,
       ],
     })
     exploringIndices.push(idx)
-    // Faint connection back to nearest domain hub
+
+    // Connect to nearest domain node
     const dKeys = ['ai', 'backend', 'fullstack']
-    const hub = domainGroups[dKeys[i % 3]][i % 3]
-    edges.push({ a: idx, b: hub, kind: 'exploring' })
+    const group = domainGroups[dKeys[i % 3]]
+    let bestIdx = group[0]
+    let bestDist = Infinity
+    for (const candidate of group) {
+      if (degree[candidate] >= 4) continue
+      const d = dist3(nodes[idx].home, nodes[candidate].home)
+      if (d < bestDist) {
+        bestDist = d
+        bestIdx = candidate
+      }
+    }
+    tryAddEdge(idx, bestIdx, 'exploring', { ignoreMaxLen: true })
   }
 
-  // Precompute chapter layouts (1..8) for every node: { pos: [x,y,z], scale, emphasis }
+  // Precompute chapter layouts (1..8)
   const layouts = {}
   for (let ch = 1; ch <= 8; ch++) {
     layouts[ch] = nodes.map((node, i) => {
       const [hx, hy, hz] = node.home
 
-      // Chapter 1: Hello — single bright point of light
       if (ch === 1) {
-        if (i === 0) {
-          return { pos: [0, 0, 0], scale: 1.85, emphasis: 1.0 }
-        }
+        if (i === 0) return { pos: [0, 0, 0], scale: 1.85, emphasis: 1.0 }
         return { pos: [hx * 0.12, hy * 0.12, hz * 0.12], scale: 0, emphasis: 0 }
       }
 
-      // Chapter 2: Identity — blooms into a small connected core graph
       if (ch === 2) {
         if (node.type === 'core') {
-          return { pos: [hx * 1.45, hy * 1.45, hz], scale: 1.15, emphasis: i === 0 ? 1.0 : 0.7 }
+          return { pos: [hx * 1.4, hy * 1.4, hz], scale: 1.15, emphasis: i === 0 ? 1.0 : 0.7 }
         }
         if (node.type.startsWith('domain-') && node.index % 4 === 0) {
           return { pos: [hx * 0.55, hy * 0.55, hz * 0.5], scale: 0.8, emphasis: 0.4 }
@@ -277,68 +307,63 @@ function buildConstellationGraph() {
         return { pos: [hx * 0.5, hy * 0.5, hz * 0.5], scale: 0, emphasis: 0 }
       }
 
-      // Chapter 3: Journey — nodes align along a clean ascending timeline path
       if (ch === 3) {
         if (node.type === 'journey') {
-          return { pos: [hx * 1.05, hy * 1.05, 0.25], scale: 1.35, emphasis: node.accent ? 1.0 : 0.85 }
+          return { pos: [hx * 1.02, hy * 1.02, 0.25], scale: 1.35, emphasis: node.accent ? 1.0 : 0.85 }
         }
         if (node.type === 'core') {
-          return { pos: [hx * 0.65, hy * 0.65 - 0.5, -0.4], scale: 0.65, emphasis: 0.35 }
+          return { pos: [hx * 0.6, hy * 0.6 - 0.45, -0.4], scale: 0.62, emphasis: 0.35 }
         }
         if (node.type.startsWith('domain-')) {
-          return { pos: [hx * 0.75, hy * 0.55, -0.95], scale: 0.4, emphasis: 0.2 }
+          return { pos: [hx * 0.72, hy * 0.52, -0.95], scale: 0.38, emphasis: 0.2 }
         }
-        return { pos: [hx * 0.8, hy * 0.8, -1.0], scale: 0, emphasis: 0 }
+        return { pos: [hx * 0.75, hy * 0.75, -1.0], scale: 0, emphasis: 0 }
       }
 
-      // Chapter 4: Domains — 3 distinct clusters + shared problem-solving core
       if (ch === 4) {
         if (node.type === 'core') {
           return { pos: [hx * 0.85, hy * 0.85, 0.1], scale: 1.05, emphasis: 0.9 }
         }
         if (node.type.startsWith('domain-')) {
-          return { pos: [hx * 1.06, hy * 1.06, hz], scale: 1.0, emphasis: node.accent ? 1.0 : 0.65 }
+          return { pos: [hx * 1.04, hy * 1.04, hz], scale: 1.0, emphasis: node.accent ? 1.0 : 0.65 }
         }
         return { pos: [hx, hy, -0.6], scale: 0, emphasis: 0 }
       }
 
-      // Chapter 5: Projects — project nodes brought forward in a clear arc
       if (ch === 5) {
         if (node.type === 'project') {
           return { pos: [hx * 0.95, hy * 0.95, 0.45], scale: 1.35, emphasis: 0.95 }
         }
         if (node.type === 'core') {
-          return { pos: [hx * 0.6, hy * 0.6, -0.3], scale: 0.7, emphasis: 0.4 }
+          return { pos: [hx * 0.6, hy * 0.6, -0.3], scale: 0.68, emphasis: 0.4 }
         }
         if (node.type.startsWith('domain-')) {
-          return { pos: [hx * 0.82, hy * 0.82, -0.65], scale: 0.58, emphasis: 0.3 }
+          return { pos: [hx * 0.8, hy * 0.8, -0.65], scale: 0.55, emphasis: 0.3 }
         }
         return { pos: [hx, hy, -0.8], scale: 0, emphasis: 0 }
       }
 
-      // Chapter 6: Certificates — graph dims and recedes
       if (ch === 6) {
         if (node.type === 'exploring') {
           return { pos: [hx, hy, -2.0], scale: 0, emphasis: 0 }
         }
-        return { pos: [hx * 0.92, hy * 0.92, hz - 1.85], scale: 0.48, emphasis: 0.18 }
+        return { pos: [hx * 0.86, hy * 0.86, hz - 1.85], scale: 0.45, emphasis: 0.18 }
       }
 
-      // Chapter 7: Exploring — unfinished outer nodes appear at the perimeter
       if (ch === 7) {
         if (node.type === 'exploring') {
-          return { pos: [hx, hy, 0.25], scale: 1.25, emphasis: 0.95 }
+          return { pos: [hx * 0.95, hy * 0.95, 0.25], scale: 1.2, emphasis: 0.95 }
         }
         if (node.type === 'core' || node.type.startsWith('domain-')) {
-          return { pos: [hx * 0.78, hy * 0.78, hz - 0.35], scale: 0.75, emphasis: 0.4 }
+          return { pos: [hx * 0.75, hy * 0.75, hz - 0.35], scale: 0.72, emphasis: 0.4 }
         }
-        return { pos: [hx * 0.8, hy * 0.8, -0.5], scale: 0.45, emphasis: 0.25 }
+        return { pos: [hx * 0.75, hy * 0.75, -0.5], scale: 0.45, emphasis: 0.25 }
       }
 
-      // Chapter 8: End — balanced, calm full composition
+      // Chapter 8: End / Gateway — calm, architectural composition well inside view bounds
       return {
-        pos: [hx * 0.92, hy * 0.92, hz],
-        scale: node.type === 'exploring' ? 0.72 : 0.96,
+        pos: [hx * 0.78, hy * 0.78, hz],
+        scale: node.type === 'exploring' ? 0.68 : 0.92,
         emphasis: node.accent ? 1.0 : 0.6,
       }
     })
@@ -356,7 +381,6 @@ function buildConstellationGraph() {
 
 export const CONSTELLATION_GRAPH = buildConstellationGraph()
 
-// Chapter scroll progress thresholds for 8 chapters (used to interpolate smoothly)
 export const CHAPTER_PROGRESS_STOPS = [
   0.0,   // 1 Hello
   0.12,  // 2 Identity
@@ -368,10 +392,6 @@ export const CHAPTER_PROGRESS_STOPS = [
   1.0,   // 8 End
 ]
 
-/**
- * Given a normalized scroll progress [0..1] or explicit chapter [1..8],
- * returns { fromChapter, toChapter, alpha }.
- */
 export function resolveChapterBlend(chapter, progress) {
   if (typeof chapter === 'number' && progress == null) {
     const clamped = Math.max(1, Math.min(8, Math.round(chapter)))
@@ -385,7 +405,6 @@ export function resolveChapterBlend(chapter, progress) {
     if (p <= end || i === CHAPTER_PROGRESS_STOPS.length - 2) {
       const span = end - start || 1
       const raw = Math.max(0, Math.min(1, (p - start) / span))
-      // Smoothstep easing for calm transitions
       const alpha = raw * raw * (3 - 2 * raw)
       return { fromChapter: i + 1, toChapter: i + 2, alpha }
     }

@@ -3,12 +3,15 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import {
   CONSTELLATION_GRAPH,
+  MAX_EDGE_LENGTH,
   resolveChapterBlend,
 } from './constellationData'
 
 const ACCENT_HEX = '#E8A33D'
+const LIGHT_BG_HEX = '#EBE7DF'
 const LIGHT_NODE_HEX = '#14130F'
 const LIGHT_MUTED_HEX = '#6B665C'
+const DARK_BG_HEX = '#040404'
 const DARK_NODE_HEX = '#F2EFE8'
 const DARK_MUTED_HEX = '#9A968C'
 
@@ -55,8 +58,10 @@ function ConstellationScene({
   const dummy = useMemo(() => new THREE.Object3D(), [])
   const tmpColor = useMemo(() => new THREE.Color(), [])
   const accentColor = useMemo(() => new THREE.Color(ACCENT_HEX), [])
+  const bgColor = useMemo(() => new THREE.Color(), [])
   const baseColor = useMemo(() => new THREE.Color(), [])
   const mutedColor = useMemo(() => new THREE.Color(), [])
+  const edgeTmpColor = useMemo(() => new THREE.Color(), [])
 
   // Pre-allocated typed arrays for current interpolated node positions & scales
   const curPos = useMemo(() => new Float32Array(nodeCount * 3), [nodeCount])
@@ -136,6 +141,7 @@ function ConstellationScene({
     const activeCh = alpha > 0.5 ? toChapter : fromChapter
 
     const isDark = th === 'dark'
+    bgColor.set(isDark ? DARK_BG_HEX : LIGHT_BG_HEX)
     baseColor.set(isDark ? DARK_NODE_HEX : LIGHT_NODE_HEX)
     mutedColor.set(isDark ? DARK_MUTED_HEX : LIGHT_MUTED_HEX)
 
@@ -238,20 +244,28 @@ function ConstellationScene({
       linePositions[e6 + 4] = curPos[b3 + 1] + driftB
       linePositions[e6 + 5] = curPos[b3 + 2]
 
-      // Color edges subtly; highlight active project edges in Ch 5
+      // Color edges subtly; opacity/contrast decreases with edge length
       const isProjEdge =
         activeCh === 5 &&
         kind === 'project' &&
         typeof projIdx === 'number' &&
         (nodes[a].projectIndex === projIdx || nodes[b].projectIndex === projIdx)
 
-      const edgeCol = isProjEdge ? accentColor : kind === 'exploring' ? mutedColor : baseColor
-      lineColors[e6] = edgeCol.r
-      lineColors[e6 + 1] = edgeCol.g
-      lineColors[e6 + 2] = edgeCol.b
-      lineColors[e6 + 3] = edgeCol.r
-      lineColors[e6 + 4] = edgeCol.g
-      lineColors[e6 + 5] = edgeCol.b
+      const dx = linePositions[e6] - linePositions[e6 + 3]
+      const dy = linePositions[e6 + 1] - linePositions[e6 + 4]
+      const dz = linePositions[e6 + 2] - linePositions[e6 + 5]
+      const len = Math.sqrt(dx * dx + dy * dy + dz * dz)
+      const lengthFade = Math.min(0.82, (len / (MAX_EDGE_LENGTH * 1.25)) * 0.72)
+
+      const targetCol = isProjEdge ? accentColor : kind === 'exploring' ? mutedColor : baseColor
+      edgeTmpColor.copy(targetCol).lerp(bgColor, isProjEdge ? lengthFade * 0.45 : lengthFade)
+
+      lineColors[e6] = edgeTmpColor.r
+      lineColors[e6 + 1] = edgeTmpColor.g
+      lineColors[e6 + 2] = edgeTmpColor.b
+      lineColors[e6 + 3] = edgeTmpColor.r
+      lineColors[e6 + 4] = edgeTmpColor.g
+      lineColors[e6 + 5] = edgeTmpColor.b
     }
 
     posAttr.needsUpdate = true
