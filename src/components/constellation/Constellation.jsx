@@ -378,7 +378,7 @@ export default function Constellation({
       <Canvas
         dpr={[1, 1.75]}
         frameloop={frameloop}
-        camera={{ position: [0, 0, 7.2], fov: 42, near: 0.1, far: 50 }}
+        camera={{ position: [0, 0, 8.2], fov: 42, near: 0.1, far: 50 }}
         gl={{
           antialias: true,
           alpha: true,

@@ -21,7 +21,7 @@ export default function RecruiterPage({ onNavigateBack, onNavigate }) {
 
       <RecruiterNav onNavigateBack={onNavigateBack} onNavigate={onNavigate} />
 
-      <main id="main-content" className="max-w-[1200px] mx-auto px-6">
+      <main id="main-content" className="max-w-[1380px] mx-auto px-6 lg:px-12">
         <RecruiterHero />
         <AtAGlance />
         <ExperienceSection />
@@ -33,7 +33,7 @@ export default function RecruiterPage({ onNavigateBack, onNavigate }) {
       </main>
 
       <footer className="py-8 border-t border-[var(--surface-hairline)]">
-        <div className="max-w-[1200px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4 label-mono text-[var(--surface-muted)]">
+        <div className="max-w-[1380px] mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-4 label-mono text-[var(--surface-muted)]">
           <span>
             © {new Date().getFullYear()} {PROFILE.name}
           </span>

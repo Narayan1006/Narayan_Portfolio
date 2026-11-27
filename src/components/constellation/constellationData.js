@@ -360,10 +360,10 @@ function buildConstellationGraph() {
         return { pos: [hx * 1.12, hy * 1.08, -0.3], scale: 0.78, emphasis: 0.45 }
       }
 
-      // Chapter 8: End — expansive full-background composition
+      // Chapter 8: End / Gateway — balanced full composition
       return {
-        pos: [hx * 1.48, hy * 1.32, hz],
-        scale: node.type === 'project' ? 1.15 : node.type === 'exploring' ? 0.92 : 1.02,
+        pos: [hx * 1.12, hy * 1.05, hz],
+        scale: node.type === 'project' ? 1.15 : node.type === 'exploring' ? 0.88 : 0.98,
         emphasis: node.accent ? 1.0 : 0.68,
       }
     })

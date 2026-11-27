@@ -142,12 +142,12 @@ export default function StoryChapters({
   }
 
   return (
-    <div className="relative z-20 w-full max-w-[1200px] mx-auto px-6 pt-16">
+    <div className="relative z-20 w-full max-w-[1380px] mx-auto px-6 lg:px-12 pt-16">
       {/* 01 HELLO */}
       <section
         id="hello"
         data-section="hello"
-        className="min-h-[75dvh] flex items-center py-16"
+        className="min-h-[62dvh] flex items-center py-14"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="01">Hello</SectionLabel>
@@ -170,7 +170,7 @@ export default function StoryChapters({
       <section
         id="identity"
         data-section="identity"
-        className="py-20 sm:py-24 flex items-center"
+        className="py-14 sm:py-16 flex items-center"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="02">Identity</SectionLabel>
@@ -187,7 +187,7 @@ export default function StoryChapters({
       <section
         id="journey"
         data-section="journey"
-        className="py-20 sm:py-24 flex items-center"
+        className="py-14 sm:py-16 flex items-center"
       >
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
@@ -218,7 +218,7 @@ export default function StoryChapters({
       <section
         id="domains"
         data-section="domains"
-        className="py-20 sm:py-24 flex items-center"
+        className="py-14 sm:py-16 flex items-center"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="04">Domains</SectionLabel>
@@ -257,7 +257,7 @@ export default function StoryChapters({
       <section
         id="projects"
         data-section="projects"
-        className="py-20 sm:py-24"
+        className="py-14 sm:py-16"
       >
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
@@ -287,7 +287,7 @@ export default function StoryChapters({
       <section
         id="certificates"
         data-section="certificates"
-        className="py-20 sm:py-24 flex flex-col justify-center space-y-8"
+        className="py-14 sm:py-16 flex flex-col justify-center space-y-8"
       >
         <div className="w-full md:w-[55%] space-y-4">
           <SectionLabel number="06">Certificates</SectionLabel>
@@ -342,7 +342,7 @@ export default function StoryChapters({
       <section
         id="exploring"
         data-section="exploring"
-        className="py-20 sm:py-24 flex items-center"
+        className="py-14 sm:py-16 flex items-center"
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="07">Exploring</SectionLabel>
@@ -374,7 +374,7 @@ export default function StoryChapters({
       <section
         id="end"
         data-section="end"
-        className="py-20 sm:py-24 flex items-center"
+        className="py-14 sm:py-16 flex items-center"
       >
         <div className="w-full md:w-[48%] space-y-8 p-6 sm:p-8 rounded-[4px] border border-[var(--surface-hairline)] bg-[#040404]/90">
           <div className="space-y-4">

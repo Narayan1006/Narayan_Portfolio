@@ -1,6 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { PROFILE, GATEWAY_PROOF } from '../data/recruiterData'
-import { CONSTELLATION_GRAPH } from './constellation/constellationData'
 import ConstellationSvg from './constellation/ConstellationSvg'
 import useIsDesktop from '../hooks/useIsDesktop'
 
@@ -49,9 +48,27 @@ export default function GatewayScreen({ onNavigate }) {
         </div>
       )}
 
+      {/* DESKTOP CONSTELLATION (right 54% full-bleed, unboxed, zero clipping) */}
+      {isDesktop && (
+        <div
+          className={`hidden md:block absolute top-0 right-0 bottom-0 w-[54%] z-0 pointer-events-none transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            canvasReady ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{
+            maskImage: 'linear-gradient(to right, transparent 0%, black 16%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 16%, black 100%)',
+          }}
+          aria-hidden="true"
+        >
+          <Suspense fallback={null}>
+            <Constellation chapter={8} theme="light" autoRotate />
+          </Suspense>
+        </div>
+      )}
+
       {/* TOP BAR */}
       <header className="relative z-10 w-full border-b border-[var(--surface-hairline)]">
-        <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] font-['Space_Grotesk'] font-semibold text-[13px] inline-flex items-center justify-center">
               N
@@ -74,14 +91,13 @@ export default function GatewayScreen({ onNavigate }) {
         </div>
       </header>
 
-      {/* MAIN EDITORIAL SPLIT */}
+      {/* MAIN CONTENT (Left column, clean hierarchy, concise cards) */}
       <main
         id="main-content"
-        className="relative z-10 w-full max-w-[1200px] mx-auto px-6 py-8 md:py-10 flex-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+        className="relative z-10 w-full max-w-[1380px] mx-auto px-6 lg:px-12 py-10 flex-1 flex items-center"
       >
-        {/* LEFT COLUMN */}
-        <div className="md:col-span-6 space-y-7 gateway-enter">
-          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[4px] border border-[var(--surface-hairline)]">
+        <div className="w-full md:w-[46%] md:max-w-[540px] space-y-7 gateway-enter">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[4px] border border-[var(--surface-hairline)] bg-[#EBE7DF]">
             <span className="w-2 h-2 rounded-[2px] bg-[#E8A33D]" aria-hidden="true" />
             <span className="label-mono text-[var(--surface-accent-text)]">
               {PROFILE.availability}
@@ -100,98 +116,62 @@ export default function GatewayScreen({ onNavigate }) {
             </p>
           </div>
 
-          {/* TWO EQUALLY PROMINENT NAVIGATION CARDS */}
+          {/* TWO CONCISE, EQUAL NAVIGATION CARDS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <button
               type="button"
               onClick={() => onNavigate?.('explore')}
-              className="group text-left p-6 rounded-[4px] border border-[var(--surface-hairline)] bg-[#EBE7DF] hover:border-[#14130F] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[44px] cursor-pointer flex flex-col justify-between gap-6 relative"
+              className="group text-left p-5 rounded-[4px] border border-[var(--surface-hairline)] bg-[#EBE7DF] hover:border-[#14130F] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[44px] cursor-pointer flex flex-col justify-between gap-5"
             >
               <div className="flex items-center justify-between w-full">
                 <span className="label-mono text-[var(--surface-accent-text)]">
-                  01 / Interactive
+                  01
                 </span>
-                <span className="w-2 h-2 rounded-[2px] bg-[var(--surface-hairline)] group-hover:bg-[#E8A33D] transition-colors" aria-hidden="true" />
+                <span className="label-mono text-[#6B665C] group-hover:text-[#14130F] transition-colors">
+                  →
+                </span>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <h2 className="type-h3 text-[#14130F] m-0">
                   Explore the story
                 </h2>
-                <p className="text-[15px] leading-relaxed text-[#6B665C] m-0">
-                  8-chapter scroll narrative through systems, domains, and projects.
+                <p className="label-mono text-[#6B665C] m-0">
+                  8-chapter walkthrough
                 </p>
               </div>
-              <span className="label-mono text-[#14130F] group-hover:text-[var(--surface-accent-text)] transition-colors">
-                Launch walkthrough →
-              </span>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate?.('recruiter')}
-              className="group text-left p-6 rounded-[4px] border border-[var(--surface-hairline)] bg-[#EBE7DF] hover:border-[#14130F] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[44px] cursor-pointer flex flex-col justify-between gap-6 relative"
+              className="group text-left p-5 rounded-[4px] border border-[var(--surface-hairline)] bg-[#EBE7DF] hover:border-[#14130F] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[44px] cursor-pointer flex flex-col justify-between gap-5"
             >
               <div className="flex items-center justify-between w-full">
                 <span className="label-mono text-[var(--surface-accent-text)]">
-                  02 / Profile
+                  02
                 </span>
-                <span className="w-2 h-2 rounded-[2px] bg-[var(--surface-hairline)] group-hover:bg-[#E8A33D] transition-colors" aria-hidden="true" />
+                <span className="label-mono text-[#6B665C] group-hover:text-[#14130F] transition-colors">
+                  →
+                </span>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <h2 className="type-h3 text-[#14130F] m-0">
                   Recruiter view
                 </h2>
-                <p className="text-[15px] leading-relaxed text-[#6B665C] m-0">
-                  Scannable experience, skills, verified credentials, and resume PDF.
+                <p className="label-mono text-[#6B665C] m-0">
+                  Profile &amp; resume PDF
                 </p>
               </div>
-              <span className="label-mono text-[#14130F] group-hover:text-[var(--surface-accent-text)] transition-colors">
-                Open ATS profile →
-              </span>
             </button>
           </div>
         </div>
-
-        {/* RIGHT COLUMN: FRAMED ARCHITECTURAL CONSTELLATION (Desktop only) */}
-        {isDesktop && (
-          <div
-            className={`hidden md:flex md:col-span-6 h-[520px] lg:h-[580px] rounded-[4px] border border-[var(--surface-hairline)] relative overflow-hidden pointer-events-none transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              canvasReady ? 'opacity-100' : 'opacity-0'
-            }`}
-            aria-hidden="true"
-          >
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-              <span className="label-mono text-[var(--surface-muted)]">
-                SYSTEM GRAPH // {CONSTELLATION_GRAPH.nodes.length} NODES
-              </span>
-              <span className="label-mono text-[var(--surface-accent-text)]">
-                AI/ML · BACKEND · FULL STACK
-              </span>
-            </div>
-
-            <div className="w-full h-full">
-              <Suspense fallback={null}>
-                <Constellation chapter={8} theme="light" autoRotate />
-              </Suspense>
-            </div>
-
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10">
-              <span className="label-mono text-[var(--surface-muted)]">
-                {CONSTELLATION_GRAPH.edges.length} CONNECTIONS
-              </span>
-              <span className="label-mono text-[var(--surface-muted)]">
-                SEEDED DETERMINISTIC
-              </span>
-            </div>
-          </div>
-        )}
       </main>
 
       {/* BOTTOM BAR */}
       <footer className="relative z-10 w-full border-t border-[var(--surface-hairline)]">
-        <div className="max-w-[1200px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-[1380px] mx-auto px-6 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-4">
           <span className="label-mono text-[var(--surface-muted)]">
-            Shortcuts: [1] Story · [2] Recruiter
+            Press [1] Story · [2] Recruiter
           </span>
           <div className="flex items-center gap-6">
             <a

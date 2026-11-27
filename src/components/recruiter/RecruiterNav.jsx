@@ -34,7 +34,7 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
 
   return (
     <Nav>
-      <div className="w-full max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-3">
+      <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
