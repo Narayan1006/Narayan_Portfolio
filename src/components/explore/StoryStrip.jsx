@@ -24,13 +24,13 @@ export default function StoryStrip({
 
   return (
     <Nav fixed className="z-50">
-      <div className="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 relative">
-        {/* Left: Back to Gateway */}
+      <div className="w-full px-3 sm:px-5 h-16 flex items-center justify-between gap-4 relative">
+        {/* Left: Extreme left corner */}
         <div className="flex items-center shrink-0">
           <button
             type="button"
             onClick={onNavigateBack}
-            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-1 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
           >
             ← Gateway
           </button>

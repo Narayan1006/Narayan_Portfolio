@@ -34,12 +34,12 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
 
   return (
     <Nav>
-      <div className="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 shrink-0">
+      <div className="w-full px-3 sm:px-5 h-16 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onNavigateBack}
-            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-2 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-1 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
           >
             ← Gateway
           </button>
