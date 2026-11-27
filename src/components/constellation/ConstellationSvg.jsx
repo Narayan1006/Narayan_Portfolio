@@ -62,6 +62,8 @@ export default function ConstellationSvg({
     const pEdges = []
     for (let e = 0; e < edges.length; e++) {
       const { a, b, kind } = edges[e]
+      const isSilhouetteEdge = kind === 'silhouette'
+      if (active === 8 ? !isSilhouetteEdge : isSilhouetteEdge) continue
       const na = pNodes[a]
       const nb = pNodes[b]
       if (na.scale < 0.03 || nb.scale < 0.03) continue

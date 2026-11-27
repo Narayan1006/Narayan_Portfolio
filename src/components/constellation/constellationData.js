@@ -286,6 +286,149 @@ function buildConstellationGraph() {
     tryAddEdge(idx, bestIdx, 'exploring', { ignoreMaxLen: true })
   }
 
+  // Precompute Developer-at-Laptop wireframe positions & edges for Chapter 8 (and Gateway)
+  const silhouettePositions = []
+  const silhouetteEdges = []
+
+  // 0..11: Head circle (12 nodes)
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2
+    silhouettePositions.push([-0.82 + Math.cos(a) * 0.27, 1.05 + Math.sin(a) * 0.29, 0.08])
+  }
+  for (let k = 0; k < 12; k++) {
+    silhouetteEdges.push({ a: k, b: (k + 1) % 12, kind: 'silhouette' })
+  }
+
+  // 12..19: Torso & neck (8 nodes)
+  const torsoPts = [
+    [-0.82, 0.76, 0.06],  // 12 neck
+    [-1.08, 0.56, 0.04],  // 13 upper back
+    [-1.18, 0.14, 0.02],  // 14 mid back
+    [-1.14, -0.32, 0.02], // 15 lower back / hip
+    [-0.64, -0.32, 0.06], // 16 front hip
+    [-0.56, 0.14, 0.08],  // 17 chest
+    [-0.60, 0.58, 0.10],  // 18 front shoulder
+    [-0.72, 0.72, 0.08],  // 19 collar
+  ]
+  torsoPts.forEach((p) => silhouettePositions.push(p))
+  for (let k = 12; k < 19; k++) {
+    silhouetteEdges.push({ a: k, b: k + 1, kind: 'silhouette' })
+  }
+  silhouetteEdges.push({ a: 19, b: 12, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 12, b: 9, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 14, b: 17, kind: 'silhouette' })
+
+  // 20..25: Arms & hands reaching to laptop keyboard (6 nodes)
+  const armPts = [
+    [-0.60, 0.52, 0.14], // 20 near shoulder
+    [-0.34, 0.10, 0.16], // 21 near elbow
+    [0.20, -0.01, 0.12], // 22 near hand
+    [-0.76, 0.50, -0.08],// 23 far shoulder
+    [-0.46, 0.16, -0.06],// 24 far elbow
+    [0.10, 0.01, -0.04], // 25 far hand
+  ]
+  armPts.forEach((p) => silhouettePositions.push(p))
+  silhouetteEdges.push({ a: 20, b: 21, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 21, b: 22, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 23, b: 24, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 24, b: 25, kind: 'silhouette' })
+
+  // 26..30: Seated legs & feet (5 nodes)
+  const legPts = [
+    [-0.64, -0.32, 0.06], // 26 hip
+    [-0.08, -0.38, 0.08], // 27 knee
+    [0.04, -1.12, 0.08],  // 28 ankle
+    [0.22, -1.12, 0.10],  // 29 toe
+    [-0.14, -1.12, -0.05],// 30 back foot
+  ]
+  legPts.forEach((p) => silhouettePositions.push(p))
+  silhouetteEdges.push({ a: 26, b: 27, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 27, b: 28, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 28, b: 29, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 27, b: 30, kind: 'silhouette' })
+
+  // 31..38: Minimalist chair (8 nodes)
+  const chairPts = [
+    [-1.40, 0.66, -0.05], // 31 backrest top
+    [-1.36, 0.12, -0.05], // 32 backrest mid
+    [-1.32, -0.44, -0.05],// 33 seat back
+    [-0.60, -0.44, -0.05],// 34 seat front
+    [-0.96, -0.44, -0.05],// 35 stem top
+    [-0.96, -1.12, -0.05],// 36 stem bottom
+    [-1.34, -1.12, -0.05],// 37 base left
+    [-0.58, -1.12, -0.05],// 38 base right
+  ]
+  chairPts.forEach((p) => silhouettePositions.push(p))
+  silhouetteEdges.push({ a: 31, b: 32, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 32, b: 33, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 33, b: 34, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 35, b: 36, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 37, b: 38, kind: 'silhouette' })
+
+  // 39..48: Open Laptop + glowing screen nodes (10 nodes)
+  const laptopPts = [
+    [0.18, -0.05, 0.08], // 39 keyboard front
+    [0.54, -0.05, 0.08], // 40 keyboard mid
+    [0.90, -0.05, 0.08], // 41 hinge
+    [1.22, 0.70, 0.08],  // 42 screen top
+    [1.14, 0.72, -0.10], // 43 screen back top
+    [0.86, -0.04, -0.10],// 44 screen back hinge
+    [0.98, 0.24, 0.06],  // 45 screen inner 1
+    [1.06, 0.46, 0.06],  // 46 screen inner 2
+    [0.86, 0.20, -0.04], // 47 screen inner 3
+    [0.94, 0.42, -0.04], // 48 screen inner 4
+  ]
+  laptopPts.forEach((p) => silhouettePositions.push(p))
+  silhouetteEdges.push({ a: 39, b: 40, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 40, b: 41, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 41, b: 42, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 42, b: 43, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 43, b: 44, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 44, b: 41, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 45, b: 46, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 47, b: 48, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 45, b: 47, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 46, b: 48, kind: 'silhouette' })
+
+  // 49..56: Desk surface & legs (8 nodes)
+  const deskPts = [
+    [-0.38, -0.09, 0.12], // 49 desk left
+    [0.24, -0.09, 0.12],  // 50 desk mid-left
+    [0.92, -0.09, 0.12],  // 51 desk mid-right
+    [1.58, -0.09, 0.12],  // 52 desk right
+    [-0.24, -0.09, -0.08],// 53 left leg top
+    [-0.24, -1.12, -0.08],// 54 left leg bottom
+    [1.42, -0.09, -0.08], // 55 right leg top
+    [1.42, -1.12, -0.08], // 56 right leg bottom
+  ]
+  deskPts.forEach((p) => silhouettePositions.push(p))
+  silhouetteEdges.push({ a: 49, b: 50, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 50, b: 51, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 51, b: 52, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 53, b: 54, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 55, b: 56, kind: 'silhouette' })
+
+  // 57..74: Subtle constellation arc rising from the laptop screen (18 nodes)
+  for (let k = 0; k < 18; k++) {
+    const t = k / 17
+    const px = 0.45 + t * 1.15 + Math.sin(k * 1.9) * 0.16
+    const py = 0.85 + Math.sin(t * Math.PI) * 0.55 + (k % 3 - 1) * 0.18
+    const pz = ((k % 5) - 2) * 0.12
+    silhouettePositions.push([px, py, pz])
+    if (k > 0) {
+      silhouetteEdges.push({ a: 57 + k - 1, b: 57 + k, kind: 'silhouette' })
+    }
+  }
+  silhouetteEdges.push({ a: 42, b: 57, kind: 'silhouette' })
+  silhouetteEdges.push({ a: 43, b: 62, kind: 'silhouette' })
+
+  // Append silhouetteEdges to edges (filtered by chapter in renderers)
+  for (const se of silhouetteEdges) {
+    if (se.a < nodes.length && se.b < nodes.length) {
+      edges.push(se)
+    }
+  }
+
   // Precompute chapter layouts (1..8)
   const layouts = {}
   for (let ch = 1; ch <= 8; ch++) {
@@ -360,11 +503,19 @@ function buildConstellationGraph() {
         return { pos: [hx * 1.12, hy * 1.08, -0.3], scale: 0.78, emphasis: 0.45 }
       }
 
-      // Chapter 8: End / Gateway — balanced full composition
+      // Chapter 8: End / Gateway — assembled developer-at-laptop wireframe
+      if (i < silhouettePositions.length) {
+        const isScreenAccent = i >= 45 && i <= 48
+        return {
+          pos: silhouettePositions[i],
+          scale: isScreenAccent ? 1.35 : i >= 57 ? 0.72 : 1.05,
+          emphasis: isScreenAccent ? 1.0 : i >= 57 ? 0.5 : 0.85,
+        }
+      }
       return {
-        pos: [hx * 1.12, hy * 1.05, hz],
-        scale: node.type === 'project' ? 1.15 : node.type === 'exploring' ? 0.88 : 0.98,
-        emphasis: node.accent ? 1.0 : 0.68,
+        pos: [hx * 0.9, hy * 0.9, hz - 0.5],
+        scale: 0,
+        emphasis: 0,
       }
     })
   }

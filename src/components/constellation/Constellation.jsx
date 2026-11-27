@@ -244,7 +244,10 @@ function ConstellationScene({
       const sb = curScale[b]
       const e6 = e * 6
 
-      if (sa < 0.03 || sb < 0.03) {
+      const isSilhouetteEdge = kind === 'silhouette'
+      const hideForChapter = activeCh === 8 ? !isSilhouetteEdge : isSilhouetteEdge
+
+      if (hideForChapter || sa < 0.03 || sb < 0.03) {
         // Collapse hidden edge to origin so it renders nothing
         linePositions[e6] = 0
         linePositions[e6 + 1] = 0
