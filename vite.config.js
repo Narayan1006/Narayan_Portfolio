@@ -8,6 +8,7 @@ export default defineConfig({
     react(),
   ],
   build: {
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -17,9 +18,6 @@ export default defineConfig({
             }
             if (id.includes('gsap')) {
               return 'gsap'
-            }
-            if (id.includes('framer-motion')) {
-              return 'framer-motion'
             }
           }
         },

@@ -5,13 +5,11 @@ import { Button, SectionLabel } from './components/ui'
 
 const RecruiterPage = lazy(() => import('./pages/RecruiterPage'))
 const ExplorePage = lazy(() => import('./pages/ExplorePage'))
-const DevConstellationPage = lazy(() => import('./pages/DevConstellationPage'))
 
 function resolveRoute(pathname) {
   if (pathname === '/' || pathname === '') return 'gateway'
   if (pathname === '/explore') return 'explore'
   if (pathname === '/recruiter') return 'recruiter'
-  if (pathname === '/dev/constellation') return 'dev-constellation'
   return 'notFound'
 }
 
@@ -65,14 +63,6 @@ export default function App() {
     const newPath = view === 'gateway' ? '/' : `/${view}`
     window.history.pushState({}, '', newPath)
     window.scrollTo(0, 0)
-  }
-
-  if (currentView === 'dev-constellation') {
-    return (
-      <Suspense fallback={<PageFallback />}>
-        <DevConstellationPage />
-      </Suspense>
-    )
   }
 
   if (currentView === 'explore') {

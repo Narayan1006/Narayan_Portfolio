@@ -1,138 +1,112 @@
-# Narayan Singh — Portfolio
+# Narayan Singh — Portfolio ("The Constellation")
 
-A cinematic, 3D-driven portfolio and recruiter experience built with React, Three.js, and GSAP.
+An architectural, interactive software engineering portfolio built around **The Constellation**—a deterministic graph of skills, academic milestones, domains, and shipped systems.
 
-**🌐 Live:** [https://narayan-portfolio-zv2k.vercel.app/](https://narayan-portfolio-zv2k.vercel.app/)
+**Live:** [https://narayan-portfolio-zv2k.vercel.app/](https://narayan-portfolio-zv2k.vercel.app/)
 
 ---
 
 ## Overview
 
-The site has three distinct modes accessible from a single cinematic gateway:
+The site is organized into three focused routes:
 
 | Mode | Route | Purpose |
 |------|-------|---------|
-| **Gateway** | `/` | 3D cinematic entry screen with idle-swaying model, navigation cards |
-| **Story Mode** | `/explore` | 8-chapter scroll-driven narrative with 3D model driven by GSAP ScrollTrigger |
-| **Recruiter Mode** | `/recruiter` | Editorial, ATS-friendly profile page with verified resume data |
-
----
-
-## Features
-
-### Gateway (`/`)
-- Full-screen Three.js canvas with a 3D character model
-- Smooth entrance spin animation → idle left-right sway
-- Navigation cards: **VIEW** (Story Mode) and **RECRUIT** (Recruiter Mode)
-- Mobile fallback: static anime character illustration instead of 3D canvas
-
-### Story Mode (`/explore`)
-- 8 chapters: Hello → Identity → Journey → Domains → Projects → Certificates → Exploring → End
-- GSAP `ScrollTrigger` drives 3D model position, rotation, camera depth, and background color
-- Background transitions from warm off-white (`#EBE7DF`) to pitch black (`#040404`) as you scroll
-- **Certificates**: Infinite horizontal marquee with hover-pause and lightbox modal on click
-- Persistent story timeline strip showing chapter progress
-- Mobile: 3D canvas replaced with fixed fallback image; background color still animates
-
-### Recruiter Mode (`/recruiter`)
-- Editorial layout with verified professional data
-- Sections: Profile, Summary, Education, Experience, Projects, Skills, Problem Solving, Certifications, Achievements
-- One-click resume download (`/Narayan_resume.pdf`)
-- 3D model accent on desktop hero (hidden on mobile — layout-only)
+| **Gateway** | `/` | Immediate entry screen with role summary, proof-point, and equal navigation cards to Story Mode and Recruiter View |
+| **Story Mode** | `/explore` | 8-chapter GSAP ScrollTrigger narrative (`Hello` → `End`) driving the Constellation layout and `#EBE7DF` → `#040404` background transition |
+| **Recruiter Mode** | `/recruiter` | Zero-WebGL, ATS-friendly editorial profile with verified metrics, experience, projects, DSA stats, certifications, and resume PDF |
 
 ---
 
 ## Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
-| Framework | React 19 + Vite |
-| 3D Rendering | Three.js via `@react-three/fiber` + `@react-three/drei` |
-| Animation | GSAP + ScrollTrigger, Framer Motion |
-| Styling | Tailwind CSS v4 + Vanilla CSS (`index.css`) |
-| Fonts | Space Grotesk, Inter, JetBrains Mono (Google Fonts) |
-| Deployment | Vercel (auto-deploy from `main` branch) |
+|-------|------------|
+| Framework | React 19 + Vite 6 |
+| 3D Rendering | Three.js + `@react-three/fiber` (instanced primitives) |
+| Scroll Choreography | GSAP + `ScrollTrigger` |
+| Styling | Tailwind CSS v4 + CSS custom properties (`src/index.css`) |
+| Typography | Space Grotesk, Inter, JetBrains Mono (Google Fonts) |
+| Hosting | Vercel (SPA rewrites via `vercel.json`) |
 
 ---
 
 ## Project Structure
 
-```
+```text
+public/
+├── certificates/               # 7 WebP certificate & badge assets
+├── apple-touch-icon.png        # 180x180 monogram "N" touch icon
+├── favicon.svg                 # Monogram "N" vector favicon
+├── Narayan_resume.pdf          # Downloadable resume
+├── og-image.png                # 1200x630 Open Graph preview image
+├── robots.txt
+└── sitemap.xml
 src/
 ├── components/
-│   ├── CinematicCanvas.jsx      # Gateway 3D canvas (idle sway, entrance anim)
-│   ├── GatewayScreen.jsx        # Entry screen UI + navigation cards
-│   ├── ModelViewer.jsx          # Shared GLB model loader utility
+│   ├── constellation/
+│   │   ├── Constellation.jsx   # Single InstancedMesh + single LineSegments WebGL renderer
+│   │   ├── ConstellationSvg.jsx# Deterministic 2D SVG projection (mobile & Recruiter accent)
+│   │   └── constellationData.js# Seeded Mulberry32 graph & 8 chapter layouts
 │   ├── explore/
-│   │   ├── StoryCanvas.jsx      # Story Mode fixed 3D canvas (GSAP-driven)
-│   │   ├── StoryChapters.jsx    # All 8 chapter JSX sections
-│   │   └── StoryStrip.jsx       # Persistent chapter timeline header
-│   └── recruiter/
-│       ├── RecruiterHero.jsx    # Profile + 3D accent model
-│       ├── AtAGlance.jsx        # Quick stats bar
-│       ├── EducationSection.jsx
-│       ├── ExperienceSection.jsx
-│       ├── ProjectsSection.jsx
-│       ├── SkillsSection.jsx
-│       ├── RecruiterNav.jsx
-│       └── ContactSection.jsx
+│   │   ├── StoryCanvas.jsx     # Desktop 52% right-hand Constellation + HTML domain overlays
+│   │   ├── StoryChapters.jsx   # 8 chapters, marquee with pause/play, accessible lightbox
+│   │   └── StoryStrip.jsx      # Sticky hairline chapter progress header
+│   ├── recruiter/
+│   │   ├── AtAGlance.jsx       # 4-stat summary strip
+│   │   ├── ContactSection.jsx
+│   │   ├── DsaSection.jsx
+│   │   ├── EducationSection.jsx
+│   │   ├── ExperienceSection.jsx
+│   │   ├── ProjectsSection.jsx
+│   │   ├── RecruiterHero.jsx   # Profile + desktop-only static ConstellationSvg accent
+│   │   ├── RecruiterNav.jsx    # Sticky solid nav + mobile anchor bar
+│   │   └── SkillsSection.jsx
+│   ├── ui/                     # Reusable primitives (Button, Card, Nav, StatBlock, etc.)
+│   └── GatewayScreen.jsx
+├── config/
+│   └── siteConfig.js           # Canonical SITE_URL and per-route metadata
 ├── data/
-│   ├── storyData.js             # Story Mode content (chapters, projects, certs, etc.)
-│   └── recruiterData.js         # Recruiter page content (all verified, no placeholders)
+│   ├── dsa.js                  # Problem-solving & contest ratings
+│   ├── projectsData.js         # Single source of truth for projects
+│   ├── recruiterData.js        # Profile, summary, experience, skills, education
+│   └── storyData.js            # 8 chapters, domains, certificates, exploring topics
+├── hooks/
+│   ├── useDocumentMeta.js      # Updates title, description, canonical, OG/Twitter per route
+│   └── useIsDesktop.js         # >= 768px media query hook (prevents WebGL mount on mobile)
 ├── pages/
-│   ├── ExplorePage.jsx          # Story Mode page (GSAP timeline orchestration)
-│   └── RecruiterPage.jsx        # Recruiter page layout
-├── App.jsx                      # Routing (Gateway → Explore / Recruiter)
-├── main.jsx
-└── index.css                    # Theme tokens, marquee keyframe
-public/
-├── model.glb                    # 3D character model
-├── model_fallback.png           # Mobile fallback image (anime character)
-├── Narayan_resume.pdf           # Downloadable resume
-└── certificates/                # Certificate screenshot assets (7 files)
+│   ├── ExplorePage.jsx
+│   └── RecruiterPage.jsx
+├── App.jsx                     # Lazy-loaded routes + 404 fallback
+├── index.css                   # Design tokens, typography scale, reduced-motion rules
+└── main.jsx
 ```
 
 ---
 
-## Data Files
+## Mobile Behavior (`< 768px`)
 
-All content is decoupled from UI:
-
-- **`src/data/storyData.js`** — `CHAPTERS`, `JOURNEY_MILESTONES`, `DOMAINS`, `STORY_PROJECTS`, `STORY_CERTIFICATES`, `EXPLORING_TOPICS`, `SOCIAL`
-- **`src/data/recruiterData.js`** — `PROFILE`, `SUMMARY`, `EDUCATION`, `EXPERIENCE`, `PROJECTS`, `SKILLS`, `PROBLEM_SOLVING`, `CERTIFICATIONS`, `ACHIEVEMENTS`
-
-> To update any content, edit only the data files. No UI component changes needed.
-
----
-
-## Development
-
-```bash
-# Install
-npm install
-
-# Dev server
-npm run dev
-
-# Production build
-npm run build
-```
+| Route | Desktop (`>= 768px`) | Mobile (`< 768px`) |
+|-------|----------------------|--------------------|
+| **Gateway (`/`)** | Lazy-loaded WebGL `Constellation` on right 48% | Static `ConstellationSvg` backdrop (`opacity-25`), zero WebGL |
+| **Story Mode (`/explore`)** | Fixed right 52% WebGL `Constellation` + 7 ScrollTriggers | Fixed `ConstellationSvg` backdrop (`opacity-20`), background still interpolates on scroll, all text visible immediately |
+| **Recruiter (`/recruiter`)** | Static `ConstellationSvg` accent in hero (`>= 1024px`) | Accent hidden; 2×2 stats grid; horizontally scrollable section anchors with `Resume ↓` always reachable |
 
 ---
 
-## Mobile Behavior
+## Editing Content & `SITE_URL`
 
-| Component | Desktop | Mobile (< 768px) |
-|-----------|---------|-----------------|
-| Gateway 3D Canvas | ✅ Full Three.js | 🖼️ Static fallback PNG |
-| Story 3D Canvas | ✅ GSAP-driven | 🖼️ Fixed fallback PNG, bg color animates |
-| Story text reveals | GSAP opacity scroll | Immediately visible (no opacity-0) |
-| Recruiter 3D Hero | ✅ Right-side accent | Hidden (layout-only) |
+All portfolio content is decoupled from UI components:
+- **Profile, Experience, Skills, Education, Certifications**: `src/data/recruiterData.js`
+- **Projects (shared between Story & Recruiter)**: `src/data/projectsData.js`
+- **DSA & Competitive Programming**: `src/data/dsa.js`
+- **Story Chapters, Domains, Certificates, Exploring**: `src/data/storyData.js`
+- **Canonical URL (`SITE_URL`)**: Update `SITE_URL` in `src/config/siteConfig.js`, and update the corresponding URLs in `index.html`, `public/robots.txt`, and `public/sitemap.xml` if you attach a custom domain.
 
 ---
 
-## Author
+## Design Decisions
 
-**Narayan Singh** — Software Engineer · AI / ML · Backend · Full Stack
-
-[LinkedIn](https://www.linkedin.com/in/singhnarayan) · [GitHub](https://github.com/Narayan1006) · singhnarayan0866@gmail.com
+- **The Constellation**: Instead of a generic dark-neon template or character mascot, the visual anchor is a seeded, deterministic graph where nodes represent real projects, academic milestones, and engineering domains connected by logical edges (capped at degree 4 and `MAX_EDGE_LENGTH = 2.05` so the graph reads like a calm system architecture).
+- **Instanced Rendering**: `Constellation.jsx` renders all nodes with a single `InstancedMesh` and all edges with a single `LineSegments` geometry, updating typed arrays imperatively inside `useFrame` with zero per-frame allocations, `dpr={[1, 1.75]}`, and automatic pausing when hidden or off-screen.
+- **Accessibility**: Every foreground/background pair is verified for WCAG AA contrast (`#8E5908` for accent labels on `#EBE7DF` at `4.75:1`; `#14130F` at `15.07:1`; `#F2EFE8` on `#040404` at `17.85:1`). The certificate marquee includes a keyboard-accessible Pause/Play toggle, the lightbox traps and restores focus with `Esc` support, and `prefers-reduced-motion` disables rotation, drift, and marquee scrolling.
