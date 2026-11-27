@@ -12,6 +12,7 @@ import {
   Button,
   CertificateCard,
   ProjectCard,
+  ProjectModal,
   SectionLabel,
   TagChip,
   TimelineNode,
@@ -122,6 +123,7 @@ export default function StoryChapters({
   onNavigateBack,
 }) {
   const [selectedCert, setSelectedCert] = useState(null)
+  const [selectedProject, setSelectedProject] = useState(null)
   const [marqueePaused, setMarqueePaused] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -136,6 +138,18 @@ export default function StoryChapters({
 
   const closeLightbox = () => {
     setSelectedCert(null)
+    requestAnimationFrame(() => {
+      lastFocusedRef.current?.focus?.()
+    })
+  }
+
+  const openProjectModal = (project, openerEl) => {
+    lastFocusedRef.current = openerEl || document.activeElement
+    setSelectedProject(project)
+  }
+
+  const closeProjectModal = () => {
+    setSelectedProject(null)
     requestAnimationFrame(() => {
       lastFocusedRef.current?.focus?.()
     })
@@ -275,6 +289,7 @@ export default function StoryChapters({
                 <ProjectCard
                   project={project}
                   active={activeProjectIndex === idx}
+                  onSelect={openProjectModal}
                   compact
                 />
               </div>
@@ -438,6 +453,9 @@ export default function StoryChapters({
 
       {selectedCert && (
         <CertificateLightbox certificate={selectedCert} onClose={closeLightbox} />
+      )}
+      {selectedProject && (
+        <ProjectModal project={selectedProject} onClose={closeProjectModal} dark />
       )}
     </div>
   )

@@ -1,6 +1,7 @@
 export { default as Button } from './Button'
 export { default as TagChip } from './TagChip'
 export { default as ProjectCard } from './ProjectCard'
+export { default as ProjectModal } from './ProjectModal'
 export { default as StatBlock } from './StatBlock'
 export { default as CertificateCard } from './CertificateCard'
 export { default as TimelineNode } from './TimelineNode'
