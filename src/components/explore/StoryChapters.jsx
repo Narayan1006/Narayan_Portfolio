@@ -376,7 +376,7 @@ export default function StoryChapters({
         data-section="end"
         className="min-h-dvh flex items-center py-20"
       >
-        <div className="w-full md:w-[45%] space-y-8">
+        <div className="w-full md:w-[48%] space-y-8 p-6 sm:p-8 rounded-[4px] border border-[var(--surface-hairline)] bg-[#040404]/90">
           <div className="space-y-4">
             <SectionLabel number="08">End</SectionLabel>
             <h2 className="type-h2 text-[var(--surface-text)] m-0">

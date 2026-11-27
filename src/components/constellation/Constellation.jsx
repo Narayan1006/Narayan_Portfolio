@@ -47,6 +47,7 @@ function ConstellationScene({
   activeProjectIndex,
   reducedMotion,
   autoRotate,
+  offsetX = 0,
   onStats,
 }) {
   const { nodes, edges, layouts } = CONSTELLATION_GRAPH
@@ -59,8 +60,8 @@ function ConstellationScene({
   const { gl, invalidate } = useThree()
 
   // Keep latest props in refs so useFrame never triggers React re-renders
-  const stateRef = useRef({ chapter, progress, theme, activeProjectIndex, reducedMotion, autoRotate })
-  stateRef.current = { chapter, progress, theme, activeProjectIndex, reducedMotion, autoRotate }
+  const stateRef = useRef({ chapter, progress, theme, activeProjectIndex, reducedMotion, autoRotate, offsetX })
+  stateRef.current = { chapter, progress, theme, activeProjectIndex, reducedMotion, autoRotate, offsetX }
 
   // Reusable math objects (zero allocations in useFrame)
   const dummy = useMemo(() => new Object3D(), [])
@@ -139,7 +140,7 @@ function ConstellationScene({
     if (reducedMotion) {
       invalidate()
     }
-  }, [chapter, progress, theme, activeProjectIndex, reducedMotion, invalidate])
+  }, [chapter, progress, theme, activeProjectIndex, offsetX, reducedMotion, invalidate])
 
   useFrame((state, delta) => {
     if (!meshRef.current || !linesRef.current || !groupRef.current) return
@@ -151,6 +152,7 @@ function ConstellationScene({
       activeProjectIndex: projIdx,
       reducedMotion: isReduced,
       autoRotate: rotate,
+      offsetX: targetOffsetX,
     } = stateRef.current
 
     const { fromChapter, toChapter, alpha } = resolveChapterBlend(ch, prog)
@@ -165,6 +167,9 @@ function ConstellationScene({
 
     const elapsed = state.clock.getElapsedTime()
     const lerpFactor = isReduced ? 1 : Math.min(1, delta * 6.5)
+
+    // Horizontal group offset (allows full-width canvas to shift smoothly from right half to full screen)
+    groupRef.current.position.x += (targetOffsetX - groupRef.current.position.x) * lerpFactor
 
     // Slow, calm rotation (disabled under reduced motion)
     if (!isReduced && rotate) {
@@ -332,6 +337,7 @@ export default function Constellation({
   theme = 'light',
   activeProjectIndex = 0,
   autoRotate = true,
+  offsetX = 0,
   className = '',
   onStats,
 }) {
@@ -387,6 +393,7 @@ export default function Constellation({
           activeProjectIndex={activeProjectIndex}
           reducedMotion={reducedMotion}
           autoRotate={autoRotate}
+          offsetX={offsetX}
           onStats={onStats}
         />
       </Canvas>

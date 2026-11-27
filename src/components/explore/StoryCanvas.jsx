@@ -5,9 +5,9 @@ import useIsDesktop from '../../hooks/useIsDesktop'
 const Constellation = lazy(() => import('../constellation/Constellation'))
 
 const DOMAIN_OVERLAYS = [
-  { label: 'AI / ML', style: { top: '27%', left: '22%' } },
-  { label: 'BACKEND', style: { top: '29%', right: '18%' } },
-  { label: 'FULL STACK', style: { bottom: '20%', left: '46%' } },
+  { label: 'AI / ML', style: { top: '28%', left: '58%' } },
+  { label: 'BACKEND', style: { top: '30%', right: '11%' } },
+  { label: 'FULL STACK', style: { bottom: '20%', left: '72%' } },
 ]
 
 export default function StoryCanvas({
@@ -22,13 +22,25 @@ export default function StoryCanvas({
   const chapterNumber = activeChapterIndex + 1
   const activeProject = STORY_PROJECTS[activeProjectIndex]
 
+  // Smoothly expand from right-half anchor (offsetX=1.6) to full-screen background (offsetX=0)
+  // between 78% and 96% scroll progress
+  const rawExpand = Math.max(0, Math.min(1, (scrollProgress - 0.78) / 0.18))
+  const expandT = rawExpand * rawExpand * (3 - 2 * rawExpand)
+  const offsetX = 1.6 * (1 - expandT)
+  const maskStart = Math.round(38 * (1 - expandT))
+  const maskOpaque = Math.round(52 * (1 - expandT))
+
   return (
     <div
-      className="fixed top-16 right-0 bottom-0 w-[52%] z-10 pointer-events-none"
-      style={{
-        maskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 100%)',
-        WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 18%, black 100%)',
-      }}
+      className="fixed top-16 inset-x-0 bottom-0 z-10 pointer-events-none"
+      style={
+        expandT < 0.98
+          ? {
+              maskImage: `linear-gradient(to right, transparent 0%, transparent ${maskStart}%, black ${maskOpaque}%, black 100%)`,
+              WebkitMaskImage: `linear-gradient(to right, transparent 0%, transparent ${maskStart}%, black ${maskOpaque}%, black 100%)`,
+            }
+          : undefined
+      }
       aria-hidden="true"
     >
       <Suspense fallback={null}>
@@ -37,6 +49,7 @@ export default function StoryCanvas({
           chapter={chapterNumber}
           theme={theme}
           activeProjectIndex={activeProjectIndex}
+          offsetX={offsetX}
           autoRotate
         />
       </Suspense>

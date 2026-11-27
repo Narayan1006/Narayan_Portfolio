@@ -345,26 +345,26 @@ function buildConstellationGraph() {
 
       if (ch === 6) {
         if (node.type === 'exploring') {
-          return { pos: [hx, hy, -2.0], scale: 0, emphasis: 0 }
+          return { pos: [hx * 1.05, hy * 1.05, -0.9], scale: 0.35, emphasis: 0.15 }
         }
-        return { pos: [hx * 0.86, hy * 0.86, hz - 1.85], scale: 0.45, emphasis: 0.18 }
+        return { pos: [hx * 1.05, hy * 1.05, hz - 0.55], scale: 0.82, emphasis: 0.36 }
       }
 
       if (ch === 7) {
         if (node.type === 'exploring') {
-          return { pos: [hx * 0.95, hy * 0.95, 0.25], scale: 1.2, emphasis: 0.95 }
+          return { pos: [hx * 1.18, hy * 1.14, 0.25], scale: 1.25, emphasis: 0.95 }
         }
         if (node.type === 'core' || node.type.startsWith('domain-')) {
-          return { pos: [hx * 0.75, hy * 0.75, hz - 0.35], scale: 0.72, emphasis: 0.4 }
+          return { pos: [hx * 1.12, hy * 1.08, hz - 0.2], scale: 0.92, emphasis: 0.55 }
         }
-        return { pos: [hx * 0.75, hy * 0.75, -0.5], scale: 0.45, emphasis: 0.25 }
+        return { pos: [hx * 1.12, hy * 1.08, -0.3], scale: 0.78, emphasis: 0.45 }
       }
 
-      // Chapter 8: End / Gateway — calm, architectural composition well inside view bounds
+      // Chapter 8: End — expansive full-background composition
       return {
-        pos: [hx * 0.78, hy * 0.78, hz],
-        scale: node.type === 'exploring' ? 0.68 : 0.92,
-        emphasis: node.accent ? 1.0 : 0.6,
+        pos: [hx * 1.48, hy * 1.32, hz],
+        scale: node.type === 'project' ? 1.15 : node.type === 'exploring' ? 0.92 : 1.02,
+        emphasis: node.accent ? 1.0 : 0.68,
       }
     })
   }
