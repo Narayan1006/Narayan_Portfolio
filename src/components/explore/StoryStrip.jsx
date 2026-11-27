@@ -1,5 +1,10 @@
 import { CHAPTERS } from '../../data/storyData'
-import { Nav } from '../ui'
+import { PROFILE } from '../../data/recruiterData'
+import { Button, Nav } from '../ui'
+
+const SHORT_LABELS = {
+  certificates: 'Certs',
+}
 
 export default function StoryStrip({
   activeChapterIndex,
@@ -20,7 +25,8 @@ export default function StoryStrip({
   return (
     <Nav fixed className="z-50">
       <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between gap-4 relative">
-        <div className="flex items-center gap-3 min-w-0 shrink-0">
+        {/* Left: Back to Gateway + Monogram */}
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={onNavigateBack}
@@ -28,19 +34,24 @@ export default function StoryStrip({
           >
             ← Gateway
           </button>
-          <span className="text-[var(--surface-hairline)]">|</span>
-          <span className="xl:hidden label-mono text-[var(--surface-text)] truncate">
-            {currentChapter.number} · {currentChapter.label}
-          </span>
-          <span className="hidden xl:inline label-mono text-[var(--surface-muted)]">
-            Story
+          <span className="hidden sm:inline text-[var(--surface-hairline)]">|</span>
+          <span className="hidden sm:inline-flex items-center gap-2.5 label-mono text-[var(--surface-text)] whitespace-nowrap">
+            <span className="w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] border border-[var(--surface-hairline)] font-['Space_Grotesk'] font-semibold text-[13px] inline-flex items-center justify-center">
+              N
+            </span>
+            <span className="hidden xl:inline">{PROFILE.name}</span>
           </span>
         </div>
 
-        <nav aria-label="Story chapters" className="hidden md:flex items-center gap-1 lg:gap-2">
+        {/* Center: Clean 8-chapter jump bar (Desktop) */}
+        <nav
+          aria-label="Story chapters"
+          className="hidden md:flex items-center gap-1 lg:gap-2 xl:gap-3"
+        >
           {CHAPTERS.map((ch, idx) => {
             const isActive = idx === activeChapterIndex
             const isPassed = idx < activeChapterIndex
+            const label = SHORT_LABELS[ch.id] || ch.label
             return (
               <button
                 key={ch.id}
@@ -48,7 +59,7 @@ export default function StoryStrip({
                 onClick={() => handleJump(ch.id)}
                 title={`${ch.number} — ${ch.label}`}
                 aria-current={isActive ? 'step' : undefined}
-                className={`inline-flex items-center gap-1.5 min-h-[44px] px-2 lg:px-2.5 bg-transparent border-0 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-2 bg-transparent border-0 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'border-[#E8A33D] text-[var(--surface-text)]'
                     : 'border-transparent text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
@@ -63,30 +74,36 @@ export default function StoryStrip({
                       : 'bg-[var(--surface-hairline)]'
                   }`}
                 />
-                <span className="label-mono text-[11px] xl:hidden">
-                  {ch.number}
-                </span>
-                <span className="hidden xl:inline label-mono text-[11px]">
-                  {ch.label}
-                </span>
+                <span className="label-mono text-[11px]">{label}</span>
               </button>
             )
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right: Chapter counter + Recruiter + Resume */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <span className="hidden lg:inline label-mono text-[var(--surface-muted)] mr-1">
+            {currentChapter.number}/{String(CHAPTERS.length).padStart(2, '0')}
+          </span>
           <button
             type="button"
             onClick={() => onNavigate?.('recruiter')}
-            className="label-mono text-[var(--surface-accent-text)] hover:opacity-80 transition-opacity min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] hover:border-[var(--accent)] bg-transparent inline-flex items-center cursor-pointer whitespace-nowrap"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] hover:border-[var(--accent)] bg-transparent inline-flex items-center cursor-pointer whitespace-nowrap transition-colors"
           >
             Recruiter →
           </button>
-          <span className="hidden sm:inline label-mono text-[var(--surface-muted)]">
-            {currentChapter.number}/{String(CHAPTERS.length).padStart(2, '0')}
-          </span>
+          <Button
+            variant="primary"
+            href={PROFILE.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex"
+          >
+            Resume ↓
+          </Button>
         </div>
 
+        {/* Hairline scroll progress bar */}
         <div
           aria-hidden="true"
           className="absolute bottom-0 left-0 right-0 h-[1px] bg-transparent pointer-events-none"
@@ -97,6 +114,31 @@ export default function StoryStrip({
           />
         </div>
       </div>
+
+      {/* Mobile horizontally scrollable chapter strip */}
+      <nav
+        aria-label="Story chapters mobile"
+        className="md:hidden border-t border-[var(--surface-hairline)] px-6 flex items-center gap-4 overflow-x-auto"
+      >
+        {CHAPTERS.map((ch, idx) => {
+          const isActive = idx === activeChapterIndex
+          return (
+            <button
+              key={ch.id}
+              type="button"
+              onClick={() => handleJump(ch.id)}
+              aria-current={isActive ? 'step' : undefined}
+              className={`label-mono text-[11px] min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 bg-transparent border-0 border-b-2 transition-colors cursor-pointer ${
+                isActive
+                  ? 'border-[#E8A33D] text-[var(--surface-text)]'
+                  : 'border-transparent text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
+              }`}
+            >
+              {ch.number} · {SHORT_LABELS[ch.id] || ch.label}
+            </button>
+          )
+        })}
+      </nav>
     </Nav>
   )
 }
