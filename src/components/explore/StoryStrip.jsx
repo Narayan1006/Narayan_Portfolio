@@ -25,8 +25,8 @@ export default function StoryStrip({
   return (
     <Nav fixed className="z-50">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3 relative">
-        {/* Left: Back to Gateway + Monogram */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Left: Back to Gateway */}
+        <div className="flex items-center shrink-0">
           <button
             type="button"
             onClick={onNavigateBack}
@@ -34,18 +34,12 @@ export default function StoryStrip({
           >
             ← Gateway
           </button>
-          <span
-            className="hidden sm:inline-flex w-6 h-6 rounded-[4px] bg-[#14130F] text-[#EBE7DF] border border-[var(--surface-hairline)] font-['Space_Grotesk'] font-semibold text-[13px] items-center justify-center"
-            aria-hidden="true"
-          >
-            N
-          </span>
         </div>
 
-        {/* Center: Clean 8-chapter jump bar (Desktop) */}
+        {/* Center: Clean 8-chapter jump bar (Desktop, scrolls internally if narrow, never overlaps right) */}
         <nav
           aria-label="Story chapters"
-          className="hidden md:flex items-center gap-0.5 lg:gap-1.5 xl:gap-2.5 min-w-0"
+          className="hidden md:flex flex-1 justify-center items-center gap-1 lg:gap-2 min-w-0 overflow-x-auto"
         >
           {CHAPTERS.map((ch, idx) => {
             const isActive = idx === activeChapterIndex
