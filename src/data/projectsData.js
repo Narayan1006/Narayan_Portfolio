@@ -35,7 +35,7 @@ export const PROJECTS_DATA = [
       'LLM Reasoning',
       'HIRE / REVIEW / REJECT',
     ],
-    metrics: [],
+    metrics: [], // TODO: Narayan to supply verified metric for VeriHire AI
     github: 'https://github.com/Narayan1006/VireHire',
     live: 'https://vire-hire.vercel.app',
   },
@@ -174,7 +174,7 @@ export const PROJECTS_DATA = [
       'Referral Note',
       'Firestore Sync',
     ],
-    metrics: [],
+    metrics: [], // TODO: Narayan to supply verified metric for FieldAgent
     github: 'https://github.com/Narayan1006/FieldAgent',
     live: 'https://github.com/Narayan1006/FieldAgent/releases/latest/download/app-release.apk',
   },
@@ -210,7 +210,7 @@ export const PROJECTS_DATA = [
       'Ledger Update',
       'Email Notification',
     ],
-    metrics: [],
+    metrics: [], // TODO: Narayan to supply verified metric for DealFlow
     github: 'https://github.com/Narayan1006/Deal-Flow',
     live: 'https://deal-flows.netlify.app/',
   },
