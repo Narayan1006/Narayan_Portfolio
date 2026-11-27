@@ -1,0 +1,116 @@
+import TagChip from './TagChip'
+
+function getProjectHighlight(project) {
+  if (project.metrics && project.metrics.length > 0) {
+    return {
+      isMetric: true,
+      value: project.metrics[0],
+      caption: project.metrics.slice(1).join(' · ') || project.category,
+    }
+  }
+
+  if (project.pipeline && project.pipeline.length >= 2) {
+    return {
+      isMetric: false,
+      value: `${project.pipeline.length}-stage pipeline`,
+      caption: `${project.pipeline[0]} → ${project.pipeline[project.pipeline.length - 1]}`,
+    }
+  }
+
+  return {
+    isMetric: false,
+    value: project.live ? 'Live deployment' : project.category,
+    caption: project.highlights?.[0] || project.category,
+  }
+}
+
+export default function ProjectCard({
+  project,
+  active = false,
+  compact = false,
+  className = '',
+}) {
+  const highlight = getProjectHighlight(project)
+  const visibleTech = compact ? project.tech.slice(0, 5) : project.tech
+
+  return (
+    <article
+      className={`rounded-[4px] border transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] p-6 bg-transparent ${
+        active
+          ? 'border-[var(--accent)]'
+          : 'border-[var(--surface-hairline)] hover:border-[var(--accent)]'
+      } ${className}`}
+    >
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div className="space-y-3 flex-1 min-w-0">
+          <div className="flex items-center gap-3">
+            {project.number && (
+              <span className="label-mono text-[var(--surface-accent-text)]">
+                {project.number}
+              </span>
+            )}
+            <span className="label-mono text-[var(--surface-muted)]">
+              {project.category}
+            </span>
+          </div>
+
+          <h3 className="type-h3 text-[var(--surface-text)] m-0">
+            {project.name}
+          </h3>
+
+          <p className="type-body text-[var(--surface-muted)] m-0">
+            {project.tagline}
+          </p>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            {visibleTech.map((item) => (
+              <TagChip key={item}>{item}</TagChip>
+            ))}
+          </div>
+        </div>
+
+        <div className="md:w-56 shrink-0 md:text-right border-t md:border-t-0 md:border-l border-[var(--surface-hairline)] pt-4 md:pt-0 md:pl-6 flex flex-col justify-between gap-3">
+          <div>
+            <div
+              className={`font-['Space_Grotesk'] font-semibold tracking-[-0.02em] leading-tight ${
+                highlight.isMetric
+                  ? 'text-2xl text-[var(--surface-accent-text)]'
+                  : 'text-xl text-[var(--surface-text)]'
+              }`}
+            >
+              {highlight.value}
+            </div>
+            <p className="label-mono text-[var(--surface-muted)] mt-1.5 m-0">
+              {highlight.caption}
+            </p>
+          </div>
+
+          {(project.github || project.live) && (
+            <div className="flex md:justify-end gap-4 pt-1">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label-mono text-[var(--surface-text)] hover:text-[var(--surface-accent-text)] transition-colors min-h-[44px] inline-flex items-center"
+                >
+                  Code ↗
+                </a>
+              )}
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label-mono text-[var(--surface-accent-text)] hover:opacity-80 transition-opacity min-h-[44px] inline-flex items-center"
+                >
+                  Live ↗
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}

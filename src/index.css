@@ -1,26 +1,61 @@
 @import 'tailwindcss';
 
+:root {
+  --bg-light: #EBE7DF;
+  --bg-dark: #040404;
+  --text-on-light: #14130F;
+  --text-on-dark: #F2EFE8;
+  --muted-on-light: #6B665C;
+  --muted-on-dark: #9A968C;
+  --hairline-light: rgba(20, 19, 15, 0.14);
+  --hairline-dark: rgba(242, 239, 232, 0.14);
+  --accent: #E8A33D;
+  --accent-text-on-light: #A86A0A;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 300ms;
+  --duration-base: 500ms;
+  --duration-slow: 700ms;
+
+  /* Default semantic surface tokens (light) */
+  --surface-bg: var(--bg-light);
+  --surface-text: var(--text-on-light);
+  --surface-muted: var(--muted-on-light);
+  --surface-hairline: var(--hairline-light);
+  --surface-accent-text: var(--accent-text-on-light);
+
+  color-scheme: light dark;
+}
+
+.theme-light {
+  --surface-bg: var(--bg-light);
+  --surface-text: var(--text-on-light);
+  --surface-muted: var(--muted-on-light);
+  --surface-hairline: var(--hairline-light);
+  --surface-accent-text: var(--accent-text-on-light);
+}
+
+.theme-dark {
+  --surface-bg: var(--bg-dark);
+  --surface-text: var(--text-on-dark);
+  --surface-muted: var(--muted-on-dark);
+  --surface-hairline: var(--hairline-dark);
+  --surface-accent-text: var(--accent);
+}
+
 @theme {
   --font-heading: 'Space Grotesk', sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Earthy dark aesthetic extracted from reference art & PBR model vibes */
-  --color-background: #0B0C0E;
-  --color-surface: #121418;
-  --color-foreground: #F0EDE8;
-  --color-muted: #8E929B;
-
-  --color-accent-green: #4A7A3A;
-  --color-accent-leaf: #6B9A55;
-  --color-accent-amber: #D9A45C;
-  --color-accent-maroon: #6B1E1E;
-
-  --color-border: #1F2228;
-}
-
-:root {
-  color-scheme: light dark;
+  --color-bg-light: #EBE7DF;
+  --color-bg-dark: #040404;
+  --color-text-light: #14130F;
+  --color-text-dark: #F2EFE8;
+  --color-muted-light: #6B665C;
+  --color-muted-dark: #9A968C;
+  --color-accent: #E8A33D;
+  --color-accent-readable: #A86A0A;
 }
 
 @layer base {
@@ -28,23 +63,78 @@
     box-sizing: border-box;
   }
 
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
   html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     overflow-x: hidden;
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--bg-light);
+    color: var(--text-on-light);
     font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Typography helpers ─── */
+.type-hero {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(56px, 8vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.type-h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.type-h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 65ch;
 }
 
 .label-mono {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.25em;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -57,12 +147,27 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 32s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
   will-change: transform;
 }
 
-.marquee-wrap:hover .marquee-track {
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:focus-within .marquee-track {
   animation-play-state: paused;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
