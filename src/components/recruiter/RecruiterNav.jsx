@@ -100,7 +100,7 @@ export default function RecruiterNav({ onNavigateBack, onNavigate }) {
       {/* Mobile / Tablet horizontally scrollable section anchors */}
       <nav
         aria-label="Recruiter sections mobile"
-        className="lg:hidden border-t border-[var(--surface-hairline)] px-6 flex items-center gap-5 overflow-x-auto"
+        className="lg:hidden border-t border-[var(--surface-hairline)] px-6 flex items-center gap-5 overflow-x-auto no-scrollbar"
       >
         {NAV_LINKS.map((link) => {
           const id = link.href.slice(1)

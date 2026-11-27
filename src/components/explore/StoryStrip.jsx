@@ -39,7 +39,7 @@ export default function StoryStrip({
         {/* Center: Clean 8-chapter jump bar (Desktop, scrolls internally if narrow, never overlaps right) */}
         <nav
           aria-label="Story chapters"
-          className="hidden md:flex flex-1 justify-center items-center gap-1 lg:gap-2 min-w-0 overflow-x-auto"
+          className="hidden md:flex flex-1 justify-center items-center gap-1 lg:gap-1.5 min-w-0 overflow-x-auto no-scrollbar"
         >
           {CHAPTERS.map((ch, idx) => {
             const isActive = idx === activeChapterIndex
@@ -108,7 +108,7 @@ export default function StoryStrip({
       {/* Mobile horizontally scrollable chapter strip */}
       <nav
         aria-label="Story chapters mobile"
-        className="md:hidden border-t border-[var(--surface-hairline)] px-6 flex items-center gap-4 overflow-x-auto"
+        className="md:hidden border-t border-[var(--surface-hairline)] px-6 flex items-center gap-4 overflow-x-auto no-scrollbar"
       >
         {CHAPTERS.map((ch, idx) => {
           const isActive = idx === activeChapterIndex
