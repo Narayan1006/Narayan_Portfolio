@@ -1,26 +1,67 @@
 import { PROJECTS_DATA } from './projectsData'
+import { PROFILE, SUMMARY } from './recruiterData'
+import { dsa } from './dsa'
 
 // ============================================================
-// STORY MODE DATA
-// Chapters: HELLO → WHO I AM → JOURNEY → BUILD → PROJECTS → EXPLORING → ENDING
-// [PLACEHOLDER] markers = fill in later
+// STORY MODE DATA — 8 CHAPTERS
 // ============================================================
 
-// Chapter definitions — scroll progress thresholds (0–1)
 export const CHAPTERS = [
-  { id: 'hello', label: 'HELLO', number: '01', progress: 0.000 },
-  { id: 'whoami', label: 'WHO I AM', number: '02', progress: 0.110 },
-  { id: 'journey', label: 'JOURNEY', number: '03', progress: 0.220 },
-  { id: 'whatibuild', label: 'BUILD', number: '04', progress: 0.360 },
-  { id: 'projects', label: 'PROJECTS', number: '05', progress: 0.480 },
-  { id: 'practice', label: 'PRACTICE', number: '06', progress: 0.640 },
-  { id: 'certificates', label: 'CERTIFICATES', number: '07', progress: 0.780 },
-  { id: 'exploring', label: 'EXPLORING', number: '08', progress: 0.890 },
-  { id: 'ending', label: 'END', number: '09', progress: 1.000 },
+  { id: 'hello', label: 'HELLO', number: '01', progress: 0.0 },
+  { id: 'identity', label: 'IDENTITY', number: '02', progress: 0.12 },
+  { id: 'journey', label: 'JOURNEY', number: '03', progress: 0.24 },
+  { id: 'domains', label: 'DOMAINS', number: '04', progress: 0.38 },
+  { id: 'projects', label: 'PROJECTS', number: '05', progress: 0.54 },
+  { id: 'certificates', label: 'CERTIFICATES', number: '06', progress: 0.72 },
+  { id: 'exploring', label: 'EXPLORING', number: '07', progress: 0.86 },
+  { id: 'end', label: 'END', number: '08', progress: 1.0 },
 ]
 
-// Journey milestones — broad safe labels
-// [PLACEHOLDER] Replace with real personal milestones + dates when provided
+export const STORY_COPY = {
+  hello: {
+    eyebrow: '01 / HELLO',
+    title: PROFILE.name,
+    subtitle: `${PROFILE.role} — ${PROFILE.roleSubtitle}`,
+    body: PROFILE.tagline,
+  },
+  identity: {
+    eyebrow: '02 / IDENTITY',
+    title: 'Systems built from first principles.',
+    body: SUMMARY,
+  },
+  journey: {
+    eyebrow: '03 / JOURNEY',
+    title: 'Academic & engineering progression.',
+    body: 'Consistent academic and technical growth across core computer science, systems, and machine learning.',
+  },
+  domains: {
+    eyebrow: '04 / DOMAINS',
+    title: 'Three core engineering clusters.',
+    foundation: `Connected by a shared problem-solving foundation: ${dsa.totals.solved} problems solved (${dsa.breakdown.dsa.total} DSA, ${dsa.breakdown.competitive.total} competitive, ${dsa.breakdown.fundamentals.total} fundamentals).`,
+  },
+  projects: {
+    eyebrow: '05 / PROJECTS',
+    title: 'Shipped systems & pipelines.',
+    body: 'Each node in the constellation maps directly to a system below.',
+  },
+  certificates: {
+    eyebrow: '06 / CERTIFICATES',
+    title: 'Verified credentials & badges.',
+    body: 'Hover or focus to pause. Select any credential to inspect.',
+  },
+  exploring: {
+    eyebrow: '07 / EXPLORING',
+    title: 'Active research & open edges.',
+    body: 'Topics currently in progress at the outer edge of the graph.',
+  },
+  end: {
+    eyebrow: '08 / END',
+    title: 'Open to internships & engineering roles.',
+    body: `${PROFILE.location} · ${PROFILE.availability}`,
+  },
+}
+
+// Journey milestones
 export const JOURNEY_MILESTONES = [
   {
     label: '10TH GRADE (SECONDARY)',
@@ -55,32 +96,30 @@ export const JOURNEY_MILESTONES = [
   },
 ]
 
-// Domains shown in WHAT I BUILD chapter
+// 3 Labeled Clusters for Chapter 4 (Domains)
 export const DOMAINS = [
   {
+    key: 'ai',
     label: 'AI / ML',
     description: 'Turning data into systems that can learn.',
     tech: ['Python', 'Scikit-Learn', 'Pandas', 'FastAPI'],
   },
   {
+    key: 'backend',
     label: 'BACKEND',
     description: 'Building the systems behind the interface.',
     tech: ['Java', 'Spring Boot', 'REST APIs', 'JPA'],
   },
   {
+    key: 'fullstack',
     label: 'FULL STACK',
     description: 'From API to interface, end to end.',
     tech: ['React', 'JavaScript', 'Tailwind', 'Vite'],
   },
-  {
-    label: 'PROBLEM SOLVING',
-    description: 'The foundation everything else runs on.',
-    tech: ['DSA', 'Algorithms', 'HackerRank 4★ C', '3★ Java'],
-  },
 ]
 
 // Projects for Story Mode (single source of truth from projectsData.js)
-export const STORY_PROJECTS = PROJECTS_DATA;
+export const STORY_PROJECTS = PROJECTS_DATA
 
 // Certificates & Badges for Story Mode
 export const STORY_CERTIFICATES = [
