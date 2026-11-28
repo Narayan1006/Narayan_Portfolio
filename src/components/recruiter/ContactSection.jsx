@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { PROFILE } from '../../data/recruiterData'
 import { Button, SectionLabel } from '../ui'
+import useReveal from '../../hooks/useReveal'
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false)
+  const headerRef = useRef(null)
+  useReveal(headerRef, { selector: '.sec-head', y: 12, stagger: 0.06, scroll: true, start: 'top 85%' })
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PROFILE.email)
@@ -17,11 +20,14 @@ export default function ContactSection() {
       className="py-12 border-t border-[var(--surface-hairline)]"
     >
       <div className="p-8 sm:p-10 rounded-[4px] border border-[var(--surface-hairline)] space-y-6">
-        <SectionLabel number="07">Contact</SectionLabel>
-
-        <h2 className="type-h2 text-[var(--surface-text)] m-0">
-          Get in touch
-        </h2>
+        <div ref={headerRef} className="space-y-2">
+          <div className="sec-head">
+            <SectionLabel number="07">Contact</SectionLabel>
+          </div>
+          <h2 className="sec-head type-h2 text-[var(--surface-text)] m-0">
+            Get in touch
+          </h2>
+        </div>
 
         <p className="type-body text-[var(--surface-muted)] m-0">
           {PROFILE.availability}. Reach out directly for software engineering,
