@@ -307,15 +307,14 @@ function ConstellationScene({
       shardVisibility = 1
     } else {
       const p = prog ?? 0
-      // Chapter 1 (p < 0.06): hidden at single point
-      // Chapters 2..7 (0.06 -> 0.86): torn apart & drifting in 3D, gradually gathering
-      // Chapter 8 (0.86 -> 1.0): snaps cleanly together into assembled picture
-      shardVisibility = Math.max(0, Math.min(1, (p - 0.05) / 0.14))
-      if (p >= 0.72) {
-        const rawA = Math.max(0, Math.min(1, (p - 0.72) / 0.24))
+      // Chapters 1..7: shards follow their assigned Constellation node (bloom, journey, 3 clusters, projects)
+      // Chapter 8 (0.78 -> 0.98): shards fly from their Constellation nodes into the assembled picture
+      shardVisibility = Math.max(0, Math.min(1, (p - 0.04) / 0.10))
+      if (p >= 0.78) {
+        const rawA = Math.max(0, Math.min(1, (p - 0.78) / 0.20))
         assembleT = rawA * rawA * (3 - 2 * rawA)
       } else {
-        assembleT = Math.max(0, Math.min(0.18, p * 0.22))
+        assembleT = 0
       }
     }
 
@@ -327,55 +326,7 @@ function ConstellationScene({
       groupRef.current.rotation.set(0, 0, 0)
     }
 
-    // Update UV-mapped image shards
-    if (shardMeshRef.current) {
-      const { triCount, targetCentroids, scatterCentroids, localVerts, scatterRot } = shardData
-      shardMat.opacity = shardVisibility
-      shardMeshRef.current.visible = shardVisibility > 0.01
-
-      const explode = 1 - assembleT
-      const shardScale = 0.35 + 0.65 * assembleT
-
-      for (let t = 0; t < triCount; t++) {
-        const c3 = t * 3
-        const cx =
-          targetCentroids[c3] * assembleT + scatterCentroids[c3] * explode
-        const cy =
-          targetCentroids[c3 + 1] * assembleT + scatterCentroids[c3 + 1] * explode
-        const cz =
-          targetCentroids[c3 + 2] * assembleT + scatterCentroids[c3 + 2] * explode
-
-        const rx = scatterRot[c3] * explode
-        const ry = scatterRot[c3 + 1] * explode
-        const rz = scatterRot[c3 + 2] * explode
-
-        const cosZ = Math.cos(rz)
-        const sinZ = Math.sin(rz)
-        const cosY = Math.cos(ry)
-        const sinY = Math.sin(ry)
-        const cosX = Math.cos(rx)
-
-        const v9 = t * 9
-        for (let k = 0; k < 3; k++) {
-          const lx = localVerts[v9 + k * 3] * shardScale
-          const ly = localVerts[v9 + k * 3 + 1] * shardScale
-
-          // Fast inline 3D rotation
-          const x1 = lx * cosZ - ly * sinZ
-          const y1 = lx * sinZ + ly * cosZ
-          const x2 = x1 * cosY
-          const z2 = -x1 * sinY
-          const y2 = y1 * cosX
-
-          shardPositions[v9 + k * 3] = cx + x2
-          shardPositions[v9 + k * 3 + 1] = cy + y2
-          shardPositions[v9 + k * 3 + 2] = cz + z2
-        }
-      }
-      shardGeo.attributes.position.needsUpdate = true
-    }
-
-    // Update Constellation nodes
+    // Update Constellation nodes first so shards can track curPos & curScale per chapter
     for (let i = 0; i < nodeCount; i++) {
       const a = fromL[i]
       const b = toL[i]
@@ -426,6 +377,68 @@ function ConstellationScene({
     meshRef.current.instanceMatrix.needsUpdate = true
     if (meshRef.current.instanceColor) {
       meshRef.current.instanceColor.needsUpdate = true
+    }
+
+    // Update UV-mapped image shards (anchored to Constellation nodes in Ch 1-7, assembled in Ch 8)
+    if (shardMeshRef.current) {
+      const { triCount, targetCentroids, scatterCentroids, localVerts, scatterRot } = shardData
+      shardMat.opacity = shardVisibility
+      shardMeshRef.current.visible = shardVisibility > 0.01
+
+      const explode = 1 - assembleT
+
+      for (let t = 0; t < triCount; t++) {
+        const c3 = t * 3
+        const nodeIdx = t % nodeCount
+        const n3 = nodeIdx * 3
+        const nodeVis = Math.min(1, curScale[nodeIdx])
+
+        // In Story mode (Ch 1-7), each shard orbits its assigned Constellation node
+        // In Gateway mode, shards fly in from scatterCentroids
+        const originX = isGatewayMode
+          ? scatterCentroids[c3]
+          : curPos[n3] + scatterCentroids[c3] * 0.14
+        const originY = isGatewayMode
+          ? scatterCentroids[c3 + 1]
+          : curPos[n3 + 1] + scatterCentroids[c3 + 1] * 0.14
+        const originZ = isGatewayMode
+          ? scatterCentroids[c3 + 2]
+          : curPos[n3 + 2] + scatterCentroids[c3 + 2] * 0.14
+
+        const cx = targetCentroids[c3] * assembleT + originX * explode
+        const cy = targetCentroids[c3 + 1] * assembleT + originY * explode
+        const cz = targetCentroids[c3 + 2] * assembleT + originZ * explode
+
+        const baseShardScale = isGatewayMode ? 0.35 : 0.38 * nodeVis
+        const shardScale = baseShardScale * explode + assembleT
+
+        const rx = scatterRot[c3] * explode
+        const ry = scatterRot[c3 + 1] * explode
+        const rz = scatterRot[c3 + 2] * explode
+
+        const cosZ = Math.cos(rz)
+        const sinZ = Math.sin(rz)
+        const cosY = Math.cos(ry)
+        const sinY = Math.sin(ry)
+        const cosX = Math.cos(rx)
+
+        const v9 = t * 9
+        for (let k = 0; k < 3; k++) {
+          const lx = localVerts[v9 + k * 3] * shardScale
+          const ly = localVerts[v9 + k * 3 + 1] * shardScale
+
+          const x1 = lx * cosZ - ly * sinZ
+          const y1 = lx * sinZ + ly * cosZ
+          const x2 = x1 * cosY
+          const z2 = -x1 * sinY
+          const y2 = y1 * cosX
+
+          shardPositions[v9 + k * 3] = cx + x2
+          shardPositions[v9 + k * 3 + 1] = cy + y2
+          shardPositions[v9 + k * 3 + 2] = cz + z2
+        }
+      }
+      shardGeo.attributes.position.needsUpdate = true
     }
 
     // Update hairline edges
