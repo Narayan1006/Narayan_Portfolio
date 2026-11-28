@@ -1,15 +1,22 @@
+import { useRef } from 'react'
 import { EDUCATION, CERTIFICATIONS, ACHIEVEMENTS } from '../../data/recruiterData'
 import { SectionLabel, TagChip } from '../ui'
+import useReveal from '../../hooks/useReveal'
 
 export default function EducationSection() {
+  const headerRef = useRef(null)
+  useReveal(headerRef, { selector: '.sec-head', y: 12, stagger: 0.06, scroll: true, start: 'top 85%' })
+
   return (
     <section
       id="education"
       className="py-12 border-t border-[var(--surface-hairline)] space-y-6"
     >
-      <div className="space-y-2">
-        <SectionLabel number="06">Education & Credentials</SectionLabel>
-        <h2 className="type-h2 text-[var(--surface-text)] m-0">
+      <div ref={headerRef} className="space-y-2">
+        <div className="sec-head">
+          <SectionLabel number="06">Education & Credentials</SectionLabel>
+        </div>
+        <h2 className="sec-head type-h2 text-[var(--surface-text)] m-0">
           Education, Certifications & Achievements
         </h2>
       </div>

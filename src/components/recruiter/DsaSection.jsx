@@ -1,16 +1,23 @@
+import { useRef } from 'react'
 import { dsa } from '../../data/dsa'
 import { SectionLabel, StatBlock, TagChip } from '../ui'
+import useReveal from '../../hooks/useReveal'
 
 export default function DsaSection() {
+  const headerRef = useRef(null)
+  useReveal(headerRef, { selector: '.sec-head', y: 12, stagger: 0.06, scroll: true, start: 'top 85%' })
+
   return (
     <section
       id="dsa"
       className="py-12 border-t border-[var(--surface-hairline)] space-y-6"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-2">
-          <SectionLabel number="04">Problem Solving</SectionLabel>
-          <h2 className="type-h2 text-[var(--surface-text)] m-0">
+        <div ref={headerRef} className="space-y-2">
+          <div className="sec-head">
+            <SectionLabel number="04">Problem Solving</SectionLabel>
+          </div>
+          <h2 className="sec-head type-h2 text-[var(--surface-text)] m-0">
             Data Structures & Competitive Programming
           </h2>
         </div>

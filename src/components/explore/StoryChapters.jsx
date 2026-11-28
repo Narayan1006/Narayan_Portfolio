@@ -11,12 +11,14 @@ import {
 import {
   Button,
   CertificateCard,
+  MaskedLines,
   ProjectCard,
   ProjectModal,
   SectionLabel,
   TagChip,
   TimelineNode,
 } from '../ui'
+import useReveal from '../../hooks/useReveal'
 
 function CertificateLightbox({ certificate, onClose }) {
   const closeBtnRef = useRef(null)
@@ -130,6 +132,16 @@ export default function StoryChapters({
       : false
   )
   const lastFocusedRef = useRef(null)
+  const chaptersRootRef = useRef(null)
+
+  useReveal(chaptersRootRef, {
+    selector: '.story-stagger',
+    y: 12,
+    duration: 0.6,
+    stagger: 0.07,
+    scroll: true,
+    start: 'top 80%',
+  })
 
   const openLightbox = (cert) => {
     lastFocusedRef.current = document.activeElement
@@ -156,7 +168,7 @@ export default function StoryChapters({
   }
 
   return (
-    <div className="relative z-20 w-full max-w-[1380px] mx-auto px-6 lg:px-12 pt-16">
+    <div ref={chaptersRootRef} className="relative z-20 w-full max-w-[1380px] mx-auto px-6 lg:px-12 pt-16">
       {/* 01 HELLO */}
       <section
         id="hello"
@@ -165,16 +177,19 @@ export default function StoryChapters({
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="01">Hello</SectionLabel>
-          <h1 className="type-hero text-[var(--surface-text)] m-0">
-            {STORY_COPY.hello.title}
-          </h1>
-          <p className="font-['Space_Grotesk'] font-medium text-[22px] text-[var(--surface-text)] m-0">
+          <MaskedLines
+            as="h1"
+            text={STORY_COPY.hello.title}
+            lines={['Narayan', 'Singh']}
+            className="type-hero text-[var(--surface-text)] m-0"
+          />
+          <p className="story-stagger font-['Space_Grotesk'] font-medium text-[22px] text-[var(--surface-text)] m-0">
             {STORY_COPY.hello.subtitle}
           </p>
-          <p className="type-body text-[var(--surface-muted)] m-0">
+          <p className="story-stagger type-body text-[var(--surface-muted)] m-0">
             {STORY_COPY.hello.body}
           </p>
-          <p className="label-mono text-[var(--surface-muted)] pt-4 m-0">
+          <p className="story-stagger label-mono text-[var(--surface-muted)] pt-4 m-0">
             Scroll to trace the constellation ↓
           </p>
         </div>
@@ -188,17 +203,20 @@ export default function StoryChapters({
       >
         <div className="w-full md:w-[46%] space-y-7">
           <SectionLabel number="02">Identity</SectionLabel>
-          <h2 className="type-h2 text-[var(--surface-text)] m-0">
-            {STORY_COPY.identity.title}
-          </h2>
-          <p className="text-[19px] leading-[1.6] text-[var(--surface-text)] max-w-[48ch] m-0">
+          <MaskedLines
+            as="h2"
+            text={STORY_COPY.identity.title}
+            className="type-h2 text-[var(--surface-text)] m-0"
+            scroll
+          />
+          <p className="story-stagger text-[19px] leading-[1.6] text-[var(--surface-text)] max-w-[48ch] m-0">
             {STORY_COPY.identity.body}
           </p>
           <div className="space-y-4 pt-2 border-t border-[var(--surface-hairline)]">
             {STORY_COPY.identity.pillars.map((pillar) => (
               <div
                 key={pillar.label}
-                className="border-l-2 border-[var(--accent)] pl-4 py-0.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4"
+                className="story-stagger border-l-2 border-[var(--accent)] pl-4 py-0.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4"
               >
                 <span className="label-mono text-[var(--surface-accent-text)] w-24 shrink-0">
                   {pillar.label}
@@ -221,23 +239,27 @@ export default function StoryChapters({
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
             <SectionLabel number="03">Journey</SectionLabel>
-            <h2 className="type-h2 text-[var(--surface-text)] m-0">
-              {STORY_COPY.journey.title}
-            </h2>
-            <p className="type-body text-[var(--surface-muted)] m-0">
+            <MaskedLines
+              as="h2"
+              text={STORY_COPY.journey.title}
+              className="type-h2 text-[var(--surface-text)] m-0"
+              scroll
+            />
+            <p className="story-stagger type-body text-[var(--surface-muted)] m-0">
               {STORY_COPY.journey.body}
             </p>
           </div>
           <div className="pt-2">
             {JOURNEY_MILESTONES.map((m, idx) => (
-              <TimelineNode
-                key={m.label}
-                title={m.label}
-                subtitle={m.sub}
-                tag={m.tag}
-                active={Boolean(m.active)}
-                isLast={idx === JOURNEY_MILESTONES.length - 1}
-              />
+              <div key={m.label} className="story-stagger">
+                <TimelineNode
+                  title={m.label}
+                  subtitle={m.sub}
+                  tag={m.tag}
+                  active={Boolean(m.active)}
+                  isLast={idx === JOURNEY_MILESTONES.length - 1}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -251,17 +273,20 @@ export default function StoryChapters({
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="04">Domains</SectionLabel>
-          <h2 className="type-h2 text-[var(--surface-text)] m-0">
-            {STORY_COPY.domains.title}
-          </h2>
-          <p className="type-body text-[var(--surface-muted)] m-0">
+          <MaskedLines
+            as="h2"
+            text={STORY_COPY.domains.title}
+            className="type-h2 text-[var(--surface-text)] m-0"
+            scroll
+          />
+          <p className="story-stagger type-body text-[var(--surface-muted)] m-0">
             {STORY_COPY.domains.foundation}
           </p>
           <div className="space-y-4 pt-2">
             {DOMAINS.map((domain) => (
               <div
                 key={domain.key}
-                className="p-5 rounded-[4px] border border-[var(--surface-hairline)] space-y-3"
+                className="story-stagger p-5 rounded-[4px] border border-[var(--surface-hairline)] space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="type-h3 text-[var(--surface-text)] m-0">
@@ -291,16 +316,19 @@ export default function StoryChapters({
         <div className="w-full md:w-[45%] space-y-8">
           <div className="space-y-4">
             <SectionLabel number="05">Projects</SectionLabel>
-            <h2 className="type-h2 text-[var(--surface-text)] m-0">
-              {STORY_COPY.projects.title}
-            </h2>
-            <p className="type-body text-[var(--surface-muted)] m-0">
+            <MaskedLines
+              as="h2"
+              text={STORY_COPY.projects.title}
+              className="type-h2 text-[var(--surface-text)] m-0"
+              scroll
+            />
+            <p className="story-stagger type-body text-[var(--surface-muted)] m-0">
               {STORY_COPY.projects.body}
             </p>
           </div>
           <div className="space-y-5">
             {STORY_PROJECTS.map((project, idx) => (
-              <div key={project.id} data-project-index={idx} className="story-project-card">
+              <div key={project.id} data-project-index={idx} className="story-project-card story-stagger">
                 <ProjectCard
                   project={project}
                   active={activeProjectIndex === idx}
@@ -321,11 +349,14 @@ export default function StoryChapters({
       >
         <div className="w-full md:w-[55%] space-y-4">
           <SectionLabel number="06">Certificates</SectionLabel>
-          <h2 className="type-h2 text-[var(--surface-text)] m-0">
-            {STORY_COPY.certificates.title}
-          </h2>
+          <MaskedLines
+            as="h2"
+            text={STORY_COPY.certificates.title}
+            className="type-h2 text-[var(--surface-text)] m-0"
+            scroll
+          />
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="type-body text-[var(--surface-muted)] m-0">
+            <p className="story-stagger type-body text-[var(--surface-muted)] m-0">
               {STORY_COPY.certificates.body}
             </p>
             <Button
@@ -376,17 +407,20 @@ export default function StoryChapters({
       >
         <div className="w-full md:w-[45%] space-y-6">
           <SectionLabel number="07">Exploring</SectionLabel>
-          <h2 className="type-h2 text-[var(--surface-text)] m-0">
-            {STORY_COPY.exploring.title}
-          </h2>
-          <p className="type-body text-[var(--surface-muted)] m-0">
+          <MaskedLines
+            as="h2"
+            text={STORY_COPY.exploring.title}
+            className="type-h2 text-[var(--surface-text)] m-0"
+            scroll
+          />
+          <p className="story-stagger type-body text-[var(--surface-muted)] m-0">
             {STORY_COPY.exploring.body}
           </p>
           <div className="space-y-3 pt-2">
             {EXPLORING_TOPICS.map((topic) => (
               <div
                 key={topic.label}
-                className="p-4 rounded-[4px] border border-dashed border-[var(--surface-hairline)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
+                className="story-stagger p-4 rounded-[4px] border border-dashed border-[var(--surface-hairline)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
               >
                 <span className="label-mono text-[var(--surface-text)]">
                   {topic.label}
@@ -409,10 +443,13 @@ export default function StoryChapters({
         <div className="w-full md:w-[48%] space-y-8 p-6 sm:p-8 rounded-[4px] border border-[var(--surface-hairline)] bg-[#040404]/90">
           <div className="space-y-4">
             <SectionLabel number="08">End</SectionLabel>
-            <h2 className="type-h2 text-[var(--surface-text)] m-0">
-              {STORY_COPY.end.title}
-            </h2>
-            <p className="type-body text-[var(--surface-muted)] m-0">
+            <MaskedLines
+              as="h2"
+              text={STORY_COPY.end.title}
+              className="type-h2 text-[var(--surface-text)] m-0"
+              scroll
+            />
+            <p className="story-stagger type-body text-[var(--surface-muted)] m-0">
               {STORY_COPY.end.body}
             </p>
           </div>

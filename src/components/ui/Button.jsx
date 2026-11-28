@@ -7,7 +7,7 @@ export default function Button({
   ...rest
 }) {
   const base =
-    'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[4px] label-mono transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none no-underline'
+    'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[4px] label-mono transition-[background-color,color,border-color,opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer select-none no-underline'
 
   const variants = {
     primary:

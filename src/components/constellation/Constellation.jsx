@@ -302,9 +302,8 @@ function ConstellationScene({
     let assembleT = 0
     let shardVisibility = 0
     if (isGatewayMode) {
-      const gt = gatewayAssembleRef.current
-      assembleT = gt * gt * (3 - 2 * gt)
-      shardVisibility = 1
+      assembleT = 0
+      shardVisibility = 0
     } else {
       const p = prog ?? 0
       // Chapters 1..7: shards follow their assigned Constellation node (bloom, journey, 3 clusters, projects)
@@ -367,7 +366,14 @@ function ConstellationScene({
         meshRef.current.setMatrixAt(i, dummy.matrix)
         tmpColor.copy(accentColor)
       } else if (isAccentNode) {
-        tmpColor.copy(accentColor)
+        if (isReduced) {
+          tmpColor.copy(accentColor)
+        } else {
+          // Slow staggered luminosity pulse (2.5s - 4s period, no scale jump)
+          const periodSpeed = 1.57 + (nodes[i].phase % 0.94)
+          const pulse = 0.5 + 0.5 * Math.sin(elapsed * periodSpeed + nodes[i].phase)
+          tmpColor.copy(mutedColor).lerp(accentColor, 0.55 + 0.45 * pulse)
+        }
       } else {
         tmpColor.copy(mutedColor).lerp(baseColor, Math.min(1, emph))
       }

@@ -1,8 +1,22 @@
+import { useRef } from 'react'
 import { PROFILE, SUMMARY } from '../../data/recruiterData'
-import { Button, SectionLabel } from '../ui'
+import { Button, MaskedLines, SectionLabel } from '../ui'
 import ConstellationSvg from '../constellation/ConstellationSvg'
+import useScramble from '../../hooks/useScramble'
+import useReveal from '../../hooks/useReveal'
 
 export default function RecruiterHero() {
+  const { text: availabilityText } = useScramble(PROFILE.availability, { duration: 500 })
+  const metaRef = useRef(null)
+
+  useReveal(metaRef, {
+    selector: '.hero-reveal',
+    y: 12,
+    duration: 0.6,
+    delay: 0.15,
+    stagger: 0.08,
+  })
+
   return (
     <section
       id="profile"
@@ -10,56 +24,67 @@ export default function RecruiterHero() {
     >
       <div className="lg:col-span-7 space-y-6">
         <div className="flex flex-wrap items-center gap-4">
-          <SectionLabel number="01">{PROFILE.availability}</SectionLabel>
+          <SectionLabel number="01">
+            <span aria-label={PROFILE.availability}>
+              <span aria-hidden="true">{availabilityText}</span>
+            </span>
+          </SectionLabel>
           <span className="label-mono text-[var(--surface-muted)]">
             · {PROFILE.location}
           </span>
         </div>
 
-        <div className="space-y-3">
-          <h1 className="type-hero text-[var(--surface-text)] m-0">
-            {PROFILE.name}
-          </h1>
-          <p className="font-['Space_Grotesk'] font-medium text-[20px] sm:text-[24px] leading-snug tracking-[-0.02em] text-[var(--surface-text)] m-0">
+        <div ref={metaRef} className="space-y-3">
+          <MaskedLines
+            as="h1"
+            text={PROFILE.name}
+            className="type-hero text-[var(--surface-text)] m-0"
+          />
+          <p className="hero-reveal font-['Space_Grotesk'] font-medium text-[20px] sm:text-[24px] leading-snug tracking-[-0.02em] text-[var(--surface-text)] m-0">
             {PROFILE.role} —{' '}
             <span className="text-[var(--surface-muted)]">
               {PROFILE.roleSubtitle}
             </span>
           </p>
-        </div>
-
-        <p className="type-body text-[var(--surface-muted)] m-0">
-          {SUMMARY}
-        </p>
-
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Button
-            variant="primary"
-            href={PROFILE.resumePdf}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download resume ↓
-          </Button>
-          <Button
-            variant="ghost"
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub ↗
-          </Button>
-          <Button
-            variant="ghost"
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn ↗
-          </Button>
-          <Button variant="ghost" href={`mailto:${PROFILE.email}`}>
-            Email ↗
-          </Button>
+          <p className="hero-reveal type-body text-[var(--surface-muted)] pt-2 m-0">
+            {SUMMARY}
+          </p>
+          <div className="hero-reveal flex flex-wrap items-center gap-3 pt-4">
+            <Button
+              variant="primary"
+              href={PROFILE.resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group"
+            >
+              <span>Download resume</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 group-hover:translate-y-0.5"
+              >
+                ↓
+              </span>
+            </Button>
+            <Button
+              variant="ghost"
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </Button>
+            <Button
+              variant="ghost"
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </Button>
+            <Button variant="ghost" href={`mailto:${PROFILE.email}`}>
+              Email ↗
+            </Button>
+          </div>
         </div>
       </div>
 
