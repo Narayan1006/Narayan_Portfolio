@@ -94,6 +94,21 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: rgba(232, 163, 61, 0.28);
+    color: #14130F;
+  }
+
+  .theme-dark ::selection {
+    background-color: rgba(232, 163, 61, 0.34);
+    color: #F2EFE8;
+  }
+
+  section[id],
+  [data-section] {
+    scroll-margin-top: 72px;
+  }
 }
 
 /* ─── Typography helpers ─── */
@@ -147,6 +162,47 @@
   display: none;
 }
 
+/* ─── Micro-interaction utilities ─── */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@keyframes ambient-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.ambient-float {
+  animation: ambient-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ─── Restrained entrance reveal (opacity + 16px translate) ─── */
 @keyframes reveal-up {
   from {
@@ -194,5 +250,18 @@
 
   .marquee-track {
     animation: none;
+  }
+
+  .ambient-float {
+    animation: none;
+  }
+}
+
+@media print {
+  *, *::before, *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
