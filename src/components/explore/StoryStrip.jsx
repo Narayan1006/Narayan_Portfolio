@@ -1,3 +1,4 @@
+import { useRef, useEffect, useState } from 'react'
 import { CHAPTERS } from '../../data/storyData'
 import { PROFILE } from '../../data/recruiterData'
 import { Button, Nav } from '../ui'
@@ -12,6 +13,30 @@ export default function StoryStrip({
   onNavigateBack,
   onNavigate,
 }) {
+  const navRef = useRef(null)
+  const tabRefs = useRef([])
+  const [indicator, setIndicator] = useState({ x: 0, w: 0, ready: false })
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const btn = tabRefs.current[activeChapterIndex]
+      const nav = navRef.current
+      if (!btn || !nav) return
+      setIndicator({
+        x: btn.offsetLeft,
+        w: btn.offsetWidth,
+        ready: true,
+      })
+    }
+
+    updateIndicator()
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(updateIndicator)
+    }
+    window.addEventListener('resize', updateIndicator)
+    return () => window.removeEventListener('resize', updateIndicator)
+  }, [activeChapterIndex])
+
   const handleJump = (id) => {
     const el = document.getElementById(id)
     if (el) {
@@ -19,8 +44,7 @@ export default function StoryStrip({
     }
   }
 
-  const currentChapter = CHAPTERS[activeChapterIndex] || CHAPTERS[0]
-  const pct = Math.min(100, Math.max(0, scrollProgress * 100))
+  const ratio = Math.min(1, Math.max(0, scrollProgress))
 
   return (
     <Nav fixed className="z-50">
@@ -30,16 +54,17 @@ export default function StoryStrip({
           <button
             type="button"
             onClick={onNavigateBack}
-            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] transition-colors min-h-[44px] px-1 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
+            className="link-underline label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] focus-visible:text-[var(--surface-text)] transition-colors min-h-[44px] px-1 inline-flex items-center cursor-pointer bg-transparent border-0 whitespace-nowrap"
           >
             ← Gateway
           </button>
         </div>
 
-        {/* Center: Clean 8-chapter jump bar (Desktop, scrolls internally if narrow, never overlaps right) */}
+        {/* Center: Clean 8-chapter jump bar with sliding underline */}
         <nav
+          ref={navRef}
           aria-label="Story chapters"
-          className="hidden md:flex flex-1 justify-center items-center gap-1 lg:gap-1.5 min-w-0 overflow-x-auto no-scrollbar"
+          className="hidden md:flex flex-1 justify-center items-center gap-1 lg:gap-1.5 min-w-0 overflow-x-auto no-scrollbar relative"
         >
           {CHAPTERS.map((ch, idx) => {
             const isActive = idx === activeChapterIndex
@@ -48,18 +73,21 @@ export default function StoryStrip({
             return (
               <button
                 key={ch.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el
+                }}
                 type="button"
                 onClick={() => handleJump(ch.id)}
                 title={`${ch.number} — ${ch.label}`}
                 aria-current={isActive ? 'step' : undefined}
-                className={`inline-flex items-center gap-1.5 min-h-[44px] px-1.5 lg:px-2 bg-transparent border-0 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 min-h-[44px] px-2 bg-transparent border-0 transition-opacity duration-300 cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'border-[#E8A33D] text-[var(--surface-text)]'
-                    : 'border-transparent text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
+                    ? 'opacity-100 text-[var(--surface-text)]'
+                    : 'opacity-70 hover:opacity-100 text-[var(--surface-muted)] hover:text-[var(--surface-text)]'
                 }`}
               >
                 <span
-                  className={`w-1.5 h-1.5 rounded-[2px] transition-colors ${
+                  className={`w-1.5 h-1.5 rounded-[2px] transition-colors duration-300 ${
                     isActive
                       ? 'bg-[#E8A33D]'
                       : isPassed
@@ -71,6 +99,17 @@ export default function StoryStrip({
               </button>
             )
           })}
+
+          {indicator.ready && (
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-0 h-[2px] bg-[#E8A33D] pointer-events-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-left"
+              style={{
+                width: `${indicator.w}px`,
+                transform: `translateX(${indicator.x}px)`,
+              }}
+            />
+          )}
         </nav>
 
         {/* Right: Recruiter + Resume */}
@@ -78,7 +117,7 @@ export default function StoryStrip({
           <button
             type="button"
             onClick={() => onNavigate?.('recruiter')}
-            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] hover:border-[var(--accent)] bg-transparent inline-flex items-center cursor-pointer whitespace-nowrap transition-colors"
+            className="label-mono text-[var(--surface-muted)] hover:text-[var(--surface-text)] min-h-[44px] px-3 rounded-[4px] border border-[var(--surface-hairline)] hover:border-[var(--accent)] bg-transparent inline-flex items-center cursor-pointer whitespace-nowrap transition-colors active:scale-[0.98]"
           >
             Recruiter →
           </button>
@@ -93,14 +132,14 @@ export default function StoryStrip({
           </Button>
         </div>
 
-        {/* Hairline scroll progress bar */}
+        {/* Hairline scroll progress bar (transform scaleX only) */}
         <div
           aria-hidden="true"
-          className="absolute bottom-0 left-0 right-0 h-[1px] bg-transparent pointer-events-none"
+          className="absolute bottom-0 left-0 right-0 h-[1px] bg-transparent pointer-events-none overflow-hidden"
         >
           <div
-            className="h-full bg-[#E8A33D] transition-all duration-150"
-            style={{ width: `${pct}%` }}
+            className="w-full h-full bg-[#E8A33D] origin-left transition-transform duration-150"
+            style={{ transform: `scaleX(${ratio})` }}
           />
         </div>
       </div>

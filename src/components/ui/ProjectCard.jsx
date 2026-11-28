@@ -1,4 +1,45 @@
 import TagChip from './TagChip'
+import useCountUp from '../../hooks/useCountUp'
+
+function parseMetricValue(str) {
+  const match = str?.match(/^([\d,]+(?:\.\d+)?)(.*)$/)
+  if (!match) return null
+  const rawNum = match[1].replace(/,/g, '')
+  const num = parseFloat(rawNum)
+  if (Number.isNaN(num)) return null
+  const decimals = match[1].includes('.') ? match[1].split('.')[1].length : 0
+  const hasCommas = match[1].includes(',')
+  return { num, decimals, hasCommas, suffix: match[2] }
+}
+
+function MetricDisplay({ value, isMetric }) {
+  const parsed = isMetric ? parseMetricValue(value) : null
+  const { value: counted, ref } = useCountUp(parsed?.num ?? 0, {
+    duration: 1100,
+    decimals: parsed?.decimals ?? 0,
+    scroll: true,
+  })
+
+  if (!parsed) {
+    return <>{value}</>
+  }
+
+  const formatted = parsed.hasCommas
+    ? Number(counted).toLocaleString('en-US', {
+        minimumFractionDigits: parsed.decimals,
+        maximumFractionDigits: parsed.decimals,
+      })
+    : counted
+
+  return (
+    <span ref={ref} className="tabular-nums" aria-label={value}>
+      <span aria-hidden="true">
+        {formatted}
+        {parsed.suffix}
+      </span>
+    </span>
+  )
+}
 
 function getProjectHighlight(project) {
   if (project.metrics && project.metrics.length > 0) {
@@ -95,7 +136,7 @@ export default function ProjectCard({
                   : 'text-xl text-[var(--surface-text)]'
               }`}
             >
-              {highlight.value}
+              <MetricDisplay value={highlight.value} isMetric={highlight.isMetric} />
             </div>
             <p className="label-mono text-[var(--surface-muted)] mt-1.5 m-0">
               {highlight.caption}
