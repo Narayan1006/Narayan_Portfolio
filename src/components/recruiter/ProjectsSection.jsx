@@ -32,7 +32,7 @@ export default function ProjectsSection() {
           <SectionLabel number="03">Projects</SectionLabel>
         </div>
         <h2 className="sec-head type-h2 text-[var(--surface-text)] m-0">
-          Selected Systems & Projects
+          Selected projects
         </h2>
       </div>
 

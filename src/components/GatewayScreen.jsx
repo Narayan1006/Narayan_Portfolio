@@ -119,7 +119,7 @@ export default function GatewayScreen({ onNavigate }) {
             onClick={() => onNavigate?.('recruiter')}
             className="link-underline label-mono text-[var(--surface-muted)] hover:text-[#14130F] focus-visible:text-[#14130F] transition-colors duration-300 min-h-[44px] px-1 inline-flex items-center cursor-pointer bg-transparent border-0"
           >
-            Skip to Recruiter →
+            Skip to Recruiter view →
           </button>
         </div>
       </header>
@@ -149,10 +149,10 @@ export default function GatewayScreen({ onNavigate }) {
             />
             <div ref={roleRef} className="space-y-3 mt-5">
               <p className="role-item font-['Space_Grotesk'] font-medium text-[20px] sm:text-[24px] leading-snug tracking-[-0.02em] text-[#14130F] m-0">
-                Software Engineer, AI/ML and Backend
+                Software Engineer · AI/ML, Backend, Full-stack
               </p>
               <p className="role-item type-body text-[#6B665C] max-w-[44ch] m-0 tabular-nums">
-                {solvedCount} algorithmic problems solved · {projectsCount} AI/ML &amp; full-stack projects
+                {solvedCount} DSA problems solved · {projectsCount} AI/ML and full-stack projects
               </p>
             </div>
           </div>
@@ -180,7 +180,7 @@ export default function GatewayScreen({ onNavigate }) {
                   Explore the story
                 </h2>
                 <p className="label-mono text-[#6B665C] m-0">
-                  8-chapter walkthrough
+                  8-chapter interactive tour
                 </p>
               </div>
             </button>
@@ -206,7 +206,7 @@ export default function GatewayScreen({ onNavigate }) {
                   Recruiter view
                 </h2>
                 <p className="label-mono text-[#6B665C] m-0">
-                  Profile &amp; resume PDF
+                  Resume, skills, and projects
                 </p>
               </div>
             </button>
@@ -236,7 +236,7 @@ export default function GatewayScreen({ onNavigate }) {
       <footer className="relative z-10 w-full border-t border-[var(--surface-hairline)]">
         <div className="max-w-[1380px] mx-auto px-6 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-4">
           <span className="label-mono text-[var(--surface-muted)]">
-            Press [1] Story · [2] Recruiter
+            Shortcuts: 1 for Story · 2 for Recruiter
           </span>
           <div className="flex items-center gap-6">
             <a

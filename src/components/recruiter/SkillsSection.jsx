@@ -17,7 +17,7 @@ export default function SkillsSection() {
           <SectionLabel number="05">Skills</SectionLabel>
         </div>
         <h2 className="sec-head type-h2 text-[var(--surface-text)] m-0">
-          Technical Proficiency & Tooling
+          Technical skills and tools
         </h2>
       </div>
 

@@ -18,7 +18,7 @@ export default function DsaSection() {
             <SectionLabel number="04">Problem Solving</SectionLabel>
           </div>
           <h2 className="sec-head type-h2 text-[var(--surface-text)] m-0">
-            Data Structures & Competitive Programming
+            DSA and competitive programming
           </h2>
         </div>
         <a

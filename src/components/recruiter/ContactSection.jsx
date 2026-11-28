@@ -30,8 +30,7 @@ export default function ContactSection() {
         </div>
 
         <p className="type-body text-[var(--surface-muted)] m-0">
-          {PROFILE.availability}. Reach out directly for software engineering,
-          AI/ML, or backend internships and roles.
+          {PROFILE.availability}. Reach out directly by email or LinkedIn.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
