@@ -68,10 +68,12 @@ export default function App() {
   if (currentView === 'explore') {
     return (
       <Suspense fallback={<PageFallback />}>
-        <ExplorePage
-          onNavigateBack={() => handleNavigate('gateway')}
-          onNavigate={handleNavigate}
-        />
+        <div key="explore" className="route-fade">
+          <ExplorePage
+            onNavigateBack={() => handleNavigate('gateway')}
+            onNavigate={handleNavigate}
+          />
+        </div>
       </Suspense>
     )
   }
@@ -79,17 +81,27 @@ export default function App() {
   if (currentView === 'recruiter') {
     return (
       <Suspense fallback={<PageFallback />}>
-        <RecruiterPage
-          onNavigateBack={() => handleNavigate('gateway')}
-          onNavigate={handleNavigate}
-        />
+        <div key="recruiter" className="route-fade">
+          <RecruiterPage
+            onNavigateBack={() => handleNavigate('gateway')}
+            onNavigate={handleNavigate}
+          />
+        </div>
       </Suspense>
     )
   }
 
   if (currentView === 'notFound') {
-    return <NotFoundView onNavigateHome={() => handleNavigate('gateway')} />
+    return (
+      <div key="notFound" className="route-fade">
+        <NotFoundView onNavigateHome={() => handleNavigate('gateway')} />
+      </div>
+    )
   }
 
-  return <GatewayScreen onNavigate={handleNavigate} />
+  return (
+    <div key="gateway" className="route-fade">
+      <GatewayScreen onNavigate={handleNavigate} />
+    </div>
+  )
 }
