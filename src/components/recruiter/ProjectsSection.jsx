@@ -26,7 +26,7 @@ export default function ProjectsSection() {
       <div className="space-y-2">
         <SectionLabel number="03">Projects</SectionLabel>
         <h2 className="type-h2 text-[var(--surface-text)] m-0">
-          Selected Systems & Projects
+          Selected projects
         </h2>
       </div>
 

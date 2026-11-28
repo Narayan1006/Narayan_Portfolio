@@ -8,10 +8,11 @@ export const PROJECTS_DATA = [
     id: 'proj-verihire',
     number: '01',
     name: 'VeriHire AI',
+    role: '',
     category: 'AI Engineering',
-    tagline: 'Evidence-backed hiring intelligence beyond resume keywords.',
+    tagline: 'Candidate screening backed by semantic retrieval and GitHub evidence.',
     description:
-      'A candidate screening platform combining semantic resume retrieval, live GitHub evidence, and LLM reasoning to produce explainable HIRE, REVIEW, or REJECT verdicts.',
+      'A candidate screening platform combining ChromaDB semantic resume retrieval, live GitHub evidence checks, and LLM reasoning to produce explainable HIRE, REVIEW, or REJECT verdicts.',
     tech: [
       'React 19',
       'TypeScript',
@@ -43,10 +44,11 @@ export const PROJECTS_DATA = [
     id: 'proj-ranksense',
     number: '02',
     name: 'RankSense',
+    role: '',
     category: 'Machine Learning',
-    tagline: 'Ranking 100,000 candidates in approximately 25 seconds on CPU.',
+    tagline: 'Two-stage offline ranking of 100,000 candidates in ~25s on CPU.',
     description:
-      'An offline two-stage candidate ranking system built for the India Runs Hackathon (Redrob AI); BM25 prunes 100,000 candidates to 1,000, then a PyTorch RankNet over 11 behavioural features re-ranks candidates in about 25 seconds on CPU with zero network access.',
+      'An offline two-stage candidate ranking system built for the India Runs Hackathon (Redrob AI). BM25 prunes 100,000 candidates to 1,000, and a PyTorch RankNet over 11 behavioral features re-ranks them in ~25s on CPU with zero network access.',
     tech: [
       'Python',
       'BM25',
@@ -78,10 +80,11 @@ export const PROJECTS_DATA = [
     id: 'proj-factory-automation',
     number: '03',
     name: 'Factory Automation Digital Twin',
+    role: '',
     category: 'Industrial IoT & ML',
-    tagline: 'Predictive defect forecasting 30 to 75 minutes before physical inspection.',
+    tagline: 'Forecasting production-line defects 30 to 75 minutes ahead.',
     description:
-      'A production-line digital twin trained on the Bosch dataset (1.18M parts). Combines PyTorch defect MLP and LSTM autoencoders with MQTT telemetry streamed into InfluxDB and Grafana dashboards to forecast defects 30 to 75 minutes ahead.',
+      'A production-line digital twin trained on the 1.18M-part Bosch dataset. It combines a PyTorch defect MLP and LSTM autoencoder with MQTT telemetry streamed into InfluxDB and Grafana to forecast defects 30 to 75 minutes ahead.',
     tech: [
       'Python',
       'PyTorch',
@@ -114,10 +117,11 @@ export const PROJECTS_DATA = [
     id: 'proj-aerotwin',
     number: '04',
     name: 'AeroTwin',
+    role: '',
     category: 'Digital Twin & AI',
-    tagline: 'Physics-calibrated aircraft-engine digital twin with remaining-useful-life forecast.',
+    tagline: 'Aircraft-engine digital twin predicting remaining useful life.',
     description:
-      'A physics-calibrated aircraft-engine digital twin monitoring 14 telemetry channels across 6 failure modes to predict remaining useful life (RUL), built for Smart India Hackathon.',
+      'A physics-calibrated aircraft-engine digital twin built for Smart India Hackathon that monitors 14 telemetry channels across 6 failure modes to forecast remaining useful life (RUL).',
     tech: [
       'Python',
       'Digital Twin Modeling',
@@ -147,10 +151,11 @@ export const PROJECTS_DATA = [
     id: 'proj-fieldagent',
     number: '05',
     name: 'FieldAgent',
+    role: '',
     category: 'On-Device AI',
-    tagline: 'Offline-first AI healthcare assistance for rural India.',
+    tagline: 'Offline-first clinical assistant for rural healthcare workers.',
     description:
-      'A Flutter mobile clinical assistant designed for ASHA healthcare workers in low-connectivity environments, combining local patient data, deterministic danger-flag detection, automatic cloud synchronization, and on-device Gemma AI for referral notes.',
+      'An offline-first Flutter clinical assistant for ASHA healthcare workers in low-connectivity areas, combining local SQLite storage, deterministic danger-flag detection, on-device Gemma 4 E4B referral notes, and Firebase Firestore sync.',
     tech: [
       'Flutter',
       'Dart',
@@ -182,10 +187,11 @@ export const PROJECTS_DATA = [
     id: 'proj-dealflow',
     number: '06',
     name: 'DealFlow',
+    role: '',
     category: 'AI Automation',
-    tagline: 'AI-powered insurance claim verification and settlement.',
+    tagline: 'Automated insurance claim verification and settlement workflow.',
     description:
-      'An AI-powered insurance workflow that analyzes claim evidence with Gemini, validates it against policy data, and automates claim decisions through an event-driven workflow connecting email, AI, Supabase, and wallet infrastructure.',
+      'An insurance claim workflow combining a React dashboard, Gemini evidence analysis, Make.com automation, Supabase policy records, and wallet settlement infrastructure.',
     tech: [
       'React',
       'Vite',

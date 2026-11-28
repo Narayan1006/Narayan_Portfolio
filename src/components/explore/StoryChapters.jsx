@@ -175,7 +175,7 @@ export default function StoryChapters({
             {STORY_COPY.hello.body}
           </p>
           <p className="label-mono text-[var(--surface-muted)] pt-4 m-0">
-            Scroll to trace the constellation ↓
+            Scroll to explore ↓
           </p>
         </div>
       </section>

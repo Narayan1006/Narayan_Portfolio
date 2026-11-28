@@ -6,24 +6,24 @@ import { dsa } from './dsa'
 // Last updated: 2026-08-11
 // ============================================================
 
-export const GATEWAY_PROOF = `${dsa.totals.solved} algorithmic problems solved · ${PROJECTS_DATA.length} AI/ML & full-stack projects`
+export const GATEWAY_PROOF = `${dsa.totals.solved} DSA problems solved · ${PROJECTS_DATA.length} AI/ML and full-stack projects`
 
 export const PROFILE = {
   name: 'Narayan Singh',
   role: 'Software Engineer',
-  roleSubtitle: 'AI / ML  ·  Backend  ·  Full Stack',
-  tagline: 'Building intelligent systems and production-oriented software.',
+  roleSubtitle: 'AI/ML · Backend · Full-stack',
+  tagline: 'I build AI/ML pipelines, backend APIs, and full-stack web apps.',
   email: 'singhnarayan0866@gmail.com',
   phone: '+91-8700159772',
   github: 'https://github.com/Narayan1006',
   linkedin: 'https://www.linkedin.com/in/singhnarayan',
   location: 'Ghaziabad, India',
-  availability: 'Open to Internships & Opportunities',
+  availability: 'Open to software engineering internships',
   resumePdf: '/Narayan_resume.pdf',
 }
 
 export const SUMMARY =
-  'Computer Science undergraduate focused on AI/ML engineering, backend development, and full-stack systems. Experienced in building end-to-end applications spanning machine learning pipelines, LLM-powered systems, REST APIs, databases, and production-oriented web applications. Interested in building practical software at the intersection of AI and engineering.'
+  'I am a 3rd-year Computer Science undergraduate focused on AI/ML, backend services, and full-stack web apps. I have built end-to-end systems spanning ML pipelines, LLM applications, REST APIs, and SQL/vector databases. Open to software engineering internships.'
 
 export const EDUCATION = {
   degree: 'B.Tech — Computer Science & Engineering',
@@ -50,7 +50,7 @@ export const EXPERIENCE = [
     location: 'Greater Noida, India',
     project: 'Learning Management System',
     description:
-      'Worked on a production-oriented Learning Management System, contributing to both frontend development and backend API implementation.',
+      'Contributed to frontend development and backend REST API implementation for a Learning Management System.',
     tech: [
       'React',
       'Vite',
@@ -63,9 +63,9 @@ export const EXPERIENCE = [
     ],
     bullets: [
       'Implemented 5 RESTful APIs for LMS modules using Spring Boot and Spring Data JPA.',
-      'Worked on database integration and persistence across 6+ LMS entities using PostgreSQL and H2.', // TODO: Narayan to confirm 6+ LMS entities
+      'Implemented database integration and persistence across 6+ LMS entities using PostgreSQL and H2.', // TODO: Narayan to confirm 6+ LMS entities
       'Contributed to frontend development of the LMS using React, Vite, and Tailwind CSS.',
-      'Worked across frontend and backend areas of the LMS to support end-to-end feature implementation.',
+      'Contributed across React UI and Spring Boot services to support end-to-end LMS features.',
     ],
   },
 ]

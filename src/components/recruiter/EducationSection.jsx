@@ -10,7 +10,7 @@ export default function EducationSection() {
       <div className="space-y-2">
         <SectionLabel number="06">Education & Credentials</SectionLabel>
         <h2 className="type-h2 text-[var(--surface-text)] m-0">
-          Education, Certifications & Achievements
+          Education and certifications
         </h2>
       </div>
 

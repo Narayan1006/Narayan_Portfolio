@@ -147,11 +147,17 @@ export default function ProjectModal({ project, onClose, dark = false }) {
 
         {/* 2-Column Body (fits cleanly without internal scroll on desktop) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left: Overview, Pipeline, Highlights */}
           <div className="lg:col-span-7 space-y-6">
             <p className="type-body text-[var(--surface-muted)] m-0">
               {project.description}
             </p>
+
+            {project.role && (
+              <p className="text-[15px] text-[var(--surface-text)] m-0">
+                <span className="label-mono text-[var(--surface-accent-text)] mr-2">Role:</span>
+                {project.role}
+              </p>
+            )}
 
             {project.pipeline?.length > 0 && (
               <div className="p-4 rounded-[4px] border border-[var(--surface-hairline)] space-y-2">
