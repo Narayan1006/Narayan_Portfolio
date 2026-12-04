@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Back stacked sheet (peeking bottom-left) -->
+  <rect x="8" y="14" width="38" height="44" rx="7" fill="#EDE7D6" stroke="#1C1A14" stroke-width="2.5" stroke-opacity="0.35"/>
+  <!-- Middle stacked sheet -->
+  <rect x="13" y="10" width="38" height="44" rx="7" fill="#F6F1E2" stroke="#1C1A14" stroke-width="2.5" stroke-opacity="0.6"/>
+  <!-- Front active off-white sheet with folded corner -->
+  <path d="M18 12C18 8.68629 20.6863 6 24 6H44L56 18V44C56 47.3137 53.3137 50 50 50H24C20.6863 50 18 47.3137 18 44V12Z" fill="#FFFDF6" stroke="#1C1A14" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Butter-yellow folded corner -->
+  <path d="M44 6V15C44 16.6569 45.3431 18 47 18H56L44 6Z" fill="#FFD84D" stroke="#1C1A14" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Editorial lines -->
+  <line x1="25" y1="22" x2="36" y2="22" stroke="#F2B705" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="25" y1="30" x2="48" y2="30" stroke="#1C1A14" stroke-width="3" stroke-linecap="round"/>
+  <line x1="25" y1="37" x2="48" y2="37" stroke="#1C1A14" stroke-width="3" stroke-linecap="round"/>
+  <line x1="25" y1="44" x2="41" y2="44" stroke="#1C1A14" stroke-width="3" stroke-linecap="round"/>
+</svg>
