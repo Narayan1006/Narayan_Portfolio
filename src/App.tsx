@@ -76,6 +76,13 @@ function ProfilePage() {
 }
 
 function ProjectMiniature({ project }: { project: Project }) {
+  if (project.image) {
+    return (
+      <div className="project-mini project-mini--photo">
+        <img src={project.image} alt={`${project.name} preview`} />
+      </div>
+    )
+  }
   return (
     <div className={`project-mini project-mini--${project.tone}`}>
       <div className="mini-top"><span>{project.category}</span><i /></div>
