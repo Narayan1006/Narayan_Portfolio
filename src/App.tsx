@@ -197,13 +197,64 @@ function PipelineVisual({ project }: { project: Project }) {
   )
 }
 
+function CaseVisual({ project, caption }: { project: Project; caption: string }) {
+  const [mode, setMode] = useState<'preview' | 'pipeline'>(project.image ? 'preview' : 'pipeline')
+
+  return (
+    <Fade className="case-visual">
+      {project.image && (
+        <div className="visual-toggle" role="tablist" aria-label={`${project.name} view mode`}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'preview'}
+            className={mode === 'preview' ? 'is-active' : ''}
+            onClick={() => setMode('preview')}
+          >
+            Preview
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'pipeline'}
+            className={mode === 'pipeline' ? 'is-active' : ''}
+            onClick={() => setMode('pipeline')}
+          >
+            Pipeline
+          </button>
+        </div>
+      )}
+
+      {mode === 'preview' && project.image ? (
+        <a
+          href={project.live || project.github || '#'}
+          target="_blank"
+          rel="noreferrer"
+          className="case-screenshot-link"
+          aria-label={`Open ${project.name} live app`}
+        >
+          <img
+            src={project.image}
+            alt={`${project.name} workspace preview`}
+            className="case-screenshot"
+            loading="lazy"
+          />
+        </a>
+      ) : (
+        <PipelineVisual project={project} />
+      )}
+      <span className="image-caption">{caption}</span>
+    </Fade>
+  )
+}
+
 function VeriHireProject() {
   const project = PROJECTS[0]
   return (
     <section className="sheet project-sheet" aria-labelledby="verihire-title">
       <PageLabel number="04" label="Featured project" />
       <div className="case-grid">
-        <Fade className="case-visual"><PipelineVisual project={project} /><span className="image-caption">VeriHire / Evidence before verdict</span></Fade>
+        <CaseVisual project={project} caption="VeriHire / Evidence before verdict" />
         <div className="case-copy">
           <Fade><p className="kicker">AI Engineering · Full-stack system</p><h2 id="verihire-title">VeriHire <em>AI</em></h2></Fade>
           <Fade delay={80}><p className="case-summary">{project.tagline}</p></Fade>
@@ -228,7 +279,7 @@ function RankSenseProject() {
     <section className="sheet project-sheet project-sheet--reverse" aria-labelledby="ranksense-title">
       <PageLabel number="05" label="Featured project" />
       <div className="case-grid">
-        <Fade className="case-visual"><PipelineVisual project={project} /><span className="image-caption">RankSense / Offline ranking at scale</span></Fade>
+        <CaseVisual project={project} caption="RankSense / Offline ranking at scale" />
         <div className="case-copy">
           <Fade><p className="kicker">Machine Learning · India Runs Hackathon</p><h2 id="ranksense-title">Rank<em>Sense</em></h2></Fade>
           <Fade delay={80}><p className="case-summary">{project.tagline}</p></Fade>
@@ -312,14 +363,45 @@ function ExperiencePage() {
 }
 
 function Contact({ start }: { start: () => void }) {
-  const [sent, setSent] = useState(false)
-  const submitMessage = (event: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [fallbackMailto, setFallbackMailto] = useState('')
+
+  const submitMessage = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const subject = encodeURIComponent(`Portfolio note from ${form.get('name')}`)
-    const body = encodeURIComponent(`${form.get('message')}\n\nFrom: ${form.get('name')} <${form.get('email')}>`)
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`
-    setSent(true)
+    if (status === 'sending') return
+
+    const formEl = event.currentTarget
+    const form = new FormData(formEl)
+    const name = String(form.get('name') || '').trim()
+    const email = String(form.get('email') || '').trim()
+    const message = String(form.get('message') || '').trim()
+
+    const subject = encodeURIComponent(`Portfolio note from ${name}`)
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`)
+    setFallbackMailto(`mailto:${PROFILE.email}?subject=${subject}&body=${body}`)
+
+    setStatus('sending')
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio note from ${name}`,
+          _template: 'table',
+        }),
+      })
+      if (!response.ok) throw new Error('Form request failed')
+      setStatus('sent')
+      formEl.reset()
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -332,14 +414,36 @@ function Contact({ start }: { start: () => void }) {
           <Fade delay={160} className="socials"><a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Linkedin size={13} /> LinkedIn</a><a href={PROFILE.github} target="_blank" rel="noreferrer"><Github size={13} /> GitHub</a><a href="https://codolio.com/profile/Narayan_1006" target="_blank" rel="noreferrer">Codolio</a></Fade>
         </div>
         <Fade delay={160} className="form-wrap">
-          {sent ? (
-            <div className="form-success" role="status"><Check size={28} /><h3>Your mail app is ready.</h3><p>Send the prepared note from there, and I’ll reply as soon as I can.</p></div>
+          {status === 'sent' ? (
+            <div className="form-success" role="status">
+              <Check size={28} />
+              <h3>Message sent.</h3>
+              <p>Thanks for reaching out—Narayan will get back to you soon.</p>
+              <button
+                type="button"
+                className="button button--secondary"
+                style={{ marginTop: 18 }}
+                onClick={() => setStatus('idle')}
+              >
+                Send another note
+              </button>
+            </div>
           ) : (
             <form onSubmit={submitMessage}>
               <label>Name<input name="name" autoComplete="name" placeholder="Your name" required /></label>
               <label>Email<input name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></label>
               <label>Message<textarea name="message" placeholder="Role, project, or just a hello..." rows={4} required /></label>
-              <button className="button button--primary" type="submit">Write to me <Send size={15} /></button>
+              {status === 'error' && (
+                <p style={{ margin: 0, fontSize: 11, color: '#9b2c2c' }}>
+                  Direct send hit a network block.{' '}
+                  <a href={fallbackMailto} style={{ textDecoration: 'underline', fontWeight: 600 }}>
+                    Open in your mail app instead →
+                  </a>
+                </p>
+              )}
+              <button className="button button--primary" type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending...' : 'Send message'} <Send size={15} />
+              </button>
             </form>
           )}
         </Fade>

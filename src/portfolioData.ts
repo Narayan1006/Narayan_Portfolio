@@ -11,6 +11,7 @@ export type Project = {
   metrics: string[]
   github: string | null
   live: string | null
+  image?: string
   featuredPage?: number
   tone: 'amber' | 'blue' | 'green' | 'violet' | 'coral' | 'ink'
 }
@@ -44,7 +45,9 @@ export const PROJECTS: Project[] = [
     ],
     metrics: ['3-layer verification', 'Explainable verdicts', 'FastAPI + ChromaDB'],
     github: 'https://github.com/Narayan1006/VireHire',
-    live: 'https://vire-hire.vercel.app',
+    live: 'https://web-zeta-ruddy-39.vercel.app/',
+    image: '/projects/verihire.png',
+    image: '/projects/verihire.png',
     featuredPage: 3,
     tone: 'amber',
   },
@@ -65,7 +68,9 @@ export const PROJECTS: Project[] = [
     ],
     metrics: ['100,000 candidates', '~25 seconds on CPU', '0 network'],
     github: 'https://github.com/Narayan1006/RankSense',
-    live: 'https://huggingface.co/spaces/Narayan1006/Ranksense',
+    live: 'https://ranksense-demo.onrender.com/',
+    image: '/projects/ranksense.png',
+    image: '/projects/ranksense.png',
     featuredPage: 4,
     tone: 'blue',
   },

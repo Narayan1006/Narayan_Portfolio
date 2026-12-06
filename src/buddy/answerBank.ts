@@ -392,7 +392,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'verihire',
     keywords: ['verihire', 'link', 'demo', 'live', 'github', 'repo', 'url'],
     patterns: ['verihire live link', 'verihire github', 'try verihire'],
-    answer: 'You can try VeriHire AI live at vire-hire.vercel.app or inspect the code at github.com/Narayan1006/VireHire—or jump straight to its case study on page 04!',
+    answer: 'You can try VeriHire AI live at web-zeta-ruddy-39.vercel.app or inspect the code at github.com/Narayan1006/VireHire—or jump straight to its case study on page 04!',
     followUps: ['Take me to VeriHire AI', 'Show RankSense', 'All projects'],
   },
   // RankSense
@@ -429,7 +429,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'ranksense',
     keywords: ['ranksense', 'link', 'demo', 'huggingface', 'github'],
     patterns: ['ranksense link', 'ranksense github', 'try ranksense'],
-    answer: 'RankSense is live on Hugging Face Spaces (huggingface.co/spaces/Narayan1006/Ranksense) and open-source at github.com/Narayan1006/RankSense.',
+    answer: 'RankSense is live at ranksense-demo.onrender.com and open-source at github.com/Narayan1006/RankSense.',
     followUps: ['Take me to RankSense', 'Factory Digital Twin', 'All projects'],
   },
   // Factory Digital Twin
@@ -599,7 +599,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'experience',
     keywords: ['production', 'real-world', 'deployment', 'deployed', 'live'],
     patterns: ['has he deployed production apps', 'live deployments'],
-    answer: 'Yes! VeriHire AI is deployed on Vercel, RankSense on Hugging Face Spaces, AeroTwin on Render, and DealFlow on Netlify.',
+    answer: 'Yes! VeriHire AI is deployed on Vercel, RankSense on Render, AeroTwin on Render, and DealFlow on Netlify.',
     followUps: ['VeriHire live link', 'RankSense link', 'DealFlow link'],
   },
 
