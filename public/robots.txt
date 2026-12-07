@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://narayan-portfolio-zv2k.vercel.app/sitemap.xml
+Sitemap: https://www.narayan06.me/sitemap.xml

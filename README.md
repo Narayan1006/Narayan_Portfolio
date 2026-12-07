@@ -2,7 +2,7 @@
 
 An editorial, stacked-pages software engineering portfolio built with **React 19**, **TypeScript**, and **Vite 8**, featuring tactile warm off-white paper sheets (`#FCFAF2` / `#FFFDF6`), champagne-yellow accents (`#F5CD47`), and **Yolk**—a 100% client-side, retrieval-based portfolio buddy.
 
-**Live:** [https://narayan-portfolio-zv2k.vercel.app/](https://narayan-portfolio-zv2k.vercel.app/)
+**Live:** [https://www.narayan06.me/](https://www.narayan06.me/)
 
 ---
 

@@ -421,7 +421,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     keywords: ['ranksense', 'fast', 'speed', '25s', 'seconds', 'results', 'challenge', 'performance'],
     patterns: ['how fast is ranksense', 'ranksense results', 'ranksense challenges'],
     answer: 'Scoring 100,000 candidates with a neural net on CPU is slow, so Narayan paired fast BM25 pruning with RankNet—ranking all 100K candidates in ~25 seconds offline.',
-    followUps: ['Go to RankSense page', 'Try RankSense on HuggingFace', 'Next project'],
+    followUps: ['Go to RankSense page', 'Try RankSense live', 'Next project'],
   },
   {
     id: 'proj-ranksense-link',
