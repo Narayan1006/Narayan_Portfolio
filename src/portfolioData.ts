@@ -186,14 +186,21 @@ export const SKILLS = [
 export const CERTIFICATIONS = [
   { name: 'CS50x', issuer: 'Harvard', file: '/certificates/cs50_harvard.webp' },
   { name: 'AWS Cloud Foundations', issuer: 'AWS Academy', file: '/certificates/aws_cloud_foundations.webp' },
+  { name: 'AWS Cloud Practitioner Essentials (Gold)', issuer: 'FutureSkills Prime · Nasscom', file: '/certificates/aws_nasscom.pdf' },
   { name: 'Prompt Design in Vertex AI', issuer: 'Google Cloud', file: '/certificates/google_cloud_prompt_design.webp' },
+  { name: 'Exploratory Data Analysis', issuer: 'IT-ITeS SSC Nasscom', file: '/certificates/nasscom_eda.pdf' },
+  { name: 'Prompt Engineering with ChatGPT', issuer: 'Simplilearn SkillUP', file: '/certificates/skill_cert.pdf' },
   { name: 'Java (Basic)', issuer: 'HackerRank', file: '/certificates/hackerrank_java.webp' },
   { name: 'Python (Basic)', issuer: 'HackerRank', file: '/certificates/hackerrank_python.webp' },
 ]
 
 export const PARTICIPATIONS = [
+  { name: 'UniHack (Unilog × Hack2skill)', detail: 'AI-Powered Product Intelligence for Industrial Commerce', file: '/certificates/h2s_uhpc_hackathon.pdf' },
   { name: 'Smart India Hackathon (SIH)', detail: 'AeroTwin · Aircraft Digital Twin', file: null },
   { name: 'India Runs Hackathon', detail: 'Redrob AI · RankSense (100K in ~25s)', file: null },
-  { name: 'PromptWars Challenge I & II', detail: 'AI Prompt Engineering', file: '/certificates/promptwars_challenge_1.webp' },
+  { name: 'PromptWars Challenge I', detail: 'AI Prompt Engineering', file: '/certificates/promptwars_challenge_1.webp' },
+  { name: 'PromptWars Challenge II', detail: 'AI Prompt Engineering', file: '/certificates/promptwars_challenge_2.webp' },
+  { name: 'CodeChef Contest Contender (Bronze)', detail: '5+ Contests on CodeChef', file: '/certificates/codechef_badge.png' },
+  { name: 'LeetCode 50 Days Badge 2026', detail: 'Solving Problems 50+ Days', file: '/certificates/leetcode_50.png' },
   { name: '25 CP Contests', detail: 'CodeChef (13) · Codeforces (8) · AtCoder (4)', file: null },
 ]
