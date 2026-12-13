@@ -17,7 +17,7 @@ The portfolio is organized as a physical deck of **7 stacked sheets** that slide
 | `03 / 07` | **Selected Systems** | Interactive index of 6 shipped AI/ML & full-stack projects with hover previews and detail modals |
 | `04 / 07` | **OneOff** | Single-owner scheduled UI component drop platform (Java 21, Spring Boot 4, PostgreSQL 16, Caddy) |
 | `05 / 07` | **VeriHire AI** | 3-layer hiring verification pipeline case study |
-| `06 / 07` | **Experience & Skills** | Technical stack, Yukti Software internship, ABES Engineering College, and certifications |
+| `06 / 07` | **Experience & Skills** | Technical stack, Yukti Software internship, ABES Engineering College, and hyperlinked certifications, hackathons & CP badges |
 | `07 / 07` | **Contact** | Direct email, downloadable PDF résumé (`/Narayan_resume.pdf`), social links, and message form |
 
 ---
@@ -39,10 +39,10 @@ The portfolio is organized as a physical deck of **7 stacked sheets** that slide
 
 ```text
 public/
+├── certificates/             # Verified PDF/image certificates & badges (CS50x, AWS, Nasscom, Google Cloud, UniHack, CodeChef, LeetCode, etc.)
+├── projects/                 # Project UI preview screenshots
 ├── favicon.svg               # Stacked-pages SVG favicon
 ├── Narayan_resume.pdf        # Downloadable PDF résumé
-├── apple-touch-icon.png
-├── og-image.png
 ├── robots.txt
 └── sitemap.xml
 src/
@@ -50,7 +50,7 @@ src/
 │   ├── App.tsx               # RouterProvider entry
 │   └── routes.tsx            # Route configuration
 ├── buddy/
-│   ├── answerBank.ts         # 115 scripted Q&A entries across 12 categories
+│   ├── answerBank.ts         # 118 scripted Q&A entries across 12 categories
 │   ├── matcher.ts            # Pure client-side retrieval, stemming, fuzzy & context matcher
 │   ├── BuddyPet.tsx          # Draggable, resizable SVG/CSS "Yolk" character
 │   ├── BuddyChat.tsx         # Lazy-loaded accessible chat panel (sessionStorage)
