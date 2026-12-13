@@ -519,9 +519,9 @@ function Portfolio() {
 
       // Respect inner sheet scroll on compact screens before changing page
       const activeSheet = document.querySelector('#active-page .sheet') as HTMLElement | null
-      if (activeSheet && activeSheet.scrollHeight > activeSheet.clientHeight + 4) {
-        const atTop = activeSheet.scrollTop <= 2
-        const atBottom = activeSheet.scrollTop + activeSheet.clientHeight >= activeSheet.scrollHeight - 2
+      if (activeSheet && activeSheet.scrollHeight > activeSheet.clientHeight + 12) {
+        const atTop = activeSheet.scrollTop <= 4
+        const atBottom = activeSheet.scrollTop + activeSheet.clientHeight >= activeSheet.scrollHeight - 8
         if ((delta > 0 && !atBottom) || (delta < 0 && !atTop)) {
           wheelAccum.current = 0
           return
