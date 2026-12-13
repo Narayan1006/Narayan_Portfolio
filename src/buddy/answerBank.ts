@@ -1,5 +1,5 @@
 export type BuddyAction =
-  | { type: 'goto'; page: number } // 0: Cover, 1: Profile, 2: Projects, 3: VeriHire AI, 4: RankSense, 5: Experience, 6: Contact
+  | { type: 'goto'; page: number } // 0: Cover, 1: Profile, 2: Projects, 3: OneOff, 4: VeriHire AI, 5: Experience, 6: Contact
 
 export type AnswerEntry = {
   id: string
@@ -35,15 +35,15 @@ export const PAGE_GREETINGS: Record<number, { text: string; chips: string[] }> =
   },
   2: {
     text: 'Want the story behind any of these six systems?',
-    chips: ['Tell me about VeriHire AI', 'Explain RankSense', 'Show AeroTwin'],
+    chips: ['Tell me about OneOff', 'Tell me about VeriHire AI', 'Explain RankSense'],
   },
   3: {
-    text: 'VeriHire AI checks GitHub proof before giving a verdict!',
-    chips: ['VeriHire tech stack', 'VeriHire challenges', 'Take me to RankSense'],
+    text: 'OneOff enforces one owner per component drop—even under concurrent holds!',
+    chips: ['OneOff tech stack', 'How OneOff handles security', 'Take me to VeriHire AI'],
   },
   4: {
-    text: '100,000 candidates ranked in ~25 seconds on CPU!',
-    chips: ['How does RankSense work?', 'RankSense tech stack', 'Back to all projects'],
+    text: 'VeriHire AI checks GitHub proof before giving a verdict!',
+    chips: ['VeriHire tech stack', 'VeriHire challenges', 'Back to all projects'],
   },
   5: {
     text: 'Ask me about Narayan’s internship or tech stack.',
@@ -297,8 +297,8 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'skills',
     keywords: ['database', 'databases', 'sql', 'postgresql', 'postgres', 'sqlite', 'chromadb', 'influxdb', 'supabase', 'vector'],
     patterns: ['what databases does he use', 'postgresql experience', 'vector databases'],
-    answer: 'Narayan works with relational, time-series, and vector databases—including PostgreSQL, SQLite, H2, Supabase, InfluxDB, and ChromaDB.',
-    followUps: ['RAG & Vector DBs', 'Factory Digital Twin', 'FieldAgent'],
+    answer: 'Narayan works with relational, time-series, and vector databases—including PostgreSQL 16 (with pgvector and Flyway), SQLite, H2, Supabase, InfluxDB, and ChromaDB.',
+    followUps: ['OneOff architecture', 'RAG & Vector DBs', 'Factory Digital Twin'],
   },
   {
     id: 'skills-aiml',
@@ -306,17 +306,17 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'skills',
     keywords: ['ai', 'ml', 'machine', 'learning', 'pytorch', 'rag', 'embeddings', 'llm', 'llama', 'gemini', 'gemma', 'ranknet', 'lstm'],
     patterns: ['ai ml skills', 'pytorch experience', 'does he work with llms', 'rag experience'],
-    answer: 'Narayan builds practical AI/ML systems with PyTorch, RAG pipelines, Sentence Transformers, ChromaDB, RankNet, LSTM autoencoders, Llama, Gemini Vision, and on-device Gemma.',
-    followUps: ['VeriHire AI', 'RankSense', 'FieldAgent'],
+    answer: 'Narayan builds practical AI/ML systems with PyTorch, RAG pipelines, Sentence Transformers, ChromaDB, RankNet, LSTM autoencoders, Llama, and Gemini Vision.',
+    followUps: ['VeriHire AI', 'RankSense', 'Factory Digital Twin'],
   },
   {
-    id: 'skills-flutter',
+    id: 'skills-testing',
     category: 'skills',
     topic: 'skills',
-    keywords: ['flutter', 'dart', 'mobile', 'android', 'app'],
-    patterns: ['does he build mobile apps', 'flutter experience', 'android'],
-    answer: 'Yes! Narayan built FieldAgent in Flutter and Dart with local SQLite storage, Firebase sync, and on-device Gemma 4 E4B inference for Android.',
-    followUps: ['Tell me about FieldAgent', 'All 6 projects'],
+    keywords: ['testing', 'tests', 'junit', 'testcontainers', 'vitest', 'playwright', 'axe', 'k6', 'ci'],
+    patterns: ['how does he test his code', 'testing experience', 'junit or playwright'],
+    answer: 'In OneOff, Narayan wrote 122 JUnit 5/Testcontainers backend tests, 80 Vitest frontend tests, 73 package tests, and Playwright + axe-core accessibility audits (0 serious/critical violations).',
+    followUps: ['Tell me about OneOff', 'OneOff tech stack', 'All 6 projects'],
   },
   {
     id: 'skills-iot',
@@ -347,7 +347,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
   },
 
   // =========================================================================
-  // 4. PROJECTS (22 entries: overview + VeriHire, RankSense, Factory Twin, AeroTwin, FieldAgent, DealFlow)
+  // 4. PROJECTS (overview + OneOff, VeriHire, RankSense, Factory Twin, AeroTwin, DealFlow)
   // =========================================================================
   {
     id: 'proj-overview',
@@ -355,8 +355,45 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'projects',
     keywords: ['projects', 'work', 'built', 'portfolio', 'systems', 'six', 'list'],
     patterns: ['show me his projects', 'what has he built', 'list all projects', 'tell me about his work'],
-    answer: 'Narayan has shipped 6 systems: VeriHire AI, RankSense, Factory Digital Twin, AeroTwin, FieldAgent, and DealFlow—spanning RAG, neural ranking, IoT, digital twins, and on-device AI.',
-    followUps: ['Tell me about VeriHire AI', 'Explain RankSense', 'Take me to Projects'],
+    answer: 'Narayan has shipped 6 systems: OneOff, VeriHire AI, RankSense, Factory Digital Twin, AeroTwin, and DealFlow—spanning single-owner drop systems, RAG, neural ranking, IoT, and digital twins.',
+    followUps: ['Tell me about OneOff', 'Tell me about VeriHire AI', 'Take me to Projects'],
+  },
+  // OneOff
+  {
+    id: 'proj-oneoff-what',
+    category: 'projects',
+    topic: 'oneoff',
+    keywords: ['oneoff', 'drop', 'marketplace', 'single', 'owner', 'components', 'hold', 'archive'],
+    patterns: ['tell me about oneoff', 'what is oneoff', 'how does oneoff work', 'single owner drop platform'],
+    answer: 'OneOff is a scheduled React + Tailwind UI component drop platform where each component can be acquired by exactly one owner. Members place a 10-minute hold, confirm via simulated confirmation (free live demo), and download the licensed zip before it seals permanently.',
+    followUps: ['OneOff tech stack', 'How OneOff handles security', 'Take me to OneOff'],
+  },
+  {
+    id: 'proj-oneoff-tech',
+    category: 'projects',
+    topic: 'oneoff',
+    keywords: ['oneoff', 'stack', 'tech', 'java', 'spring', 'flyway', 'caddy', 'azure', 'docker', 'pgvector'],
+    patterns: ['oneoff tech stack', 'what powers oneoff', 'how was oneoff built', 'oneoff deployment'],
+    answer: 'OneOff runs on Java 21, Spring Boot 4.1.3, Spring Security/JPA, Flyway, PostgreSQL 16 (pgvector), and React + TypeScript + Tailwind—self-hosted on Azure Ubuntu 24.04 with Docker Compose, Caddy 2.9, and GitHub Actions CI.',
+    followUps: ['OneOff concurrency & security', 'OneOff testing', 'OneOff live link'],
+  },
+  {
+    id: 'proj-oneoff-security',
+    category: 'projects',
+    topic: 'oneoff',
+    keywords: ['oneoff', 'concurrency', 'security', 'jwt', 'csrf', 'lock', 'zip', 'watermark', 'idempotency'],
+    patterns: ['how does oneoff handle security and concurrency', 'oneoff concurrency', 'oneoff security', 'oneoff upload pipeline'],
+    answer: 'OneOff enforces single ownership via SELECT ... FOR UPDATE row locking, a PostgreSQL partial unique index, and Idempotency-Key validation—plus in-memory JWTs, rotating HttpOnly/SameSite=Strict cookies, zip-slip/symlink upload checks, and watermarked previews.',
+    followUps: ['OneOff testing', 'OneOff live link', 'Take me to OneOff'],
+  },
+  {
+    id: 'proj-oneoff-link',
+    category: 'projects',
+    topic: 'oneoff',
+    keywords: ['oneoff', 'link', 'demo', 'live', 'github', 'repo', 'url'],
+    patterns: ['oneoff live link', 'oneoff github', 'try oneoff'],
+    answer: 'You can explore OneOff live at oneoff.narayan06.me (free live portfolio demo using simulated confirmation) or view the code at github.com/Narayan1006/Oneoff—or jump to its case study on page 04!',
+    followUps: ['Take me to OneOff', 'Tell me about VeriHire AI', 'All projects'],
   },
   // VeriHire AI
   {
@@ -392,7 +429,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'verihire',
     keywords: ['verihire', 'link', 'demo', 'live', 'github', 'repo', 'url'],
     patterns: ['verihire live link', 'verihire github', 'try verihire'],
-    answer: 'You can try VeriHire AI live at verihire.narayan06.me or inspect the code at github.com/Narayan1006/VireHire—or jump straight to its case study on page 04!',
+    answer: 'You can try VeriHire AI live at verihire.narayan06.me or inspect the code at github.com/Narayan1006/VireHire—or jump straight to its case study on page 05!',
     followUps: ['Take me to VeriHire AI', 'Show RankSense', 'All projects'],
   },
   // RankSense
@@ -458,7 +495,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     keywords: ['factory', 'github', 'repo', 'link'],
     patterns: ['factory digital twin link', 'factory github'],
     answer: 'You can check out Factory Digital Twin’s source code on GitHub at github.com/Narayan1006/Factory_Automation.',
-    followUps: ['Tell me about AeroTwin', 'Tell me about FieldAgent', 'All projects'],
+    followUps: ['Tell me about AeroTwin', 'Tell me about DealFlow', 'All projects'],
   },
   // AeroTwin
   {
@@ -468,7 +505,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     keywords: ['aerotwin', 'aircraft', 'engine', 'rul', 'sih', 'uav', 'telemetry', 'digital', 'twin'],
     patterns: ['tell me about aerotwin', 'what is aerotwin', 'aircraft digital twin'],
     answer: 'AeroTwin is a physics-calibrated aircraft-engine digital twin built for Smart India Hackathon—monitoring 14 telemetry channels across 6 failure modes to predict Remaining Useful Life (RUL).',
-    followUps: ['AeroTwin tech stack', 'AeroTwin live link', 'Tell me about FieldAgent'],
+    followUps: ['AeroTwin tech stack', 'AeroTwin live link', 'Tell me about OneOff'],
   },
   {
     id: 'proj-aerotwin-link',
@@ -477,25 +514,6 @@ export const ANSWER_BANK: AnswerEntry[] = [
     keywords: ['aerotwin', 'live', 'demo', 'link', 'render', 'stack'],
     patterns: ['aerotwin link', 'aerotwin demo', 'aerotwin tech stack'],
     answer: 'Built with Python, FastAPI, and time-series physics calibration, AeroTwin is deployed live at sih26054-male-uav-digital-twin.onrender.com.',
-    followUps: ['Tell me about FieldAgent', 'Tell me about DealFlow', 'All projects'],
-  },
-  // FieldAgent
-  {
-    id: 'proj-fieldagent-what',
-    category: 'projects',
-    topic: 'fieldagent',
-    keywords: ['fieldagent', 'asha', 'rural', 'healthcare', 'clinical', 'gemma', 'offline'],
-    patterns: ['tell me about fieldagent', 'what is fieldagent', 'healthcare app'],
-    answer: 'FieldAgent is an offline-first clinical assistant built for ASHA healthcare workers in rural India—combining local SQLite records, deterministic danger-flag rules, and on-device Gemma AI.',
-    followUps: ['FieldAgent tech stack', 'FieldAgent link', 'Tell me about DealFlow'],
-  },
-  {
-    id: 'proj-fieldagent-tech',
-    category: 'projects',
-    topic: 'fieldagent',
-    keywords: ['fieldagent', 'flutter', 'sqlite', 'gemma', 'firebase', 'link', 'apk'],
-    patterns: ['fieldagent tech stack', 'how does fieldagent work', 'fieldagent github'],
-    answer: 'Built with Flutter, Dart, SQLite, Gemma 4 E4B, and Firebase Firestore, FieldAgent runs inference with zero internet and syncs automatically later. Code is at github.com/Narayan1006/FieldAgent.',
     followUps: ['Tell me about DealFlow', 'All projects', 'Take me to Projects'],
   },
   // DealFlow
@@ -599,8 +617,8 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'experience',
     keywords: ['production', 'real-world', 'deployment', 'deployed', 'live'],
     patterns: ['has he deployed production apps', 'live deployments'],
-    answer: 'Yes! VeriHire AI is at verihire.narayan06.me, RankSense at ranksense.narayan06.me, AeroTwin on Render, and DealFlow on Netlify.',
-    followUps: ['VeriHire live link', 'RankSense link', 'DealFlow link'],
+    answer: 'Yes! OneOff is live on Azure at oneoff.narayan06.me, VeriHire AI at verihire.narayan06.me, RankSense at ranksense.narayan06.me, AeroTwin on Render, and DealFlow on Netlify.',
+    followUps: ['OneOff live link', 'VeriHire live link', 'RankSense link'],
   },
 
   // =========================================================================
@@ -706,7 +724,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     topic: 'contact',
     keywords: ['github', 'code', 'repos', 'repositories', 'source', 'open'],
     patterns: ['github profile', 'where is his github', 'see his code'],
-    answer: 'All of Narayan’s public code lives at github.com/Narayan1006, including VeriHire AI, RankSense, Factory Digital Twin, FieldAgent, and DealFlow.',
+    answer: 'All of Narayan’s public code lives at github.com/Narayan1006, including OneOff, VeriHire AI, RankSense, Factory Digital Twin, and DealFlow.',
     followUps: ['Codolio profile', 'Show projects', 'Go to Contact page'],
   },
   {
@@ -938,22 +956,31 @@ export const ANSWER_BANK: AnswerEntry[] = [
     action: { type: 'goto', page: 2 },
   },
   {
+    id: 'nav-oneoff',
+    category: 'navigation',
+    keywords: ['oneoff', 'drop', 'marketplace', 'page'],
+    patterns: ['take me to oneoff', 'go to oneoff', 'open oneoff case study'],
+    answer: 'Opening the OneOff case study (04 / 07)!',
+    followUps: ['OneOff tech stack', 'Take me to VeriHire AI', 'All projects'],
+    action: { type: 'goto', page: 3 },
+  },
+  {
     id: 'nav-verihire',
     category: 'navigation',
     keywords: ['verihire', 'virehire', 'page'],
     patterns: ['take me to verihire', 'go to verihire ai', 'open verihire case study'],
-    answer: 'Opening the VeriHire AI case study (04 / 07)!',
-    followUps: ['VeriHire tech stack', 'Take me to RankSense', 'All projects'],
-    action: { type: 'goto', page: 3 },
+    answer: 'Opening the VeriHire AI case study (05 / 07)!',
+    followUps: ['VeriHire tech stack', 'Take me to OneOff', 'All projects'],
+    action: { type: 'goto', page: 4 },
   },
   {
     id: 'nav-ranksense',
     category: 'navigation',
     keywords: ['ranksense', 'page'],
     patterns: ['take me to ranksense', 'go to ranksense', 'open ranksense case study'],
-    answer: 'Sliding over to the RankSense case study (05 / 07)!',
+    answer: 'Jumping to Selected Systems (03 / 07)—click RankSense to view its live workspace preview and pipeline!',
     followUps: ['How fast is RankSense?', 'Go to Experience', 'All projects'],
-    action: { type: 'goto', page: 4 },
+    action: { type: 'goto', page: 2 },
   },
   {
     id: 'nav-experience',
@@ -978,7 +1005,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     category: 'navigation',
     keywords: ['pages', 'index', 'all pages', 'sections'],
     patterns: ['what pages are there', 'list all pages', 'table of contents'],
-    answer: 'There are 7 sheets: 01 Cover, 02 Profile, 03 Projects, 04 VeriHire AI, 05 RankSense, 06 Experience, and 07 Contact. Just tell me which one to open!',
+    answer: 'There are 7 sheets: 01 Cover, 02 Profile, 03 Projects, 04 OneOff, 05 VeriHire AI, 06 Experience, and 07 Contact. Just tell me which one to open!',
     followUps: ['Take me to Projects', 'Go to Experience', 'Show Contact'],
   },
 
@@ -1030,7 +1057,7 @@ export const ANSWER_BANK: AnswerEntry[] = [
     category: 'pet_personality',
     keywords: ['think', 'opinion', 'boss', 'narayan', 'favorite'],
     patterns: ['what do you think of narayan', 'is narayan a good engineer'],
-    answer: 'I might be biased because he gave me a cozy corner on his site, but anyone who ranks 100K candidates in 25 seconds on CPU is pretty awesome in my book!',
+    answer: 'I might be biased because he gave me a cozy corner on his site, but anyone who builds a single-owner drop engine in Spring Boot 4 or ranks 100K candidates in 25 seconds on CPU is pretty awesome in my book!',
     followUps: ['Tell me about RankSense', 'See all 6 projects', 'Contact Narayan'],
   },
   {
@@ -1098,8 +1125,8 @@ export const ANSWER_BANK: AnswerEntry[] = [
     category: 'fallback',
     keywords: [],
     patterns: [],
-    answer: 'I might have missed the context there. Try asking about a specific project (like AeroTwin or FieldAgent) or Narayan’s internship!',
-    followUps: ['Tell me about AeroTwin', 'Tell me about FieldAgent', 'Yukti Software internship'],
+    answer: 'I might have missed the context there. Try asking about a specific project (like OneOff or AeroTwin) or Narayan’s internship!',
+    followUps: ['Tell me about OneOff', 'Tell me about AeroTwin', 'Yukti Software internship'],
   },
   {
     id: 'fallback-7',

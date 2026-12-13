@@ -15,8 +15,8 @@ The portfolio is organized as a physical deck of **7 stacked sheets** that slide
 | `01 / 07` | **Cover** | Name, role summary, availability indicator, and entry trigger |
 | `02 / 07` | **Profile** | 343 DSA solves proof card, engineering bio, philosophy, and academic facts |
 | `03 / 07` | **Selected Systems** | Interactive index of 6 shipped AI/ML & full-stack projects with hover previews and detail modals |
-| `04 / 07` | **VeriHire AI** | 3-layer hiring verification pipeline case study |
-| `05 / 07` | **RankSense** | Two-stage offline neural candidate ranking (100K in ~25s on CPU) case study |
+| `04 / 07` | **OneOff** | Single-owner scheduled UI component drop platform (Java 21, Spring Boot 4, PostgreSQL 16, Caddy) |
+| `05 / 07` | **VeriHire AI** | 3-layer hiring verification pipeline case study |
 | `06 / 07` | **Experience & Skills** | Technical stack, Yukti Software internship, ABES Engineering College, and certifications |
 | `07 / 07` | **Contact** | Direct email, downloadable PDF résumé (`/Narayan_resume.pdf`), social links, and message form |
 

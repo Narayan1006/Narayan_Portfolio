@@ -34,8 +34,8 @@ const PRONOUN_CUES = new Set([
 const PAGE_TOPIC_MAP: Record<number, string> = {
   1: 'narayan',
   2: 'projects',
-  3: 'verihire',
-  4: 'ranksense',
+  3: 'oneoff',
+  4: 'verihire',
   5: 'experience',
   6: 'contact',
 }

@@ -6,8 +6,8 @@ const BuddyChat = lazy(() => import('./BuddyChat'))
 const GREETING_BY_PAGE: Record<number, string> = {
   1: 'Want the quick story behind Narayan’s 343 DSA solves?',
   2: 'Want the story behind any of these six systems?',
-  3: 'VeriHire AI checks GitHub proof before giving a verdict!',
-  4: '100,000 candidates ranked in ~25 seconds on CPU!',
+  3: 'OneOff enforces one owner per component drop—even under concurrent holds!',
+  4: 'VeriHire AI checks GitHub proof before giving a verdict!',
   5: 'Ask me about Narayan’s internship or tech stack.',
   6: 'Ready to say hello? I can grab his email or resume.',
 }

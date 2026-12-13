@@ -16,7 +16,7 @@ import {
 import { CERTIFICATIONS, DSA, PARTICIPATIONS, PROFILE, PROJECTS, Project, SKILLS } from './portfolioData'
 import BuddyPet from './buddy/BuddyPet'
 
-const pageNames = ['Cover', 'Profile', 'Projects', 'VeriHire AI', 'RankSense', 'Experience', 'Contact']
+const pageNames = ['Cover', 'Profile', 'Projects', 'OneOff', 'VeriHire AI', 'Experience', 'Contact']
 
 function Fade({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
   return <div className={`fade-item ${className}`} style={{ '--delay': `${delay}ms` } as React.CSSProperties}>{children}</div>
@@ -176,7 +176,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
 
           <div className="modal-visual">
-            <PipelineVisual project={project} />
+            <CaseVisual project={project} caption={`${project.name} / ${project.category}`} />
           </div>
         </div>
       </div>
@@ -255,11 +255,36 @@ function CaseVisual({ project, caption }: { project: Project; caption: string })
   )
 }
 
-function VeriHireProject() {
+function OneOffProject() {
   const project = PROJECTS[0]
   return (
-    <section className="sheet project-sheet" aria-labelledby="verihire-title">
+    <section className="sheet project-sheet" aria-labelledby="oneoff-title">
       <PageLabel number="04" label="Featured project" />
+      <div className="case-grid">
+        <CaseVisual project={project} caption="OneOff / Single-owner drop archive" />
+        <div className="case-copy">
+          <Fade><p className="kicker">Full-Stack Systems · Java 21 + Spring Boot 4</p><h2 id="oneoff-title">One<em>Off</em></h2></Fade>
+          <Fade delay={80}><p className="case-summary">{project.tagline} Free live demo using simulated confirmation.</p></Fade>
+          <Fade delay={160} className="case-meta"><div><span>Invariant</span><strong>Row locking + partial unique index</strong></div><div><span>Stack</span><strong>Spring Boot 4, PostgreSQL 16, Caddy</strong></div></Fade>
+          <Fade delay={240}><ol className="case-steps">
+            <li><span>01</span><p><b>Lock</b>Deterministic SELECT ... FOR UPDATE + Idempotency-Key prevent concurrent double-claims.</p></li>
+            <li><span>02</span><p><b>Secure</b>In-memory JWT + rotating HttpOnly refresh cookies, zip-slip checks, and pre-drop 404 redaction.</p></li>
+            <li><span>03</span><p><b>Archive</b>10-minute hold &amp; simulated confirmation deliver the source zip and seal the drop permanently.</p></li>
+          </ol></Fade>
+          <Fade delay={320} className="outcome"><strong>275</strong><span>automated tests<br />0 axe-core issues</span></Fade>
+          <Fade delay={360} className="tech-chips">{project.tech.slice(0, 8).map(t => <span key={t}>{t}</span>)}</Fade>
+          <Fade delay={400} className="case-actions"><a className="button button--primary" href={project.live!} target="_blank" rel="noreferrer">View live <ExternalLink size={15} /></a><a className="button button--secondary" href={project.github!} target="_blank" rel="noreferrer"><Github size={15} /> View code</a></Fade>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function VeriHireProject() {
+  const project = PROJECTS[1]
+  return (
+    <section className="sheet project-sheet project-sheet--reverse" aria-labelledby="verihire-title">
+      <PageLabel number="05" label="Featured project" />
       <div className="case-grid">
         <CaseVisual project={project} caption="VeriHire / Evidence before verdict" />
         <div className="case-copy">
@@ -274,31 +299,6 @@ function VeriHireProject() {
           <Fade delay={320} className="outcome"><strong>3</strong><span>verification<br />layers</span></Fade>
           <Fade delay={360} className="tech-chips">{project.tech.map(t => <span key={t}>{t}</span>)}</Fade>
           <Fade delay={400} className="case-actions"><a className="button button--primary" href={project.live!} target="_blank" rel="noreferrer">View live <ExternalLink size={15} /></a><a className="button button--secondary" href={project.github!} target="_blank" rel="noreferrer"><Github size={15} /> View code</a></Fade>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function RankSenseProject() {
-  const project = PROJECTS[1]
-  return (
-    <section className="sheet project-sheet project-sheet--reverse" aria-labelledby="ranksense-title">
-      <PageLabel number="05" label="Featured project" />
-      <div className="case-grid">
-        <CaseVisual project={project} caption="RankSense / Offline ranking at scale" />
-        <div className="case-copy">
-          <Fade><p className="kicker">Machine Learning · India Runs Hackathon</p><h2 id="ranksense-title">Rank<em>Sense</em></h2></Fade>
-          <Fade delay={80}><p className="case-summary">{project.tagline}</p></Fade>
-          <Fade delay={160} className="case-meta"><div><span>Architecture</span><strong>Two-stage ranking</strong></div><div><span>Stack</span><strong>BM25, PyTorch, RankNet</strong></div></Fade>
-          <Fade delay={240}><ol className="case-steps">
-            <li><span>01</span><p><b>Prune</b>BM25 retrieves 1,000 candidates from a pool of 100,000.</p></li>
-            <li><span>02</span><p><b>Re-rank</b>RankNet scores 11 behavioral features.</p></li>
-            <li><span>03</span><p><b>Deliver</b>Top 100 produced offline with zero network access.</p></li>
-          </ol></Fade>
-          <Fade delay={320} className="outcome"><strong>~25s</strong><span>100K candidates<br />on CPU</span></Fade>
-          <Fade delay={360} className="tech-chips">{project.tech.map(t => <span key={t}>{t}</span>)}</Fade>
-          <Fade delay={400} className="case-actions"><a className="button button--primary" href={project.live!} target="_blank" rel="noreferrer">Try model <ExternalLink size={15} /></a><a className="button button--secondary" href={project.github!} target="_blank" rel="noreferrer"><Github size={15} /> View code</a></Fade>
         </div>
       </div>
     </section>
@@ -552,8 +552,8 @@ function Portfolio() {
     <Cover next={next} />,
     <ProfilePage />,
     <ProjectIndex goTo={goTo} onInspect={setInspectedProject} />,
+    <OneOffProject />,
     <VeriHireProject />,
-    <RankSenseProject />,
     <ExperiencePage />,
     <Contact start={() => goTo(0)} />,
   ]
