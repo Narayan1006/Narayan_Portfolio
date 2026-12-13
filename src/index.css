@@ -237,6 +237,7 @@ a.cred-item:hover { background: var(--yellow-light); border-color: rgba(201,143,
 .form-wrap form { display: grid; gap: 18px; }
 .form-wrap label { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .form-wrap input, .form-wrap textarea { width: 100%; margin-top: 7px; padding: 10px 0; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(28,26,20,.2); border-radius: 0; outline: none; font-size: 13px; text-transform: none; resize: none; }
+.form-wrap input:-webkit-autofill, .form-wrap textarea:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #f6f2e7 inset; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); transition: background-color 5000s ease-in-out 0s; }
 .form-wrap input:focus, .form-wrap textarea:focus { border-color: var(--yellow-deep); box-shadow: 0 2px 0 var(--yellow-deep); }
 .form-wrap .button { justify-self: start; margin-top: 4px; border-radius: 99px; }
 .form-success { min-height: 300px; display: grid; place-content: center; justify-items: center; text-align: center; }

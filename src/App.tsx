@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Github,
   Linkedin,
+  Mail,
   Menu,
   Send,
   X,
@@ -370,8 +371,20 @@ function ExperiencePage() {
 }
 
 function Contact({ start }: { start: () => void }) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'draft'>('idle')
   const [fallbackMailto, setFallbackMailto] = useState('')
+  const [draftText, setDraftText] = useState('')
+  const [copiedField, setCopiedField] = useState<'email' | 'note' | null>(null)
+
+  const copyText = async (text: string, field: 'email' | 'note') => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopiedField(field)
+      setTimeout(() => setCopiedField((prev) => (prev === field ? null : prev)), 2000)
+    } catch {
+      /* clipboard may be blocked in insecure contexts */
+    }
+  }
 
   const submitMessage = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -384,31 +397,47 @@ function Contact({ start }: { start: () => void }) {
     const message = String(form.get('message') || '').trim()
 
     const subject = encodeURIComponent(`Portfolio note from ${name}`)
-    const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`)
-    setFallbackMailto(`mailto:${PROFILE.email}?subject=${subject}&body=${body}`)
+    const formattedBody = `${message}\n\nFrom: ${name} <${email}>`
+    const mailtoUrl = `mailto:${PROFILE.email}?subject=${subject}&body=${encodeURIComponent(formattedBody)}`
+    setFallbackMailto(mailtoUrl)
+    setDraftText(`To: ${PROFILE.email}\nSubject: Portfolio note from ${name}\n\n${formattedBody}`)
 
-    setStatus('sending')
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `Portfolio note from ${name}`,
-          _template: 'table',
-        }),
-      })
-      if (!response.ok) throw new Error('Form request failed')
-      setStatus('sent')
-      formEl.reset()
-    } catch {
-      setStatus('error')
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
+    if (web3Key) {
+      setStatus('sending')
+      const controller = new AbortController()
+      const timer = window.setTimeout(() => controller.abort(), 7000)
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            access_key: web3Key,
+            name,
+            email,
+            message,
+            subject: `Portfolio note from ${name}`,
+          }),
+        })
+        const data = await response.json().catch(() => null)
+        if (!response.ok || !data?.success) throw new Error('Form request failed')
+        setStatus('sent')
+        formEl.reset()
+        return
+      } catch {
+        // Fall through to reliable mailto + copy fallback
+      } finally {
+        window.clearTimeout(timer)
+      }
     }
+
+    window.location.href = mailtoUrl
+    setStatus('draft')
+    formEl.reset()
   }
 
   return (
@@ -435,19 +464,44 @@ function Contact({ start }: { start: () => void }) {
                 Send another note
               </button>
             </div>
+          ) : status === 'draft' ? (
+            <div className="form-success" role="status">
+              <Mail size={28} />
+              <h3>Email draft ready.</h3>
+              <p>Your mail app should open with this note pre-filled. If not, copy the address or message below.</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 16 }}>
+                <a className="button button--primary" href={fallbackMailto}>
+                  Open mail app <ArrowUpRight size={14} />
+                </a>
+                <button
+                  type="button"
+                  className="button button--secondary"
+                  onClick={() => copyText(PROFILE.email, 'email')}
+                >
+                  {copiedField === 'email' ? 'Email copied!' : 'Copy email'}
+                </button>
+                <button
+                  type="button"
+                  className="button button--secondary"
+                  onClick={() => copyText(draftText, 'note')}
+                >
+                  {copiedField === 'note' ? 'Message copied!' : 'Copy message'}
+                </button>
+              </div>
+              <button
+                type="button"
+                className="back-start"
+                style={{ position: 'static', marginTop: 14 }}
+                onClick={() => setStatus('idle')}
+              >
+                Write another note
+              </button>
+            </div>
           ) : (
             <form onSubmit={submitMessage}>
               <label>Name<input name="name" autoComplete="name" placeholder="Your name" required /></label>
               <label>Email<input name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></label>
               <label>Message<textarea name="message" placeholder="Role, project, or just a hello..." rows={4} required /></label>
-              {status === 'error' && (
-                <p style={{ margin: 0, fontSize: 11, color: '#9b2c2c' }}>
-                  Direct send hit a network block.{' '}
-                  <a href={fallbackMailto} style={{ textDecoration: 'underline', fontWeight: 600 }}>
-                    Open in your mail app instead →
-                  </a>
-                </p>
-              )}
               <button className="button button--primary" type="submit" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending...' : 'Send message'} <Send size={15} />
               </button>
